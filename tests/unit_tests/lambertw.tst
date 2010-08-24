@@ -84,20 +84,10 @@ y = linspace(-R,R,N);
 [xx,yy] = meshgrid(x,y);
 z = xx + %i*yy;
 
-graphicsmode = %f;
-
 for b = -4:4
   w = specfun_lambertw(b,z);
   InvError = abs(w.*exp(w) - z);
   assert_true ( max(InvError) < 1.e-13 );
-  if ( graphicsmode ) then
-    mprintf("Largest error for b = %2d:  %.2e\n",b,max(InvError));
-    h = scf();
-    cmap = graycolormap (10);
-    h. color_map = cmap ;
-    surf(x,y,InvError');
-    xtitle("Inversion error for W_"+string(b)+"(z)" , "Re z" , "Im z" , "Error" );
-  end
 end
 
 

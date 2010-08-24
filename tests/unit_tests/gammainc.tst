@@ -55,17 +55,17 @@ function flag = assert_true ( computed )
 endfunction
 
 y = specfun_gammainc(1,2);
-assert_close ( y , 0.264241117657115 , %eps );
+assert_close ( y , 0.264241117657115 , 1.e1 * %eps );
 //
 y = specfun_gammainc(2,3) 
-assert_close ( y , 0.323323583816936 , %eps );
+assert_close ( y , 0.323323583816936 , 1.e1 * %eps );
 //
 y = specfun_gammainc(2,3,"lower");
-assert_close ( y , 0.323323583816936 , %eps );
+assert_close ( y , 0.323323583816936 , 1.e1 * %eps );
 //
 // We have y = specfun_gammainc(x,a,"lower") == 1 - y = specfun_gammainc(x,a,"upper")
 y = specfun_gammainc(2,3,"upper");
-assert_close ( y , 0.676676416183064 , %eps );
+assert_close ( y , 0.676676416183064 , 1.e1 * %eps );
 //
 
 // The following example shows how to use the tail argument.

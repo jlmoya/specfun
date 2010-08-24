@@ -3,6 +3,58 @@ mode(1)
 // Demo of specfun_lambertw.sci
 //
 
+c = specfun_lambertw([0 -exp(-1); %pi 1])
+e = [
+0                     -1.
+1.07365819479614921    0.56714329040978384
+]
+halt()   // Press return to continue
+ 
+// The following is an Inversion Error Test.
+// Ideally, lambertw(b,z)*exp(lambertw(b,z)) = z for any complex z
+// and any integer branch index b, but this is limited by machine
+// precision.  The inversion error |lambertw(b,z)*exp(lambertw(b,z)) - z|
+// is small but worth minding.
+halt()   // Press return to continue
+ 
+// Experimentation finds that the error is usually on the order of
+// |z|*1e-16 on the principal branch.  This test computes the inversion
+// error over the square [-10,10]x[-10,10] in the complex plane, large
+// enough to characterize the error away from the branch points at
+// z = 0 and -1/e.
+halt()   // Press return to continue
+ 
+// Use NxN points to sample the complex plane
+N = 81;
+// Sample in the square [-R,R]x[-R,R]
+R = 10;
+x = linspace(-R,R,N);
+y = linspace(-R,R,N);
+[xx,yy] = meshgrid(x,y);
+z = xx + %i*yy;
+i = 1;
+j = 1;
+msubp = 3;
+nsubp = 3;
+for b = -4:4
+w = specfun_lambertw(b,z);
+InvError = abs(w.*exp(w) - z);
+mprintf("Largest error for b = %2d:  %.2e\n",b,max(InvError));
+p = (i-1)*nsubp + j;
+subplot(msubp,nsubp,p);
+h = gcf();
+cmap = graycolormap (10);
+h. color_map = cmap ;
+surf(x,y,InvError');
+xtitle("Inversion error for W_"+string(b)+"(z)" , "Re z" , "Im z" , "Error" );
+j = j + 1;
+if ( j > nsubp ) then
+j = 1;
+i = i + 1;
+end
+end
+halt()   // Press return to continue
+ 
 //========= E N D === O F === D E M O =========//
 //
 // Load this script into the editor
