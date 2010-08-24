@@ -1,0 +1,69 @@
+// Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
+// Copyright (C) 2008 - INRIA - Michael Baudin
+// Copyright (C) 2008 - INRIA - Allan CORNET
+//
+// This file must be used under the terms of the CeCILL.
+// This source file is licensed as described in the file COPYING, which
+// you should have received as part of this distribution.  The terms
+// are also available at
+// http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
+
+//
+// specfun.start --
+//   Startup macros for the Specfun Scilab Toolbox
+//
+
+mprintf("Start Specfun\n");
+
+etc_tlbx  = get_absolute_file_path("specfun.start");
+etc_tlbx  = getshortpathname(etc_tlbx);
+root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
+
+//Load  functions library
+// =============================================================================
+
+mprintf("\tLoad macros\n");
+pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
+specfunlib  = lib(pathmacros);
+clear pathmacros;
+
+// load gateways
+// =============================================================================
+
+if ( %f ) then
+  mprintf("\tLoad gateways\n");
+  ilib_verbose(0);
+  exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
+end
+
+// Load and add help chapter
+// =============================================================================
+
+if or(getscilabmode() == ["NW";"STD"]) then
+    mprintf("\tLoad help\n");
+    path_addchapter = pathconvert(root_tlbx+"/jar");
+    if ( isdir(path_addchapter) <> [] ) then
+        add_help_chapter("Specfun", path_addchapter, %F);
+    clear add_help_chapter;
+    end
+end
+
+// add demos
+// =============================================================================
+
+if ( %t ) then
+if or(getscilabmode() == ["NW";"STD"]) then
+    mprintf("\tLoad demos\n");
+    pathdemos = pathconvert(root_tlbx+"/demos/specfun.dem.gateway.sce",%f,%t);
+    add_demo("Specfun",pathdemos);
+    clear pathdemos ;
+end
+end
+
+// =============================================================================
+
+clear root_tlbx;
+clear etc_tlbx;
+
+
+

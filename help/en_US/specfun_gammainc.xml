@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from specfun_gammainc.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="specfun_gammainc" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <info>
+    <pubdate>$LastChangedDate: 24-Aug-2010 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>specfun_gammainc</refname><refpurpose>The incomplete gamma function.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   y = specfun_gammainc ( x , a )
+   y = specfun_gammainc ( x , a , tail )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a matrix of doubles, the upper limit of integration of the gamma density.</para></listitem></varlistentry>
+   <varlistentry><term>a :</term>
+      <listitem><para> a matrix of doubles, the shape parameter of the gamma density.</para></listitem></varlistentry>
+   <varlistentry><term>tail :</term>
+      <listitem><para> a 1 x 1 matrix of strings, the tail of the CDF function. Set tail="lower" to get the probability from the CDF gamma distribution function, set tail="upper" to get the complementary probability, that is q = 1-p. The default is tail="lower".</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a matrix of doubles, the incomplete gamma function.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Returns the incomplete gamma function.
+   </para>
+   <para>
+The tail option may be used to overcome the limitation of floating point
+arithmetic. We may use this option when the output of the gamminc
+function is very close to 1. See below for an example.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+gammainc(1,2) // Expected : 0.264241117657115
+gammainc(2,3) // Expected : 0.323323583816936
+gammainc(2,3,"lower") // Expected : 0.323323583816936
+// We have gammainc(x,a,"lower") == 1 - gammainc(x,a,"upper")
+gammainc(2,3,"upper") // Expected : 0.676676416183064
+
+// The following example shows how to use the tail argument.
+// For a=1 and x>40, the result is so close to 1 that the
+// result is represented by the floating point number y=1.
+gammainc(40,1) // Expected : 1
+// This is why we may compute the complementary probability with
+// the tail option.
+gammainc(40,1,"upper") // Expected : 4.248354255291594e-018
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin, DIGITEO, 2010</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>http://bugzilla.scilab.org/show_bug.cgi?id=7647</para>
+   <para>http://lists.scilab.org/cgi-bin/ezmlm-browse?list=dev&amp;cmd=showmsg&amp;msgnum=1889</para>
+</refsection>
+</refentry>

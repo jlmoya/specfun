@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from specfun_lambertw.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="specfun_lambertw" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <info>
+    <pubdate>$LastChangedDate: 24-Aug-2010 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>specfun_lambertw</refname><refpurpose>The Lambert W-Function.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   w = specfun_lambertw ( b , z )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>b :</term>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>z :</term>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>w :</term>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+W = LAMBERTW(Z) computes the principal value of the Lambert
+W-Function, the solution of Z = W*exp(W).  Z may be a
+complex scalar or array.  For real Z, the result is real on
+the principal branch for Z &gt;= -1/e.
+   </para>
+   <para>
+W = LAMBERTW(B,Z) specifies which branch of the Lambert
+W-Function to compute.  If Z is an array, B may be either an
+integer array of the same size as Z or an integer scalar.
+If Z is a scalar, B may be an array of any size.
+   </para>
+   <para>
+The algorithm uses series approximations as initializations
+and Halley's method as developed in Corless, Gonnet, Hare,
+Jeffrey, Knuth, "On the Lambert W Function", Advances in
+Computational Mathematics, volume 5, 1996, pp. 329-359.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Pascal Getreuer 2005-2006</member>
+   <member>Modified by Didier Clamond, 2005</member>
+   <member>Michael Baudin, DIGITEO, 2010 (Scilab port)</member>
+   </simplelist>
+</refsection>
+</refentry>
