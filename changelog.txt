@@ -1,0 +1,6 @@
+changelog of the specfun Toolbox
+
+specfun (0.1)
+    * Initial version
+ -- Michael Baudin <michael.baudin@scilab.org>  August 2010
+

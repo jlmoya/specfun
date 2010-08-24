@@ -6,9 +6,17 @@ The goal of this toolbox is to provide special functions.
 
 The following is a list of the current features: 
 * specfun_lambertw : The Lambert W-Function.
-* specfun_gammainc ? The incomplete gamma function.
+* specfun_gammainc : The incomplete gamma function.
 
 The toolbox is based on macros.
+
+Any distribution function (cumulated or not) should not be placed 
+into this module: the good module for this is distfun.
+
+TODO : log1p : http://bugzilla.scilab.org/show_bug.cgi?id=4194
+TODO : pascal : http://bugzilla.scilab.org/show_bug.cgi?id=7670
+TODO : nchoosek : http://bugzilla.scilab.org/show_bug.cgi?id=7589
+TODO : erfi : http://bugzilla.scilab.org/show_bug.cgi?id=6092
 
 Author
 
