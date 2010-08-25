@@ -17,6 +17,7 @@ TODO : log1p : http://bugzilla.scilab.org/show_bug.cgi?id=4194
 TODO : pascal : http://bugzilla.scilab.org/show_bug.cgi?id=7670
 TODO : nchoosek : http://bugzilla.scilab.org/show_bug.cgi?id=7589
 TODO : erfi : http://bugzilla.scilab.org/show_bug.cgi?id=6092
+TODO : erfcinv : http://bugzilla.scilab.org/show_bug.cgi?id=6365
 TODO : elliptic integral of the second kind : http://bugzilla.scilab.org/show_bug.cgi?id=5798
 TODO : indefinite integrals : http://bugzilla.scilab.org/show_bug.cgi?id=6259
 TODO : package these functions into ATOMS when ready.
