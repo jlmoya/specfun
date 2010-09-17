@@ -22,7 +22,18 @@ function y = specfun_log1p ( x )
   // The method suggested by Kahan is used to improve accuracy.
   //
   // Examples
-  // 
+  // specfun_log1p(2)
+  //
+  // // Plot this function for positive inputs.
+  // plot(linspace(-0.5,2,1000),specfun_log1p)
+  //
+  // // Compare the precision of log1p and log
+  // // for small x: log1p gives the exact result
+  // // while log(1+x) is not as accurate.
+  // x = 0.000001;
+  // e = 9.9999950000033333308e-7 // From Wolfram Alpha
+  // y1 = specfun_log1p(x); abs(y1-e)/abs(e)
+  // y2 = log(1+x);  abs(y2-e)/abs(e)
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010
