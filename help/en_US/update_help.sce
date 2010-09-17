@@ -162,6 +162,7 @@ helpdir = cwd;
 funmat = [
   "specfun_lambertw"
   "specfun_gammainc"
+  "specfun_log1p"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = cwd +"../../demos";

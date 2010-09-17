@@ -61,6 +61,10 @@ end
 end
 
 // =============================================================================
+// Create a function which returns the path to the module
+
+deff("path=specfun_getpath()","path="""+root_tlbx+"""");
+// =============================================================================
 
 clear root_tlbx;
 clear etc_tlbx;

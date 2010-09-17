@@ -1,0 +1,256 @@
+// Copyright (C) 2010 - DIGITEO - Michael Baudin
+//
+// This file must be used under the terms of the CeCILL.
+// This source file is licensed as described in the file COPYING, which
+// you should have received as part of this distribution.  The terms
+// are also available at
+// http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
+//
+// assert_close --
+//   Returns 1 if the two real matrices computed and expected are close,
+//   i.e. if the relative distance between computed and expected is lesser than epsilon.
+// Arguments
+//   computed, expected : the two matrices to compare
+//   epsilon : a small number
+//
+function flag = assert_close ( computed, expected, epsilon )
+  if expected==0.0 then
+    shift = norm(computed-expected);
+  else
+    shift = norm(computed-expected)/norm(expected);
+  end
+  if shift < epsilon then
+    flag = 1;
+  else
+    flag = 0;
+  end
+  if flag <> 1 then bugmes();quit;end
+endfunction
+//
+// assert_equal --
+//   Returns 1 if the two real matrices computed and expected are equal.
+// Arguments
+//   computed, expected : the two matrices to compare
+//   epsilon : a small number
+//
+function flag = assert_equal ( computed , expected )
+  if computed==expected then
+    flag = 1;
+  else
+    flag = 0;
+  end
+  if flag <> 1 then bugmes();quit;end
+endfunction
+function d = assert_computedigits ( computed , expected )
+  // Returns the number of significant digits in computed result.
+  //
+  // Calling Sequence
+  //   d = assert_computedigits ( computed , expected )
+  //
+  // Parameters
+  //   computed : a matrix of doubles, the computed value
+  //   expected : a matrix of doubles, the expected value
+  //   d : a matrix of doubles, the number of significant digits.
+  //
+  // Description
+  //   Computes the number of significant digits in a computed 
+  //   result with respect to a nonzero expected result, using the formula:
+  //
+  //<latex>
+  //\begin{eqnarray}
+  //d = -\log_{10} ( r )
+  //\end{eqnarray}
+  //</latex>
+  //
+  // where r is the relative error defined by 
+  //
+  //<latex>
+  //\begin{eqnarray}
+  //r = \frac{|computed - expected|}{|expected|}
+  //\end{eqnarray}
+  //</latex>
+  // 
+  // The number of significant digits is between dmin = 0 and dmax = -log10(2^(-53)) which 
+  // is approximately 15.95.
+  //
+  // If expected is equal to computed, then d is set to its maximum value, i.e. dmax.
+  // If not, if expected is zero and computed is nonzero, then d is set to its minimum 
+  // value, i.e. dmin=0.
+  //
+  // The values of computed and expected cannot be exchanged.
+  //
+  // TODO : use computedigits inside a assert_digits ( computed , expected , dmin ) function
+  //
+  // TODO : add a comptype option to make the comparison "matrix" (current is "element")
+  //
+  // Examples
+  //   d = assert_computedigits ( 1 , 1 ) // d = 15.95459
+  //   d = assert_computedigits ( 0 , 0 ) // d = 15.95459
+  //   d = assert_computedigits ( 1 , 0 ) // d = 0
+  //   d = assert_computedigits ( 0 , 1 ) // d = 0
+  //   d = assert_computedigits ( 3.1415926 , %pi ) // d = 7.7680678
+  //   d = assert_computedigits ( [0 0 1 1] , [0 1 0 1] ) // d = [15.95459 0 0 15.95459]
+  //   d = assert_computedigits(ones(3,2),ones(3,2)) // d = 15.95459 * ones(3,2)
+  //   d = assert_computedigits([%nan %nan %nan %nan],[%nan %inf -%inf 0]) // d = [15.95459 0 0 0]
+  //   d = assert_computedigits([%inf %inf %inf %inf],[%nan %inf -%inf 0]) // d = [0 15.95459 0 0]
+  //   d = assert_computedigits([-%inf -%inf -%inf -%inf],[%nan %inf -%inf 0]) // d = [0 0 15.95459 0]
+  //   d = assert_computedigits([0 0 0 0],[%nan %inf -%inf 0]) // d = [0 0 0 15.95459]
+  //
+  [lhs,rhs]=argn()
+  if ( rhs <> 2 ) then
+    errmsg = sprintf ( gettext ( "%s: Unexpected number of input arguments : %d provided while %d are expected.") , "assert_computedigits" , rhs , 2 )
+    error(errmsg)
+  end
+  //
+  // Check types of variables
+  if ( typeof(computed) <> "constant" ) then
+    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "assert_computedigits" , 1 , "computed" , typeof(computed) , "constant" )
+    error(errmsg)
+  end
+  if ( typeof(expected) <> "constant" ) then
+    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "assert_computedigits" , 2 , "expected" , typeof(expected) , "constant" )
+    error(errmsg)
+  end
+  //
+  // Check sizes of variables
+  if ( size(expected) <> size(computed) ) then
+    errmsg = sprintf ( gettext ( "%s: The size of computed is [%d,%d] while the size of expected is [%d,%d].") , "assert_computedigits" , size(expected,"r") , size(expected,"c") , size(computed,"r") , size(computed,"c") )
+    error(errmsg)
+  end
+  //
+  nre = size(expected,"r")
+  nce = size(expected,"c")
+  // Update shape
+  expected = expected (:)
+  computed = computed (:)
+  //
+  dmin = 0
+  dmax = -log10(2^(-53))
+  //
+  d = zeros(expected)
+  //
+  n = size(expected,"*")
+  for i = 1 : n
+    if ( isnan(expected(i)) & isnan(computed(i)) ) then
+      d(i) = dmax
+    elseif ( isnan(expected(i)) & ~isnan(computed(i)) ) then
+      d(i) = dmin
+    elseif ( ~isnan(expected(i)) & isnan(computed(i)) ) then
+      d(i) = dmin
+      // From now, both expected and computed are non-nan
+    elseif ( expected(i) == 0 & computed(i) == 0 ) then
+      d(i) = dmax
+    elseif ( expected(i) == 0 & computed(i) <> 0 ) then
+      d(i) = dmin
+      // From now, expected(i) is non-zero
+    elseif ( expected(i) == computed(i) ) then
+      d(i) = dmax
+      // From now, expected and computed are different
+    elseif ( expected(i) == %inf & computed(i) <> %inf ) then
+      d(i) = dmin
+    elseif ( expected(i) == -%inf & computed(i) <> -%inf ) then
+      d(i) = dmin
+      // From now, neither of computed, nor expected is infinity
+    else
+      d(i) = max ( -log10 ( abs(computed(i)-expected(i)) / abs(expected(i)) ) , dmin )
+    end
+  end
+  //
+  // Reshape
+  d = matrix(d,nre,nce)
+endfunction
+function rtol = assert_condition2reltol ( condition )
+  // Suggests a relative error, computed from the condition number.
+  dmax = -log10(2^(-53))
+  expectedlostdigits = min(max(log10(condition),0),dmax)
+  requireddigits = dmax - expectedlostdigits
+  rtol = 10^-requireddigits
+endfunction
+function reqdigits = assert_condition2reqdigits ( condition , offset )
+  // Returns the number of required digits from the condition number and an offset
+  // offset : if offset positive, it represents the number of accepted lost digits.
+  dmax = -log10(2^(-53))
+  lostdigits = min(max(log10(condition),0),dmax) + offset
+  reqdigits = dmax - lostdigits
+endfunction
+// 
+path=specfun_getpath();
+dataset = fullfile(path,"tests","unit_tests","log1p.dataset.xcas.csv");
+dmax = -log10(2^(-53));
+table = read_csv(dataset);
+ntests = size(table,"r");
+mprintf("Dataset : %s\n",dataset);
+Dataset : F:\FORGES~1\specfun\tests\unit_tests\log1p.dataset.xcas.csv
+mprintf("Number of tests : %d\n",ntests);
+Number of tests : 54
+x = evstr(table(:,1));
+computed = specfun_log1p(x);
+expected = evstr(table(:,2));
+condition = evstr(table(:,3));
+digits = assert_computedigits ( computed , expected );
+// Accept to lose 1/2 digit more than the condition would predict
+offset = 0.5;
+requireddigits = assert_condition2reqdigits ( condition , offset );
+for i = 1 : ntests
+  if ( digits(i) < requireddigits(i) ) then
+    ok = "!!!FAIL!!!";
+  else
+    ok = "PASS";
+  end
+  mprintf("Test #%2d/%2d, x=%+e, y=%+e, e=%+e, c=%e, d=%3.1f, %s\n", ..
+    i, ntests, x(i), computed(i), expected(i) , condition(i), digits(i), ok);
+end
+Test # 1/54, x=+0.000000e+000, y=+0.000000e+000, e=+0.000000e+000, c=1.000000e+000, d=16.0, PASS
+Test # 2/54, x=+9.881313e-324, y=+9.881313e-324, e=+9.881313e-324, c=1.000000e+000, d=16.0, PASS
+Test # 3/54, x=+1.000000e-308, y=+1.000000e-308, e=+1.000000e-308, c=1.000000e+000, d=16.0, PASS
+Test # 4/54, x=+1.000000e-100, y=+1.000000e-100, e=+1.000000e-100, c=1.000000e+000, d=16.0, PASS
+Test # 5/54, x=+1.000000e-010, y=+1.000000e-010, e=+1.000000e-010, c=1.000000e+000, d=15.9, PASS
+Test # 6/54, x=+1.000000e-005, y=+9.999950e-006, e=+9.999950e-006, c=9.999950e-001, d=16.0, PASS
+Test # 7/54, x=+1.000000e-003, y=+9.995003e-004, e=+9.995003e-004, c=9.995004e-001, d=15.7, PASS
+Test # 8/54, x=+1.000000e-002, y=+9.950331e-003, e=+9.950331e-003, c=9.950413e-001, d=16.0, PASS
+Test # 9/54, x=+1.000000e-001, y=+9.531018e-002, e=+9.531018e-002, c=9.538235e-001, d=16.0, PASS
+Test #10/54, x=+1.000000e+000, y=+6.931472e-001, e=+6.931472e-001, c=7.213475e-001, d=16.0, PASS
+Test #11/54, x=+1.570796e+000, y=+9.442157e-001, e=+9.442157e-001, c=6.471143e-001, d=16.0, PASS
+Test #12/54, x=+2.000000e+000, y=+1.098612e+000, e=+1.098612e+000, c=6.068262e-001, d=16.0, PASS
+Test #13/54, x=+3.000000e+000, y=+1.386294e+000, e=+1.386294e+000, c=5.410106e-001, d=16.0, PASS
+Test #14/54, x=+3.141593e+000, y=+1.421080e+000, e=+1.421080e+000, c=5.337819e-001, d=16.0, PASS
+Test #15/54, x=+1.000000e+001, y=+2.397895e+000, e=+2.397895e+000, c=3.791204e-001, d=16.0, PASS
+Test #16/54, x=+1.000000e+002, y=+4.615121e+000, e=+4.615121e+000, c=2.145337e-001, d=16.0, PASS
+Test #17/54, x=+1.000000e+003, y=+6.908755e+000, e=+6.908755e+000, c=1.445993e-001, d=16.0, PASS
+Test #18/54, x=+1.000000e+004, y=+9.210440e+000, e=+9.210440e+000, c=1.085616e-001, d=16.0, PASS
+Test #19/54, x=+1.000000e+005, y=+1.151294e+001, e=+1.151294e+001, c=8.685795e-002, d=16.0, PASS
+Test #20/54, x=+1.000000e+010, y=+2.302585e+001, e=+2.302585e+001, c=4.342945e-002, d=16.0, PASS
+Test #21/54, x=+1.000000e+100, y=+2.302585e+002, e=+2.302585e+002, c=4.342945e-003, d=16.0, PASS
+Test #22/54, x=+1.000000e+308, y=+7.091962e+002, e=+7.091962e+002, c=1.410047e-003, d=16.0, PASS
+Test #23/54, x=+5.000000e-001, y=+4.054651e-001, e=+4.054651e-001, c=8.221012e-001, d=16.0, PASS
+Test #24/54, x=+6.250000e-002, y=+6.062462e-002, e=+6.062462e-002, c=9.702911e-001, d=16.0, PASS
+Test #25/54, x=+7.812500e-003, y=+7.782140e-003, e=+7.782140e-003, c=9.961190e-001, d=16.0, PASS
+Test #26/54, x=+9.765625e-004, y=+9.760860e-004, e=+9.760860e-004, c=9.995121e-001, d=16.0, PASS
+Test #27/54, x=+1.220703e-004, y=+1.220629e-004, e=+1.220629e-004, c=9.999390e-001, d=16.0, PASS
+Test #28/54, x=+1.525879e-005, y=+1.525867e-005, e=+1.525867e-005, c=9.999924e-001, d=16.0, PASS
+Test #29/54, x=+1.907349e-006, y=+1.907347e-006, e=+1.907347e-006, c=9.999990e-001, d=16.0, PASS
+Test #30/54, x=+2.384186e-007, y=+2.384186e-007, e=+2.384186e-007, c=9.999999e-001, d=16.0, PASS
+Test #31/54, x=+2.980232e-008, y=+2.980232e-008, e=+2.980232e-008, c=1.000000e+000, d=16.0, PASS
+Test #32/54, x=+3.725290e-009, y=+3.725290e-009, e=+3.725290e-009, c=1.000000e+000, d=16.0, PASS
+Test #33/54, x=+4.656613e-010, y=+4.656613e-010, e=+4.656613e-010, c=1.000000e+000, d=16.0, PASS
+Test #34/54, x=+5.820766e-011, y=+5.820766e-011, e=+5.820766e-011, c=1.000000e+000, d=16.0, PASS
+Test #35/54, x=+7.275958e-012, y=+7.275958e-012, e=+7.275958e-012, c=1.000000e+000, d=16.0, PASS
+Test #36/54, x=+9.094947e-013, y=+9.094947e-013, e=+9.094947e-013, c=1.000000e+000, d=16.0, PASS
+Test #37/54, x=+1.136868e-013, y=+1.136868e-013, e=+1.136868e-013, c=1.000000e+000, d=16.0, PASS
+Test #38/54, x=+1.421085e-014, y=+1.421085e-014, e=+1.421085e-014, c=1.000000e+000, d=16.0, PASS
+Test #39/54, x=-5.000000e-001, y=-6.931472e-001, e=-6.931472e-001, c=1.442695e+000, d=16.0, PASS
+Test #40/54, x=-6.250000e-002, y=-6.453852e-002, e=-6.453852e-002, c=1.032975e+000, d=16.0, PASS
+Test #41/54, x=-7.812500e-003, y=-7.843177e-003, e=-7.843177e-003, c=1.003932e+000, d=16.0, PASS
+Test #42/54, x=-9.765625e-004, y=-9.770396e-004, e=-9.770396e-004, c=1.000489e+000, d=16.0, PASS
+Test #43/54, x=-1.220703e-004, y=-1.220778e-004, e=-1.220778e-004, c=1.000061e+000, d=16.0, PASS
+Test #44/54, x=-1.525879e-005, y=-1.525891e-005, e=-1.525891e-005, c=1.000008e+000, d=16.0, PASS
+Test #45/54, x=-1.907349e-006, y=-1.907350e-006, e=-1.907350e-006, c=1.000001e+000, d=16.0, PASS
+Test #46/54, x=-2.384186e-007, y=-2.384186e-007, e=-2.384186e-007, c=1.000000e+000, d=16.0, PASS
+Test #47/54, x=-2.980232e-008, y=-2.980232e-008, e=-2.980232e-008, c=1.000000e+000, d=16.0, PASS
+Test #48/54, x=-3.725290e-009, y=-3.725290e-009, e=-3.725290e-009, c=1.000000e+000, d=16.0, PASS
+Test #49/54, x=-4.656613e-010, y=-4.656613e-010, e=-4.656613e-010, c=1.000000e+000, d=16.0, PASS
+Test #50/54, x=-5.820766e-011, y=-5.820766e-011, e=-5.820766e-011, c=1.000000e+000, d=16.0, PASS
+Test #51/54, x=-7.275958e-012, y=-7.275958e-012, e=-7.275958e-012, c=1.000000e+000, d=16.0, PASS
+Test #52/54, x=-9.094947e-013, y=-9.094947e-013, e=-9.094947e-013, c=1.000000e+000, d=16.0, PASS
+Test #53/54, x=-1.136868e-013, y=-1.136868e-013, e=-1.136868e-013, c=1.000000e+000, d=16.0, PASS
+Test #54/54, x=-1.421085e-014, y=-1.421085e-014, e=-1.421085e-014, c=1.000000e+000, d=16.0, PASS
