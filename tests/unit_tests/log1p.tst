@@ -193,7 +193,7 @@ endfunction
 
 function mat = dataset_read ( filename , commenttag , sep , verbose )
     v = mgetl(filename)
-    nrows = size(table,"r")
+    nrows = size(v,"r")
     if ( verbose ) then
         mprintf("Dataset : %s\n",filename)
         mprintf("Number of lines : %d\n",nrows)
