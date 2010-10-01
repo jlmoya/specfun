@@ -7,5 +7,6 @@ specfun (not released yet)
     * factorial
     * factoriallog
     * nchoosek
+    * pascal
  -- Michael Baudin <michael.baudin@scilab.org>  August-September 2010
 

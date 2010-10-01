@@ -7,6 +7,11 @@ The goal of this toolbox is to provide special functions.
 The following is a list of the current features: 
 * specfun_lambertw : The Lambert W-Function.
 * specfun_gammainc : The incomplete gamma function.
+* log1p : http://bugzilla.scilab.org/show_bug.cgi?id=4194
+* pascal : http://bugzilla.scilab.org/show_bug.cgi?id=7670
+* nchoosek
+* factorial
+* factoriallog
 
 The toolbox is based on macros.
 
@@ -16,8 +21,6 @@ into this module: the good module for this is distfun.
 This module depends on the apifun module.
 
 TODO : make a consistent use of the apifun module
-TODO : log1p : http://bugzilla.scilab.org/show_bug.cgi?id=4194
-TODO : pascal : http://bugzilla.scilab.org/show_bug.cgi?id=7670
 TODO : nchoosek : http://bugzilla.scilab.org/show_bug.cgi?id=7589
 TODO : erfi : http://bugzilla.scilab.org/show_bug.cgi?id=6092
 TODO : erfcinv : http://bugzilla.scilab.org/show_bug.cgi?id=6365
