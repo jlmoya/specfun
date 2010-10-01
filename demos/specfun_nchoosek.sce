@@ -1,0 +1,39 @@
+//
+// This help file was automatically generated from specfun_nchoosek.sci using help_from_sci().
+// PLEASE DO NOT EDIT
+//
+mode(1)
+//
+// Demo of specfun_nchoosek.sci
+//
+
+c = specfun_nchoosek ( 4 , 1 ) // 4
+c = specfun_nchoosek ( 5 , 0 ) // 1
+c = specfun_nchoosek ( 5 , 1 ) // 5
+c = specfun_nchoosek ( 5 , 2 ) // 10
+c = specfun_nchoosek ( 5 , 3 ) // 10
+c = specfun_nchoosek ( 5 , 4 ) // 5
+c = specfun_nchoosek ( 5 , 5 ) // 1
+halt()   // Press return to continue
+ 
+// The following test shows that the implementation is not naive
+c = nchoosek ( 10000 , 134 ) // 2.050083865024873735e307
+halt()   // Press return to continue
+ 
+// The following test shows that the implementation is vectorized.
+nchoosek (10,0:10) // [1,10,45,120,210,252,210,120,45,10,1]
+halt()   // Press return to continue
+ 
+// Generates an error
+c = specfun_nchoosek ( 17 , 18 )
+c = specfun_nchoosek ( 17 , -1 )
+c = specfun_nchoosek ( 1.5 , 0.5 )
+halt()   // Press return to continue
+ 
+//========= E N D === O F === D E M O =========//
+//
+// Load this script into the editor
+//
+filename = "specfun_nchoosek.sce";
+dname = get_absolute_file_path(filename);
+editor ( fullfile(dname,filename) );

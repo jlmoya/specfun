@@ -23,7 +23,7 @@ function b = specfun_nchoosek ( n , k )
   //   which is equivalent to ( n*(n-1)*...*(n-k+1) ) / ( k*(k-1)*...*1 ).
   //   The implementation, though, uses a robust floating point implementation.
   //
-  //   If n<0, k<0 or k>n, then an error is generated.
+  //   If n < 0, k < 0 or k > n, then an error is generated.
   //
   // Note about floating point accuracy.
   //

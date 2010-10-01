@@ -77,7 +77,13 @@ function d = assert_computedigits ( computed , expected )
   // If not, if expected is zero and computed is nonzero, then d is set to its minimum 
   // value, i.e. dmin=0.
   //
-  // The values of computed and expected cannot be exchanged.
+  // The values of computed and expected cannot be exchanged, since the relative 
+  // error is based on the expected value.
+  //
+  // The computation separates the real part and the imaginary parts of the 
+  // values.
+  // The returned number of digits is the minimum of the number of digits for the 
+  // real and imaginary parts.
   //
   // TODO : use computedigits inside a assert_digits ( computed , expected , dmin ) function
   //
@@ -131,33 +137,38 @@ function d = assert_computedigits ( computed , expected )
   //
   n = size(expected,"*")
   for i = 1 : n
-    if ( isnan(expected(i)) & isnan(computed(i)) ) then
-      d(i) = dmax
-    elseif ( isnan(expected(i)) & ~isnan(computed(i)) ) then
-      d(i) = dmin
-    elseif ( ~isnan(expected(i)) & isnan(computed(i)) ) then
-      d(i) = dmin
-      // From now, both expected and computed are non-nan
-    elseif ( expected(i) == 0 & computed(i) == 0 ) then
-      d(i) = dmax
-    elseif ( expected(i) == 0 & computed(i) <> 0 ) then
-      d(i) = dmin
-      // From now, expected(i) is non-zero
-    elseif ( expected(i) == computed(i) ) then
-      d(i) = dmax
-      // From now, expected and computed are different
-    elseif ( expected(i) == %inf & computed(i) <> %inf ) then
-      d(i) = dmin
-    elseif ( expected(i) == -%inf & computed(i) <> -%inf ) then
-      d(i) = dmin
-      // From now, neither of computed, nor expected is infinity
-    else
-      d(i) = max ( -log10 ( abs(computed(i)-expected(i)) / abs(expected(i)) ) , dmin )
-    end
+    dre = computedigits_data ( real(expected(i)) , real(computed(i)) )
+    dim = computedigits_data ( imag(expected(i)) , imag(computed(i)) )
+    d(i) = min(dre,dim)
   end
   //
   // Reshape
   d = matrix(d,nre,nce)
+endfunction
+function d = computedigits_data ( expected , computed )
+    if ( isnan(expected) & isnan(computed) ) then
+      d = dmax
+    elseif ( isnan(expected) & ~isnan(computed) ) then
+      d = dmin
+    elseif ( ~isnan(expected) & isnan(computed) ) then
+      d = dmin
+      // From now, both expected and computed are non-nan
+    elseif ( expected == 0 & computed == 0 ) then
+      d = dmax
+    elseif ( expected == 0 & computed <> 0 ) then
+      d = dmin
+      // From now, expected is non-zero
+    elseif ( expected == computed ) then
+      d = dmax
+      // From now, expected and computed are different
+    elseif ( expected == %inf & computed <> %inf ) then
+      d = dmin
+    elseif ( expected == -%inf & computed <> -%inf ) then
+      d = dmin
+      // From now, neither of computed, nor expected is infinity
+    else
+      d = max ( -log10 ( abs(computed-expected) / abs(expected) ) , dmin )
+    end
 endfunction
 function rtol = assert_condition2reltol ( condition )
   // Suggests a relative error, computed from the condition number.
@@ -173,16 +184,99 @@ function reqdigits = assert_condition2reqdigits ( condition , offset )
   lostdigits = min(max(log10(condition),0),dmax) + offset
   reqdigits = dmax - lostdigits
 endfunction
+Attention:
+L'identifiant : assert_condition2reqdigits
+ a été tronqué en : assert_condition2reqdigi.
+
+function mat = dataset_read ( filename , commenttag , sep , verbose )
+    v = mgetl(filename)
+    nrows = size(v,"r")
+    if ( verbose ) then
+        mprintf("Dataset : %s\n",filename)
+        mprintf("Number of lines : %d\n",nrows)
+    end
+    //
+    // Remove comment lines
+    for i = 1 : size(v,'*')
+        line = v(i);
+        firstchar = part(line,1)
+        if ( firstchar == commenttag ) then
+            v(i) = ""
+        end
+    end
+    //
+    // Remove empty lines
+    v(v == '') = [];
+    //
+    ns = length(sep);
+    mat = [];
+    ki = 1;
+    for i = 1 : size(v,'*')
+        line = v(i);
+        K = [strindex(line, sep)];
+        ki = 1;
+        row = [];
+        for k = K
+            row = [row, part(line,ki:k-1)];
+            ki = k + ns;
+        end
+        row = [row, part(line, ki:length(line))];
+        if (i > 1) then
+            if ( size(row,2) > size(mat,2) ) then
+                mat($,size(row,2)) = '';
+            elseif ( size(row,2) < size(mat,2) ) then
+                row(1, size(mat,2)) = '';
+            end
+        end
+        mat = [mat; row];
+    end
+    mat = strsubst(mat,"I","%i")
+endfunction
+////////////////////////////////////////////////////////////////////////
 // 
+// Check robustness
+computed = specfun_log1p([]);
+assert_equal ( computed , [] );
+//
+// IEEE values
+computed = specfun_log1p(0);
+assert_equal ( computed , 0 );
+//
+computed = specfun_log1p(%inf);
+assert_equal ( computed , %inf );
+// 
+computed = specfun_log1p(%nan);
+assert_equal ( isnan(computed) , %t );
+// 
+computed = specfun_log1p(-%inf);
+assert_equal ( computed , %inf+%pi*%i );
+//
+// A row vector
+computed = specfun_log1p(1:4);
+expected = [0.69314718055994529 1.09861228866810978 1.38629436111989057 1.60943791243410028];
+assert_equal ( computed , expected );
+//
+// A column vector
+computed = specfun_log1p((1:4)');
+expected = [0.69314718055994529 1.09861228866810978 1.38629436111989057 1.60943791243410028]';
+assert_equal ( computed , expected );
+//
+// A matrix
+computed = specfun_log1p(ones(2,3));
+expected = 0.69314718055994529 * ones(2,3);
+assert_equal ( computed , expected );
+////////////////////////////////////////////////////////////////////////
+// 
+// Check accuracy
+format("e",10);
 path=specfun_getpath();
 dataset = fullfile(path,"tests","unit_tests","log1p.dataset.xcas.csv");
-dmax = -log10(2^(-53));
-table = read_csv(dataset);
+table = dataset_read ( dataset , "#" , "," , %t );
+Dataset : L:\FORGES~1\specfun\tests\unit_tests\log1p.dataset.xcas.csv
+
+Number of lines : 89
+
 ntests = size(table,"r");
-mprintf("Dataset : %s\n",dataset);
-Dataset : F:\FORGES~1\specfun\tests\unit_tests\log1p.dataset.xcas.csv
-mprintf("Number of tests : %d\n",ntests);
-Number of tests : 54
 x = evstr(table(:,1));
 computed = specfun_log1p(x);
 expected = evstr(table(:,2));
@@ -191,66 +285,175 @@ digits = assert_computedigits ( computed , expected );
 // Accept to lose 1/2 digit more than the condition would predict
 offset = 0.5;
 requireddigits = assert_condition2reqdigits ( condition , offset );
+Attention:
+L'identifiant : assert_condition2reqdigits
+ a été tronqué en : assert_condition2reqdigi.
+
 for i = 1 : ntests
   if ( digits(i) < requireddigits(i) ) then
     ok = "!!!FAIL!!!";
   else
     ok = "PASS";
   end
-  mprintf("Test #%2d/%2d, x=%+e, y=%+e, e=%+e, c=%e, d=%3.1f, %s\n", ..
-    i, ntests, x(i), computed(i), expected(i) , condition(i), digits(i), ok);
+  if ( %t ) then
+    mprintf("Test #%2d/%2d, x=%s, y=%s, e=%s, c=%e, d=%3.1f, %s\n", ..
+      i, ntests, sci2exp(x(i)), sci2exp(computed(i)), sci2exp(expected(i)) , condition(i), digits(i), ok);
+  end
+  assert_equal ( ok , "PASS" );
 end
-Test # 1/54, x=+0.000000e+000, y=+0.000000e+000, e=+0.000000e+000, c=1.000000e+000, d=16.0, PASS
-Test # 2/54, x=+9.881313e-324, y=+9.881313e-324, e=+9.881313e-324, c=1.000000e+000, d=16.0, PASS
-Test # 3/54, x=+1.000000e-308, y=+1.000000e-308, e=+1.000000e-308, c=1.000000e+000, d=16.0, PASS
-Test # 4/54, x=+1.000000e-100, y=+1.000000e-100, e=+1.000000e-100, c=1.000000e+000, d=16.0, PASS
-Test # 5/54, x=+1.000000e-010, y=+1.000000e-010, e=+1.000000e-010, c=1.000000e+000, d=15.9, PASS
-Test # 6/54, x=+1.000000e-005, y=+9.999950e-006, e=+9.999950e-006, c=9.999950e-001, d=16.0, PASS
-Test # 7/54, x=+1.000000e-003, y=+9.995003e-004, e=+9.995003e-004, c=9.995004e-001, d=15.7, PASS
-Test # 8/54, x=+1.000000e-002, y=+9.950331e-003, e=+9.950331e-003, c=9.950413e-001, d=16.0, PASS
-Test # 9/54, x=+1.000000e-001, y=+9.531018e-002, e=+9.531018e-002, c=9.538235e-001, d=16.0, PASS
-Test #10/54, x=+1.000000e+000, y=+6.931472e-001, e=+6.931472e-001, c=7.213475e-001, d=16.0, PASS
-Test #11/54, x=+1.570796e+000, y=+9.442157e-001, e=+9.442157e-001, c=6.471143e-001, d=16.0, PASS
-Test #12/54, x=+2.000000e+000, y=+1.098612e+000, e=+1.098612e+000, c=6.068262e-001, d=16.0, PASS
-Test #13/54, x=+3.000000e+000, y=+1.386294e+000, e=+1.386294e+000, c=5.410106e-001, d=16.0, PASS
-Test #14/54, x=+3.141593e+000, y=+1.421080e+000, e=+1.421080e+000, c=5.337819e-001, d=16.0, PASS
-Test #15/54, x=+1.000000e+001, y=+2.397895e+000, e=+2.397895e+000, c=3.791204e-001, d=16.0, PASS
-Test #16/54, x=+1.000000e+002, y=+4.615121e+000, e=+4.615121e+000, c=2.145337e-001, d=16.0, PASS
-Test #17/54, x=+1.000000e+003, y=+6.908755e+000, e=+6.908755e+000, c=1.445993e-001, d=16.0, PASS
-Test #18/54, x=+1.000000e+004, y=+9.210440e+000, e=+9.210440e+000, c=1.085616e-001, d=16.0, PASS
-Test #19/54, x=+1.000000e+005, y=+1.151294e+001, e=+1.151294e+001, c=8.685795e-002, d=16.0, PASS
-Test #20/54, x=+1.000000e+010, y=+2.302585e+001, e=+2.302585e+001, c=4.342945e-002, d=16.0, PASS
-Test #21/54, x=+1.000000e+100, y=+2.302585e+002, e=+2.302585e+002, c=4.342945e-003, d=16.0, PASS
-Test #22/54, x=+1.000000e+308, y=+7.091962e+002, e=+7.091962e+002, c=1.410047e-003, d=16.0, PASS
-Test #23/54, x=+5.000000e-001, y=+4.054651e-001, e=+4.054651e-001, c=8.221012e-001, d=16.0, PASS
-Test #24/54, x=+6.250000e-002, y=+6.062462e-002, e=+6.062462e-002, c=9.702911e-001, d=16.0, PASS
-Test #25/54, x=+7.812500e-003, y=+7.782140e-003, e=+7.782140e-003, c=9.961190e-001, d=16.0, PASS
-Test #26/54, x=+9.765625e-004, y=+9.760860e-004, e=+9.760860e-004, c=9.995121e-001, d=16.0, PASS
-Test #27/54, x=+1.220703e-004, y=+1.220629e-004, e=+1.220629e-004, c=9.999390e-001, d=16.0, PASS
-Test #28/54, x=+1.525879e-005, y=+1.525867e-005, e=+1.525867e-005, c=9.999924e-001, d=16.0, PASS
-Test #29/54, x=+1.907349e-006, y=+1.907347e-006, e=+1.907347e-006, c=9.999990e-001, d=16.0, PASS
-Test #30/54, x=+2.384186e-007, y=+2.384186e-007, e=+2.384186e-007, c=9.999999e-001, d=16.0, PASS
-Test #31/54, x=+2.980232e-008, y=+2.980232e-008, e=+2.980232e-008, c=1.000000e+000, d=16.0, PASS
-Test #32/54, x=+3.725290e-009, y=+3.725290e-009, e=+3.725290e-009, c=1.000000e+000, d=16.0, PASS
-Test #33/54, x=+4.656613e-010, y=+4.656613e-010, e=+4.656613e-010, c=1.000000e+000, d=16.0, PASS
-Test #34/54, x=+5.820766e-011, y=+5.820766e-011, e=+5.820766e-011, c=1.000000e+000, d=16.0, PASS
-Test #35/54, x=+7.275958e-012, y=+7.275958e-012, e=+7.275958e-012, c=1.000000e+000, d=16.0, PASS
-Test #36/54, x=+9.094947e-013, y=+9.094947e-013, e=+9.094947e-013, c=1.000000e+000, d=16.0, PASS
-Test #37/54, x=+1.136868e-013, y=+1.136868e-013, e=+1.136868e-013, c=1.000000e+000, d=16.0, PASS
-Test #38/54, x=+1.421085e-014, y=+1.421085e-014, e=+1.421085e-014, c=1.000000e+000, d=16.0, PASS
-Test #39/54, x=-5.000000e-001, y=-6.931472e-001, e=-6.931472e-001, c=1.442695e+000, d=16.0, PASS
-Test #40/54, x=-6.250000e-002, y=-6.453852e-002, e=-6.453852e-002, c=1.032975e+000, d=16.0, PASS
-Test #41/54, x=-7.812500e-003, y=-7.843177e-003, e=-7.843177e-003, c=1.003932e+000, d=16.0, PASS
-Test #42/54, x=-9.765625e-004, y=-9.770396e-004, e=-9.770396e-004, c=1.000489e+000, d=16.0, PASS
-Test #43/54, x=-1.220703e-004, y=-1.220778e-004, e=-1.220778e-004, c=1.000061e+000, d=16.0, PASS
-Test #44/54, x=-1.525879e-005, y=-1.525891e-005, e=-1.525891e-005, c=1.000008e+000, d=16.0, PASS
-Test #45/54, x=-1.907349e-006, y=-1.907350e-006, e=-1.907350e-006, c=1.000001e+000, d=16.0, PASS
-Test #46/54, x=-2.384186e-007, y=-2.384186e-007, e=-2.384186e-007, c=1.000000e+000, d=16.0, PASS
-Test #47/54, x=-2.980232e-008, y=-2.980232e-008, e=-2.980232e-008, c=1.000000e+000, d=16.0, PASS
-Test #48/54, x=-3.725290e-009, y=-3.725290e-009, e=-3.725290e-009, c=1.000000e+000, d=16.0, PASS
-Test #49/54, x=-4.656613e-010, y=-4.656613e-010, e=-4.656613e-010, c=1.000000e+000, d=16.0, PASS
-Test #50/54, x=-5.820766e-011, y=-5.820766e-011, e=-5.820766e-011, c=1.000000e+000, d=16.0, PASS
-Test #51/54, x=-7.275958e-012, y=-7.275958e-012, e=-7.275958e-012, c=1.000000e+000, d=16.0, PASS
-Test #52/54, x=-9.094947e-013, y=-9.094947e-013, e=-9.094947e-013, c=1.000000e+000, d=16.0, PASS
-Test #53/54, x=-1.136868e-013, y=-1.136868e-013, e=-1.136868e-013, c=1.000000e+000, d=16.0, PASS
-Test #54/54, x=-1.421085e-014, y=-1.421085e-014, e=-1.421085e-014, c=1.000000e+000, d=16.0, PASS
+Test # 1/78, x=0, y=0, e=0, c=1.000000e+000, d=16.0, PASS
+
+Test # 2/78, x=9.881-324, y=9.881-324, e=9.881-324, c=1.000000e+000, d=16.0, PASS
+
+Test # 3/78, x=1.000-308, y=1.000-308, e=1.000-308, c=1.000000e+000, d=16.0, PASS
+
+Test # 4/78, x=1.000-100, y=1.000-100, e=1.000-100, c=1.000000e+000, d=16.0, PASS
+
+Test # 5/78, x=1.000D-10, y=1.000D-10, e=1.000D-10, c=1.000000e+000, d=16.0, PASS
+
+Test # 6/78, x=1.000D-05, y=1.000D-05, e=1.000D-05, c=9.999950e-001, d=16.0, PASS
+
+Test # 7/78, x=1.000D-03, y=9.995D-04, e=9.995D-04, c=9.995004e-001, d=16.0, PASS
+
+Test # 8/78, x=1.000D-02, y=9.950D-03, e=9.950D-03, c=9.950413e-001, d=16.0, PASS
+
+Test # 9/78, x=1.000D-01, y=9.531D-02, e=9.531D-02, c=9.538235e-001, d=15.8, PASS
+
+Test #10/78, x=1.000D+00, y=6.931D-01, e=6.931D-01, c=7.213475e-001, d=16.0, PASS
+
+Test #11/78, x=1.571D+00, y=9.442D-01, e=9.442D-01, c=6.471143e-001, d=16.0, PASS
+
+Test #12/78, x=2.000D+00, y=1.099D+00, e=1.099D+00, c=6.068262e-001, d=16.0, PASS
+
+Test #13/78, x=3.000D+00, y=1.386D+00, e=1.386D+00, c=5.410106e-001, d=16.0, PASS
+
+Test #14/78, x=3.142D+00, y=1.421D+00, e=1.421D+00, c=5.337819e-001, d=16.0, PASS
+
+Test #15/78, x=1.000D+01, y=2.398D+00, e=2.398D+00, c=3.791204e-001, d=16.0, PASS
+
+Test #16/78, x=1.000D+02, y=4.615D+00, e=4.615D+00, c=2.145337e-001, d=16.0, PASS
+
+Test #17/78, x=1.000D+03, y=6.909D+00, e=6.909D+00, c=1.445993e-001, d=16.0, PASS
+
+Test #18/78, x=1.000D+04, y=9.210D+00, e=9.210D+00, c=1.085616e-001, d=16.0, PASS
+
+Test #19/78, x=1.000D+05, y=1.151D+01, e=1.151D+01, c=8.685795e-002, d=16.0, PASS
+
+Test #20/78, x=1.000D+10, y=2.303D+01, e=2.303D+01, c=4.342945e-002, d=16.0, PASS
+
+Test #21/78, x=1.000+100, y=2.303D+02, e=2.303D+02, c=4.342945e-003, d=16.0, PASS
+
+Test #22/78, x=1.000+308, y=7.092D+02, e=7.092D+02, c=1.410047e-003, d=16.0, PASS
+
+Test #23/78, x=5.000D-01, y=4.055D-01, e=4.055D-01, c=8.221012e-001, d=16.0, PASS
+
+Test #24/78, x=6.250D-02, y=6.062D-02, e=6.062D-02, c=9.702911e-001, d=16.0, PASS
+
+Test #25/78, x=7.813D-03, y=7.782D-03, e=7.782D-03, c=9.961190e-001, d=16.0, PASS
+
+Test #26/78, x=9.766D-04, y=9.761D-04, e=9.761D-04, c=9.995121e-001, d=16.0, PASS
+
+Test #27/78, x=1.221D-04, y=1.221D-04, e=1.221D-04, c=9.999390e-001, d=16.0, PASS
+
+Test #28/78, x=1.526D-05, y=1.526D-05, e=1.526D-05, c=9.999924e-001, d=16.0, PASS
+
+Test #29/78, x=1.907D-06, y=1.907D-06, e=1.907D-06, c=9.999990e-001, d=16.0, PASS
+
+Test #30/78, x=2.384D-07, y=2.384D-07, e=2.384D-07, c=9.999999e-001, d=16.0, PASS
+
+Test #31/78, x=2.980D-08, y=2.980D-08, e=2.980D-08, c=1.000000e+000, d=16.0, PASS
+
+Test #32/78, x=3.725D-09, y=3.725D-09, e=3.725D-09, c=1.000000e+000, d=16.0, PASS
+
+Test #33/78, x=4.657D-10, y=4.657D-10, e=4.657D-10, c=1.000000e+000, d=16.0, PASS
+
+Test #34/78, x=5.821D-11, y=5.821D-11, e=5.821D-11, c=1.000000e+000, d=16.0, PASS
+
+Test #35/78, x=7.276D-12, y=7.276D-12, e=7.276D-12, c=1.000000e+000, d=16.0, PASS
+
+Test #36/78, x=9.095D-13, y=9.095D-13, e=9.095D-13, c=1.000000e+000, d=16.0, PASS
+
+Test #37/78, x=1.137D-13, y=1.137D-13, e=1.137D-13, c=1.000000e+000, d=16.0, PASS
+
+Test #38/78, x=1.421D-14, y=1.421D-14, e=1.421D-14, c=1.000000e+000, d=16.0, PASS
+
+Test #39/78, x=-5.000D-01, y=-6.931D-01, e=-6.931D-01, c=1.442695e+000, d=16.0, PASS
+
+Test #40/78, x=-6.250D-02, y=-6.454D-02, e=-6.454D-02, c=1.032975e+000, d=16.0, PASS
+
+Test #41/78, x=-7.813D-03, y=-7.843D-03, e=-7.843D-03, c=1.003932e+000, d=15.7, PASS
+
+Test #42/78, x=-9.766D-04, y=-9.770D-04, e=-9.770D-04, c=1.000489e+000, d=15.7, PASS
+
+Test #43/78, x=-1.221D-04, y=-1.221D-04, e=-1.221D-04, c=1.000061e+000, d=15.7, PASS
+
+Test #44/78, x=-1.526D-05, y=-1.526D-05, e=-1.526D-05, c=1.000008e+000, d=15.7, PASS
+
+Test #45/78, x=-1.907D-06, y=-1.907D-06, e=-1.907D-06, c=1.000001e+000, d=16.0, PASS
+
+Test #46/78, x=-2.384D-07, y=-2.384D-07, e=-2.384D-07, c=1.000000e+000, d=16.0, PASS
+
+Test #47/78, x=-2.980D-08, y=-2.980D-08, e=-2.980D-08, c=1.000000e+000, d=16.0, PASS
+
+Test #48/78, x=-3.725D-09, y=-3.725D-09, e=-3.725D-09, c=1.000000e+000, d=16.0, PASS
+
+Test #49/78, x=-4.657D-10, y=-4.657D-10, e=-4.657D-10, c=1.000000e+000, d=16.0, PASS
+
+Test #50/78, x=-5.821D-11, y=-5.821D-11, e=-5.821D-11, c=1.000000e+000, d=16.0, PASS
+
+Test #51/78, x=-7.276D-12, y=-7.276D-12, e=-7.276D-12, c=1.000000e+000, d=16.0, PASS
+
+Test #52/78, x=-9.095D-13, y=-9.095D-13, e=-9.095D-13, c=1.000000e+000, d=16.0, PASS
+
+Test #53/78, x=-1.137D-13, y=-1.137D-13, e=-1.137D-13, c=1.000000e+000, d=16.0, PASS
+
+Test #54/78, x=-1.421D-14, y=-1.421D-14, e=-1.421D-14, c=1.000000e+000, d=16.0, PASS
+
+Test #55/78, x=-2.000D+00, y=%i*3.142D+00, e=%i*3.142D+00, c=6.366198e-001, d=16.0, PASS
+
+Test #56/78, x=-3.000D+00, y=6.931D-01+%i*3.142D+00, e=6.931D-01+%i*3.142D+00, c=4.662511e-001, d=16.0, PASS
+
+Test #57/78, x=-4.000D+00, y=1.099D+00+%i*3.142D+00, e=1.099D+00+%i*3.142D+00, c=4.006235e-001, d=16.0, PASS
+
+Test #58/78, x=-5.000D+00, y=1.386D+00+%i*3.142D+00, e=1.386D+00+%i*3.142D+00, c=3.640215e-001, d=16.0, PASS
+
+Test #59/78, x=-6.000D+00, y=1.609D+00+%i*3.142D+00, e=1.609D+00+%i*3.142D+00, c=3.399571e-001, d=16.0, PASS
+
+Test #60/78, x=-7.000D+00, y=1.792D+00+%i*3.142D+00, e=1.792D+00+%i*3.142D+00, c=3.225840e-001, d=16.0, PASS
+
+Test #61/78, x=-8.000D+00, y=1.946D+00+%i*3.142D+00, e=1.946D+00+%i*3.142D+00, c=3.092627e-001, d=16.0, PASS
+
+Test #62/78, x=-9.000D+00, y=2.079D+00+%i*3.142D+00, e=2.079D+00+%i*3.142D+00, c=2.986104e-001, d=16.0, PASS
+
+Test #63/78, x=-1.000D+01, y=2.197D+00+%i*3.142D+00, e=2.197D+00+%i*3.142D+00, c=2.898259e-001, d=16.0, PASS
+
+Test #64/78, x=-1.100D+01, y=2.303D+00+%i*3.142D+00, e=2.303D+00+%i*3.142D+00, c=2.824089e-001, d=16.0, PASS
+
+Test #65/78, x=-1.200D+01, y=2.398D+00+%i*3.142D+00, e=2.398D+00+%i*3.142D+00, c=2.760291e-001, d=16.0, PASS
+
+Test #66/78, x=-1.300D+01, y=2.485D+00+%i*3.142D+00, e=2.485D+00+%i*3.142D+00, c=2.704586e-001, d=16.0, PASS
+
+Test #67/78, x=-1.400D+01, y=2.565D+00+%i*3.142D+00, e=2.565D+00+%i*3.142D+00, c=2.655343e-001, d=16.0, PASS
+
+Test #68/78, x=-1.500D+01, y=2.639D+00+%i*3.142D+00, e=2.639D+00+%i*3.142D+00, c=2.611359e-001, d=16.0, PASS
+
+Test #69/78, x=-1.600D+01, y=2.708D+00+%i*3.142D+00, e=2.708D+00+%i*3.142D+00, c=2.571727e-001, d=16.0, PASS
+
+Test #70/78, x=-8.090D-01-%i*5.878D-01, y=-4.812D-01-%i*1.257D+00, e=-4.812D-01-%i*1.257D+00, c=1.202442e+000, d=15.9, PASS
+
+Test #71/78, x=-3.090D-01-%i*9.511D-01, y=1.618D-01-%i*9.425D-01, e=1.618D-01-%i*9.425D-01, c=8.895624e-001, d=15.8, PASS
+
+Test #72/78, x=3.090D-01-%i*9.511D-01, y=4.812D-01-%i*6.283D-01, e=4.812D-01-%i*6.283D-01, c=7.809157e-001, d=16.0, PASS
+
+Test #73/78, x=8.090D-01-%i*5.878D-01, y=6.430D-01-%i*3.142D-01, e=6.430D-01-%i*3.142D-01, c=7.346594e-001, d=16.0, PASS
+
+Test #74/78, x=8.090D-01+%i*5.878D-01, y=6.430D-01+%i*3.142D-01, e=6.430D-01+%i*3.142D-01, c=7.346594e-001, d=16.0, PASS
+
+Test #75/78, x=3.090D-01+%i*9.511D-01, y=4.812D-01+%i*6.283D-01, e=4.812D-01+%i*6.283D-01, c=7.809157e-001, d=16.0, PASS
+
+Test #76/78, x=-3.090D-01+%i*9.511D-01, y=1.618D-01+%i*9.425D-01, e=1.618D-01+%i*9.425D-01, c=8.895624e-001, d=15.8, PASS
+
+Test #77/78, x=-8.090D-01+%i*5.878D-01, y=-4.812D-01+%i*1.257D+00, e=-4.812D-01+%i*1.257D+00, c=1.202442e+000, d=15.9, PASS
+
+Test #78/78, x=-8.090D-01-%i*5.878D-01, y=-4.812D-01-%i*1.257D+00, e=-4.812D-01-%i*1.257D+00, c=1.202442e+000, d=15.9, PASS
+

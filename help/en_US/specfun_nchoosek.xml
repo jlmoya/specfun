@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from specfun_nchoosek.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="specfun_nchoosek" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>specfun_nchoosek</refname><refpurpose>Returns the binomial number (n,k).</refpurpose>
+  </refnamediv>
+
+
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>n :</term>
+      <listitem><para> a matrix of floating point integers, must be positive</para></listitem></varlistentry>
+   <varlistentry><term>k :</term>
+      <listitem><para> a matrix of floating point integers, must be positive</para></listitem></varlistentry>
+   <varlistentry><term>n :</term>
+      <listitem><para> a matrix of floating point integers</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   b = specfun_nchoosek ( n , k )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Computes the number of k-element subsets of an n-element set.
+It is mathematically defined by n!/(k! (n-k)! )
+which is equivalent to ( n*(n-1)*...*(n-k+1) ) / ( k*(k-1)*...*1 ).
+The implementation, though, uses a robust floating point implementation.
+   </para>
+   <para>
+If n &lt; 0, k &lt; 0 or k &gt; n, then an error is generated.
+   </para>
+   <para>
+Note about floating point accuracy.
+   </para>
+   <para>
+We have factorial(170) ~ 7.e306.
+So n=170 is the greatest integer for which n! can be computed.
+If the naive formula b = n!/(k! (n-k)! )
+was used directly, the maximum value n for which
+the binomial can be computed is n = 170.
+But binomial(171,1) = 1, so there is no reason
+to prevent the computation of 1 because an intermediate
+result is greater than 1.e308.
+This is why the gammaln function, combined with exp, is used instead.
+   </para>
+   <para>
+Note about rounding for integer inputs.
+   </para>
+   <para>
+If n = 4 and k = 1, the gammaln and exp functions
+are accurate only to 1ulp. This leads to the
+result that b = 3.99...99998.
+It is the result of the fact that we use the elementary
+functions exp and gammaln.
+This is very close to 4, but is not equal to 4.
+Assume that you compute c = b (mod 4) and you
+get c = b = 3.99...99998, intead of getting c  = 0.
+This is why, when input arguments are integers,
+the result is rounded to the nearest integer with the round function.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+c = specfun_nchoosek ( 4 , 1 ) // 4
+c = specfun_nchoosek ( 5 , 0 ) // 1
+c = specfun_nchoosek ( 5 , 1 ) // 5
+c = specfun_nchoosek ( 5 , 2 ) // 10
+c = specfun_nchoosek ( 5 , 3 ) // 10
+c = specfun_nchoosek ( 5 , 4 ) // 5
+c = specfun_nchoosek ( 5 , 5 ) // 1
+
+// The following test shows that the implementation is not naive
+c = nchoosek ( 10000 , 134 ) // 2.050083865024873735e307
+
+// The following test shows that the implementation is vectorized.
+nchoosek (10,0:10) // [1,10,45,120,210,252,210,120,45,10,1]
+
+// Generates an error
+c = specfun_nchoosek ( 17 , 18 )
+c = specfun_nchoosek ( 17 , -1 )
+c = specfun_nchoosek ( 1.5 , 0.5 )
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2009 - 2010 - Michael Baudin</member>
+   <member>Copyright (C) 2009 - John Burkardt</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Introduction to discrete probabilities with Scilab", Michael Baudin, 2010</para>
+   <para>http://bugzilla.scilab.org/show_bug.cgi?id=7589, a bug report for the lack of specfun_nchoosek function in Scilab.</para>
+   <para>http://en.wikipedia.org/wiki/Binomial_coefficients</para>
+   <para>http://wiki.tcl.tk/1755</para>
+</refsection>
+</refentry>
