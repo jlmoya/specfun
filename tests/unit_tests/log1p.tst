@@ -183,7 +183,7 @@ function rtol = assert_condition2reltol ( condition )
   requireddigits = dmax - expectedlostdigits
   rtol = 10^-requireddigits
 endfunction
-function reqdigits = assert_condition2reqdigits ( condition , offset )
+function reqdigits = assert_cond2reqdigits ( condition , offset )
   // Returns the number of required digits from the condition number and an offset
   // offset : if offset positive, it represents the number of accepted lost digits.
   dmax = -log10(2^(-53))
@@ -285,14 +285,14 @@ condition = evstr(table(:,3));
 digits = assert_computedigits ( computed , expected );
 // Accept to lose 1/2 digit more than the condition would predict
 offset = 0.5;
-requireddigits = assert_condition2reqdigits ( condition , offset );
+requireddigits = assert_cond2reqdigits ( condition , offset );
 for i = 1 : ntests
   if ( digits(i) < requireddigits(i) ) then
     ok = "!!!FAIL!!!";
   else
     ok = "PASS";
   end
-  if ( %t ) then
+  if ( %f ) then
     mprintf("Test #%2d/%2d, x=%s, y=%s, e=%s, c=%e, d=%3.1f, %s\n", ..
       i, ntests, sci2exp(x(i)), sci2exp(computed(i)), sci2exp(expected(i)) , condition(i), digits(i), ok);
   end
