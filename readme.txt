@@ -13,6 +13,9 @@ The toolbox is based on macros.
 Any distribution function (cumulated or not) should not be placed 
 into this module: the good module for this is distfun.
 
+This module depends on the apifun module.
+
+TODO : make a consistent use of the apifun module
 TODO : log1p : http://bugzilla.scilab.org/show_bug.cgi?id=4194
 TODO : pascal : http://bugzilla.scilab.org/show_bug.cgi?id=7670
 TODO : nchoosek : http://bugzilla.scilab.org/show_bug.cgi?id=7589
@@ -27,8 +30,6 @@ TODO : pow2
 TODO : copysign
 TODO : scalbn
 TODO : extend nearfloat and take n, the number of floats to produce
-TODO : pow2
-TODO : copysign
 
 Author
 

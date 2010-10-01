@@ -4,5 +4,8 @@ specfun (not released yet)
     * gammainc function created
     * lambertw function created
     * log1p function created
+    * factorial
+    * factoriallog
+    * nchoosek
  -- Michael Baudin <michael.baudin@scilab.org>  August-September 2010
 

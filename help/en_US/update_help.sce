@@ -163,6 +163,9 @@ funmat = [
   "specfun_lambertw"
   "specfun_gammainc"
   "specfun_log1p"
+  "specfun_factorial"
+  "specfun_factoriallog"
+  "specfun_nchoosek"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = cwd +"../../demos";
