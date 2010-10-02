@@ -58,11 +58,7 @@ function f = specfun_factorial ( n )
   apifun_checktype ( "specfun_factorial" , n , "n" , 1 , "constant" )
   //
   apifun_checkrange ( "specfun_factorial" , n , "n" , 1 , 0 , %inf )
-  //
-  // Check that this is a flint
-  if ( or(floor(n)<>n) ) then
-    error ( msprintf(gettext("%s: Wrong content of input argument #%d: %s was expected to be a floating point integer, but has a fractionnal part."),"specfun_factorial",1,"n"))
-  end
+  specfun_checkflint ( "specfun_factorial" , n , "n" , 1 )
   //
   f = gamma ( n + 1 )
   f = round ( f )
