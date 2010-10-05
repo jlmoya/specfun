@@ -21,6 +21,7 @@ into this module: the good module for this is distfun.
 This module depends on the apifun module.
 
 TODO : make a consistent use of the apifun module
+TODO : check for arguments with imaginary part.
 TODO : nchoosek : http://bugzilla.scilab.org/show_bug.cgi?id=7589
 TODO : erfi : http://bugzilla.scilab.org/show_bug.cgi?id=6092
 TODO : erfcinv : http://bugzilla.scilab.org/show_bug.cgi?id=6365
