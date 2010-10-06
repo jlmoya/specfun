@@ -30,10 +30,17 @@ TODO : indefinite integrals : http://bugzilla.scilab.org/show_bug.cgi?id=6259
 TODO : package these functions into ATOMS when ready.
 TODO : expm1
 TODO : hypot
+TODO : extend nearfloat and take n, the number of floats to produce
 TODO : pow2
 TODO : copysign
 TODO : scalbn
-TODO : extend nearfloat and take n, the number of floats to produce
+TODO : signbit, which returns %t if sign bit is positive, %f if signbit is negative
+TODO : isfinite
+TODO : isinf
+TODO : isnormal
+TODO : fpclassify
+TODO : nexttoward
+TODO : fma (Floating multiply-add)
 
 Author
 
