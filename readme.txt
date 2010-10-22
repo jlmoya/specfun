@@ -41,6 +41,7 @@ TODO : isnormal
 TODO : fpclassify
 TODO : nexttoward
 TODO : fma (Floating multiply-add)
+TODO : atan2
 
 Author
 
