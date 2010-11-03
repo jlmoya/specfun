@@ -1,24 +1,30 @@
 Specfun toolbox
 
 Purpose
+--------
 
 The goal of this toolbox is to provide special functions.
-
-The following is a list of the current features: 
-* specfun_lambertw : The Lambert W-Function.
-* specfun_gammainc : The incomplete gamma function.
-* log1p : http://bugzilla.scilab.org/show_bug.cgi?id=4194
-* pascal : http://bugzilla.scilab.org/show_bug.cgi?id=7670
-* nchoosek
-* factorial
-* factoriallog
-
 The toolbox is based on macros.
-
 Any distribution function (cumulated or not) should not be placed 
 into this module: the good module for this is distfun.
-
 This module depends on the apifun module.
+
+
+Features
+--------
+
+The following is a list of the current features: 
+ * specfun_factorial : The factorial function
+ * specfun_factoriallog : The log-factorial function
+ * specfun_gammainc : The incomplete gamma function.
+ * specfun_lambertw : The Lambert W-Function.
+ * specfun_log1p : The incomplete gamma function.
+ * specfun_nchoosek : Returns the binomial number (n,k).
+ * specfun_pascal : Returns the Pascal matrix.
+
+
+TODO
+----
 
 TODO : make a consistent use of the apifun module
 TODO : check for arguments with imaginary part.
@@ -43,16 +49,20 @@ TODO : nexttoward
 TODO : fma (Floating multiply-add)
 TODO : atan2
 
-Author
+Authors
+------
 
 2010, DIGITEO, Michael Baudin
 2009, Pascal Getreuer
 
-Thanks
+Acknowledgements
+----------------
 
+Samuel Gougeon
 Calixte Denizet
 
 Licence
+-------
 
 This toolbox is released under the CeCILL_V2 licence :
 
