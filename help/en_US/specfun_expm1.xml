@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from specfun_expm1.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="specfun_expm1" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>specfun_expm1</refname><refpurpose>Compute exp(x)-1 accurately for small values of x.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   y = specfun_expm1 ( x )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a matrix of doubles, exp(x)-1</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Returns exp(x)-1 accurately for small values of x.
+   </para>
+   <para>
+The method suggested by Kahan is used to improve accuracy.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+specfun_expm1(2)
+
+// Plot this function for positive inputs.
+scf();
+plot(linspace(-0.5,2,1000),specfun_expm1)
+
+// Compare the precision of expm1 and exp
+// for small x: expm1 gives the exact result
+// while exp(x)-1 is not as accurate.
+x = 0.000001;
+e = 1.000000500000166666e-6 // From Wolfram Alpha
+y1 = specfun_expm1(x); abs(y1-e)/abs(e)
+y2 = exp(x)-1;  abs(y2-e)/abs(e)
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin, DIGITEO, 2010</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>Don Hatch, http://www.plunk.org/~hatch/rightway.php</para>
+   <para>http://www.opengroup.org/onlinepubs/000095399/functions/expm1.html</para>
+</refsection>
+</refentry>

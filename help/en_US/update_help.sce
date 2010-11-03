@@ -289,6 +289,7 @@ funmat = [
   "specfun_lambertw"
   "specfun_gammainc"
   "specfun_log1p"
+  "specfun_expm1"
   "specfun_factorial"
   "specfun_factoriallog"
   "specfun_nchoosek"

@@ -29,6 +29,7 @@ function flog = specfun_factoriallog ( n )
   // specfun_factoriallog(-1)
   //
   // // Plot the function
+  // scf();
   // plot(0:170,specfun_factoriallog)
   //
   // Authors

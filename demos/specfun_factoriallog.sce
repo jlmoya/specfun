@@ -16,6 +16,7 @@ specfun_factoriallog(-1)
 halt()   // Press return to continue
  
 // Plot the function
+scf();
 plot(0:170,specfun_factoriallog)
 halt()   // Press return to continue
  

@@ -14,11 +14,13 @@ Features
 --------
 
 The following is a list of the current features: 
+
+ * specfun_expm1 : Compute exp(x)-1 accurately for small values of x.
  * specfun_factorial : The factorial function
  * specfun_factoriallog : The log-factorial function
  * specfun_gammainc : The incomplete gamma function.
  * specfun_lambertw : The Lambert W-Function.
- * specfun_log1p : The incomplete gamma function.
+ * specfun_log1p : Compute log(1+x) accurately for small values of x.
  * specfun_nchoosek : Returns the binomial number (n,k).
  * specfun_pascal : Returns the Pascal matrix.
 

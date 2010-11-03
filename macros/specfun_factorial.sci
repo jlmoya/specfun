@@ -41,6 +41,7 @@ function f = specfun_factorial ( n )
   // specfun_factorial(171) // %inf
   //
   // // Plot the function on all its range.
+  // scf();
   // plot ( 1:170 , specfun_factorial , "b-o" )
   // h = gcf();
   // h.children.log_flags="nln";

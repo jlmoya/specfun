@@ -105,7 +105,7 @@ for k = 1 : ntests
     r = ceil(abs(computed-f)/f/%eps);
     mprintf("n=%d, r=%d\n",n,r)
   end
-  assert_close ( computed, f, 200*%eps );
+  assert_close ( computed, f, 2^9*%eps );
 end
 //
 assert_equal ( specfun_factorial(171) , %inf );

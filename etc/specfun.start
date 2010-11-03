@@ -1,6 +1,7 @@
 // Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 // Copyright (C) 2008 - INRIA - Michael Baudin
 // Copyright (C) 2008 - INRIA - Allan CORNET
+// Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -8,72 +9,82 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-//
-// specfun.start --
-//   Startup macros for the Specfun Scilab Toolbox
-//
+function root_tlbx = loadspecfunlib ()
 
-mprintf("Start Specfun\n");
+    mprintf("Start specfun\n");
+
+
+
+    etc_tlbx  = get_absolute_file_path("specfun.start");
+    etc_tlbx  = getshortpathname(etc_tlbx);
+    root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
+
+    //Load  functions library
+    // =============================================================================
+
+    if ( %t ) then
+        mprintf("\tLoad macros\n");
+        pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
+        specfunlib  = lib(pathmacros);
+    end
+
+    // load gateways
+    // =============================================================================
+
+    if ( %f ) then
+        mprintf("\tLoad gateways\n");
+        ilib_verbose(0);
+        exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
+    end
+
+    // Load and add help chapter
+    // =============================================================================
+
+    if or(getscilabmode() == ["NW";"STD"]) then
+        mprintf("\tLoad help\n");
+        path_addchapter = pathconvert(root_tlbx+"/jar");
+        if ( isdir(path_addchapter) <> [] ) then
+            add_help_chapter("specfun", path_addchapter, %F);
+        end
+    end
+
+    // add demos
+    // =============================================================================
+
+    if ( %t ) then
+        if or(getscilabmode() == ["NW";"STD"]) then
+            mprintf("\tLoad demos\n");
+            pathdemos = pathconvert(root_tlbx+"/demos/specfun.dem.gateway.sce",%f,%t);
+            add_demo("specfun",pathdemos);
+        end
+    end
+
+    // ====================================================================
+    // A Welcome message.
+
+    if ( %f ) then
+    mprintf("\tType ""help specfun_overview"" for quick start.\n");
+    end
+    mprintf("\tType ""demo_gui()"" and search for ""specfun"" for Demonstrations.\n");
+
+    // =============================================================================
+    // Create a function which returns the path to the module
+
+    longpath = getlongpathname(root_tlbx)
+    deff("path=specfun_getpath()","path="""+longpath+"""");
+    
+    // =============================================================================
+    // Create variables at level #0
+    
+    [specfunlib,specfun_getpath] = resume(specfunlib,specfun_getpath)
+
+endfunction
 
 if ( isdef("specfunlib") ) then
-	warning("	Library is already loaded");
-        return;
+    warning("	Library is already loaded (""ulink(); clear specfunlib;"" to unload.)");
+    return;
 end
 
-
-etc_tlbx  = get_absolute_file_path("specfun.start");
-etc_tlbx  = getshortpathname(etc_tlbx);
-root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
-
-//Load  functions library
-// =============================================================================
-
-mprintf("\tLoad macros\n");
-pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
-specfunlib  = lib(pathmacros);
-clear pathmacros;
-
-// load gateways
-// =============================================================================
-
-if ( %f ) then
-  mprintf("\tLoad gateways\n");
-  ilib_verbose(0);
-  exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
-end
-
-// Load and add help chapter
-// =============================================================================
-
-if or(getscilabmode() == ["NW";"STD"]) then
-    mprintf("\tLoad help\n");
-    path_addchapter = pathconvert(root_tlbx+"/jar");
-    if ( isdir(path_addchapter) <> [] ) then
-        add_help_chapter("Specfun", path_addchapter, %F);
-    clear add_help_chapter;
-    end
-end
-
-// add demos
-// =============================================================================
-
-if ( %t ) then
-if or(getscilabmode() == ["NW";"STD"]) then
-    mprintf("\tLoad demos\n");
-    pathdemos = pathconvert(root_tlbx+"/demos/specfun.dem.gateway.sce",%f,%t);
-    add_demo("Specfun",pathdemos);
-    clear pathdemos ;
-end
-end
-
-// =============================================================================
-// Create a function which returns the path to the module
-
-deff("path=specfun_getpath()","path="""+root_tlbx+"""");
-// =============================================================================
-
-clear root_tlbx;
-clear etc_tlbx;
-
-
+loadspecfunlib();
+clear loadspecfunlib;
 

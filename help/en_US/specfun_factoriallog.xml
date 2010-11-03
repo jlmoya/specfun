@@ -61,6 +61,7 @@ specfun_factoriallog(1.5)
 specfun_factoriallog(-1)
 
 // Plot the function
+scf();
 plot(0:170,specfun_factoriallog)
 
    ]]></programlisting>

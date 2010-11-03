@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>specfun_log1p</refname><refpurpose>The incomplete gamma function.</refpurpose>
+    <refname>specfun_log1p</refname><refpurpose>Compute log(1+x) accurately for small values of x.</refpurpose>
   </refnamediv>
 
 
@@ -57,6 +57,7 @@ The method suggested by Kahan is used to improve accuracy.
 specfun_log1p(2)
 
 // Plot this function for positive inputs.
+scf();
 plot(linspace(-0.5,2,1000),specfun_log1p)
 
 // Compare the precision of log1p and log

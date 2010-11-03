@@ -23,24 +23,25 @@
 // ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE 
 // POSSIBILITY OF SUCH DAMAGE.
 
-function w = specfun_lambertw ( b , z )
+function w = specfun_lambertw ( varargin )
   // The Lambert W-Function.
   //
   // Calling Sequence
+  //   w = specfun_lambertw ( z )
   //   w = specfun_lambertw ( b , z )
   //
   // Parameters
-  //   b : a matrix of doubles
+  //   b : a matrix of doubles (default b = 0)
   //   z : a matrix of doubles
   //   w : a matrix of doubles
   //
   // Description
-  //   W = LAMBERTW(Z) computes the principal value of the Lambert 
+  //   W = specfun_lambertw(Z) computes the principal value of the Lambert 
   //   W-Function, the solution of Z = W*exp(W).  Z may be a 
   //   complex scalar or array.  For real Z, the result is real on
   //   the principal branch for Z >= -1/e.
   //
-  //   W = LAMBERTW(B,Z) specifies which branch of the Lambert 
+  //   W = specfun_lambertw(B,Z) specifies which branch of the Lambert 
   //   W-Function to compute.  If Z is an array, B may be either an
   //   integer array of the same size as Z or an integer scalar.
   //   If Z is a scalar, B may be an array of any size.
@@ -107,12 +108,21 @@ function w = specfun_lambertw ( b , z )
   // Bibliography
   //   http://www.mathworks.com/matlabcentral/fileexchange/6909
   
-  [lhs,rhs]=argn()
+  [lhs, rhs] = argn()
+  apifun_checkrhs ( "specfun_lambertw" , rhs , 1:2 )
+  apifun_checklhs ( "specfun_lambertw" , lhs , 1 )
+  //
   if ( rhs == 1 ) then
-    z = b
+    z = varargin(1)
     b = 0
+  else
+    b = varargin(1)
+    z = varargin(2)
   end
-  
+  //
+  apifun_checktype ( "specfun_lambertw" , b , "b" , 1 , "constant" )
+  apifun_checktype ( "specfun_lambertw" , z , "z" , 2 , "constant" )
+  //
   // Use asymptotic expansion w = log(z) - log(log(z)) for most z
   tmp = log(z + (z == 0)) + %i*b*6.28318530717958648
   w = tmp - log(tmp + (tmp == 0))

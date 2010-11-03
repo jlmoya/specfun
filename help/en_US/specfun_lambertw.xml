@@ -44,13 +44,13 @@
 <refsection>
    <title>Description</title>
    <para>
-W = LAMBERTW(Z) computes the principal value of the Lambert
+W = specfun_lambertw(Z) computes the principal value of the Lambert
 W-Function, the solution of Z = W*exp(W).  Z may be a
 complex scalar or array.  For real Z, the result is real on
 the principal branch for Z &gt;= -1/e.
    </para>
    <para>
-W = LAMBERTW(B,Z) specifies which branch of the Lambert
+W = specfun_lambertw(B,Z) specifies which branch of the Lambert
 W-Function to compute.  If Z is an array, B may be either an
 integer array of the same size as Z or an integer scalar.
 If Z is a scalar, B may be an array of any size.

@@ -77,6 +77,6 @@ assert_close ( y , 1 , %eps );
 // This is why we may compute the complementary probability with
 // the tail option.
 y = specfun_gammainc(40,1,"upper");
-assert_close ( y , 4.248354255291594e-018 , %eps );
+assert_close ( y , 4.248354255291594e-018 , 10*%eps );
 //
 

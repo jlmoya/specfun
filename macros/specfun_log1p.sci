@@ -7,7 +7,7 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function y = specfun_log1p ( x )
-  // The incomplete gamma function.
+  // Compute log(1+x) accurately for small values of x.
   //
   // Calling Sequence
   //   y = specfun_log1p ( x )
@@ -25,6 +25,7 @@ function y = specfun_log1p ( x )
   // specfun_log1p(2)
   //
   // // Plot this function for positive inputs.
+  // scf();
   // plot(linspace(-0.5,2,1000),specfun_log1p)
   //
   // // Compare the precision of log1p and log
@@ -47,16 +48,11 @@ function y = specfun_log1p ( x )
   //   Robert Sedgewick and Kevin Wayne, "Floating Point", http://www.cs.princeton.edu/introcs/91float/
   //   W. Kahan, "A Logarithm Too Clever by Half", 2004, http://www.cs.berkeley.edu/~wkahan/LOG10HAF.TXT
 
-  [lhs,rhs]=argn()
-  if ( rhs <> 1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while %d is expected."), "specfun_log1p", rhs , 1 )
-    error(errmsg)
-  end
+  [lhs, rhs] = argn()
+  apifun_checkrhs ( "specfun_log1p" , rhs , 1 )
+  apifun_checklhs ( "specfun_log1p" , lhs , 1 )
   //
-  if ( type(x)<>1 ) then
-    errmsg = msprintf(gettext("%s: Unexpected type for argument #%d. Expected constant but got %s instead."), "specfun_log1p", 1 , typeof(x))
-    error(errmsg)
-  end
+  apifun_checktype ( "specfun_log1p" , x , "x" , 1 , "constant" )
   //
   y = x
   //

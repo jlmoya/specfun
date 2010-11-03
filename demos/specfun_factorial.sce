@@ -24,6 +24,7 @@ specfun_factorial(171) // %inf
 halt()   // Press return to continue
  
 // Plot the function on all its range.
+scf();
 plot ( 1:170 , specfun_factorial , "b-o" )
 h = gcf();
 h.children.log_flags="nln";

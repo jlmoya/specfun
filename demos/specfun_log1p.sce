@@ -11,6 +11,7 @@ specfun_log1p(2)
 halt()   // Press return to continue
  
 // Plot this function for positive inputs.
+scf();
 plot(linspace(-0.5,2,1000),specfun_log1p)
 halt()   // Press return to continue
  
