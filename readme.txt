@@ -51,6 +51,16 @@ TODO : nexttoward
 TODO : fma (Floating multiply-add)
 TODO : atan2
 
+Forge
+-----
+
+http://forge.scilab.org/index.php/p/specfun/
+
+ATOMS
+-----
+
+http://atoms.scilab.org/toolboxes/specfun
+
 Authors
 ------
 
