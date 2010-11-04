@@ -23,6 +23,12 @@ specfun_gammainc(40,1) // Expected : 1
 specfun_gammainc(40,1,"upper") // Expected : 4.248354255291594e-018
 halt()   // Press return to continue
  
+// Show the expansion of a
+x = [1 2 3;4 5 6];
+a = 2;
+specfun_gammainc(x,a)
+halt()   // Press return to continue
+ 
 //========= E N D === O F === D E M O =========//
 //
 // Load this script into the editor

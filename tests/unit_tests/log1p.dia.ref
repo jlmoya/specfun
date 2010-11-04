@@ -268,7 +268,7 @@ format("e",10);
 path=specfun_getpath();
 dataset = fullfile(path,"tests","unit_tests","log1p.dataset.xcas.csv");
 table = dataset_read ( dataset , "#" , "," , %t );
-Dataset : /home/mb/Forge/specfun/specfun/tests/unit_tests/log1p.dataset.xcas.csv
+Dataset : F:\ForgeScilab\specfun\tests\unit_tests\log1p.dataset.xcas.csv
 Number of lines : 89
 ntests = size(table,"r");
 x = evstr(table(:,1));

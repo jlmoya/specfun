@@ -1,4 +1,10 @@
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
+//
+// This file must be used under the terms of the CeCILL.
+// This source file is licensed as described in the file COPYING, which
+// you should have received as part of this distribution.  The terms
+// are also available at
+// http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 // Updates the .xml files by deleting existing files and 
 // creating them again from the .sci with help_from_sci.
@@ -27,7 +33,7 @@ function b = isContentUptodate ( content , filename )
   //     The content comparison ignores the leading and trailing blanks.
   //   </listitem>
   // </itemizedlist>
-  //   Last update : 01/10/2010.
+  //   Last update : 02/09/2010.
   //
   // Example
   //   // TODO...
@@ -36,17 +42,6 @@ function b = isContentUptodate ( content , filename )
   //   2010 - DIGITEO - Michael Baudin
   //   
   
-  //
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "isContentUptodate" , rhs , 2 )
-  apifun_checklhs ( "isContentUptodate" , lhs , 1 )
-  //
-  apifun_checktype ( "isContentUptodate" , content , "content" , 1 , "string" )
-  apifun_checktype ( "isContentUptodate" , filename , "filename" , 2 , "string" )
-  //
-  apifun_checkveccol ( "isContentUptodate" , content , "content" , 1 , size(content,"*") )
-  apifun_checkscalar ( "isContentUptodate" , filename , "filename" , 2 )
-  //
   b = %t
   if ( fileinfo(filename) == [] ) then
     b = %f
@@ -65,7 +60,7 @@ function b = fileUpdateIfNeeded ( content , filename )
   //   b = fileUpdateIfNeeded ( content , filename )
   //
   // Parameters
-  //   content : a matrix of strings, the new content
+  //   content : a 1x1 matrix of strings, the new content
   //   filename : a 1x1 matrix of strings, the file to be checked.
   //   b : a 1x1 matrix of booleans
   //
@@ -84,17 +79,6 @@ function b = fileUpdateIfNeeded ( content , filename )
   //   2010 - DIGITEO - Michael Baudin
   //   
 
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "fileUpdateIfNeeded" , rhs , 2 )
-  apifun_checklhs ( "fileUpdateIfNeeded" , lhs , 1 )
-  //
-  apifun_checktype ( "fileUpdateIfNeeded" , content , "content" , 1 , "string" )
-  apifun_checktype ( "fileUpdateIfNeeded" , filename , "filename" , 2 , "string" )
-  //
-  apifun_checkveccol ( "fileUpdateIfNeeded" , content , "content" , 1 , size(content,"*") )
-  apifun_checkscalar ( "fileUpdateIfNeeded" , filename , "filename" , 2 )
-  //
-
   b = isContentUptodate ( content , filename )
   if ( ~b ) then
     r = mputl ( content , filename )
@@ -104,18 +88,20 @@ function b = fileUpdateIfNeeded ( content , filename )
   end
 endfunction
 
-function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename )
+function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename , verbose )
   // Update the help and the demos from the .sci files.
   //
   // Calling Sequence
-  //   updatehelp ( funarray , helpdir , macrosdir , demosdir )
+  //   updatehelp ( funarray , helpdir , macrosdir , demosdir , modulename , verbose )
   //
   // Parameters
-  //   funarray : column matrix of strings, the list of functions to update
-  //   helpdir : a 1x1 matrix of strings, the help directory
-  //   macrosdir : a 1x1 matrix of strings, the macros directory
-  //   demosdir : a 1x1 matrix of strings, the demonstration directory
-  //   modulename : a 1x1 matrix of strings, the name of the module
+  //   funarray : column matrix of strings. The list of functions to update
+  //   helpdir : the help directory
+  //   macrosdir : the macros directory
+  //   demosdir : the demonstration directory
+  //   modulename: a 1x1 matrix of strings, the name of the module to update
+  //   verbose: a 1x1 matrix of booleans, verbose = %t prints messages
+  //   modulename : the name of the module
   //
   // Description
   //   Update the .xml help files and the demos scripts
@@ -127,44 +113,23 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename )
   //   Generates a demonstration gateway.
   //
   //   If demosdir is an empty matrix, do not generate the demonstrations.
-  //   Last update : 02/09/2010.
+  //   Last update : 04/10/2010.
   //
   // Author
   //   2010, Michael Baudin
-
-  //
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "helpupdate" , rhs , 5 )
-  apifun_checklhs ( "helpupdate" , lhs , 1 )
-
-  //
-  apifun_checktype ( "helpupdate" , funarray , "funarray" , 1 , "string" )
-  apifun_checktype ( "helpupdate" , helpdir , "helpdir" , 2 , "string" )
-  apifun_checktype ( "helpupdate" , macrosdir , "macrosdir" , 3 , "string" )
-  apifun_checktype ( "helpupdate" , demosdir , "demosdir" , 4 , "string" )
-  apifun_checktype ( "helpupdate" , modulename , "modulename" , 5 , "string" )
-  //
-  apifun_checkveccol ( "helpupdate" , funarray , "funarray" , 1 , size(funarray,"*") )
-  apifun_checkscalar ( "helpupdate" , helpdir , "helpdir" , 2 )
-  apifun_checkscalar ( "helpupdate" , macrosdir , "macrosdir" , 3 )
-  apifun_checkscalar ( "helpupdate" , demosdir , "demosdir" , 4 )
-  apifun_checkscalar ( "helpupdate" , modulename , "modulename" , 5 )
-  //
+  
   if ( fileinfo ( helpdir ) == [] ) then
-    error(sprintf(gettext("%s: Wrong help directory: %s does not exist.\n"),"updatehelp",filenormalize(helpdir)));
+    error(sprintf(gettext("%s: Wrong help directory: %s does not exist.\n"),"updatehelp",helpdir));
   end
   if ( fileinfo ( macrosdir ) == [] ) then
-    error(sprintf(gettext("%s: Wrong macros directory: %s does not exist.\n"),"updatehelp",filenormalize(macrosdir)));
+    error(sprintf(gettext("%s: Wrong macros directory: %s does not exist.\n"),"updatehelp",macrosdir));
   end
   if ( demosdir <> [] ) then
     if ( fileinfo ( demosdir ) == [] ) then
-      error(sprintf(gettext("%s: Wrong demos directory: %s does not exist.\n"),"updatehelp",filenormalize(demosdir)));
+      error(sprintf(gettext("%s: Wrong demos directory: %s does not exist.\n"),"updatehelp",demosdir));
     end
   end
   
-  //
-  // Make funarray into a vector column
-  funarray = funarray(:)
   //
   // 2. Generate each .xml and each .sce from the .sci
   flist = ls(macrosdir)';
@@ -173,7 +138,9 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename )
     kf = find(funarray==basename(f))
     if ( issci <> [] & kf <> [] ) then
       scifile = fullfile ( macrosdir , f )
-      mprintf("Processing %s\n",scifile);
+      if ( verbose ) then
+        mprintf("Processing %s\n",scifile);
+      end
       funname = funarray(kf)
       xmlfile = fullfile ( helpdir , funname + ".xml" )
       // Generate the xml and the demo content
@@ -183,12 +150,10 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename )
       helptxt(k:k+2) = []
       // Update the xml file, if necessary
       isuptodate = fileUpdateIfNeeded ( helptxt , xmlfile )
-      if ( isuptodate ) then
-        changetxt = "(XML Up-to-date)"
-      else
+      if ( ~isuptodate & verbose ) then
         changetxt = "XML Changed"
+        mprintf("  %s %s\n",changetxt,xmlfile);
       end
-      mprintf("  %s %s\n",changetxt,xmlfile);
       // Create the demo
       if ( demosdir <> [] ) then
         demofile = fullfile ( demosdir , funname + ".sce" )
@@ -208,12 +173,10 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename )
         demotxt = [header;demotxt;footer]
         // Update the demo file, if necessary
         isuptodate = fileUpdateIfNeeded ( demotxt , demofile )
-        if ( isuptodate ) then
-          changetxt = "(SCE Up-to-date)"
-        else
+        if ( ~isuptodate & verbose ) then
           changetxt = "SCE Changed"
+          mprintf("  %s %s\n",changetxt,demofile);
         end
-        mprintf("  %s %s\n",changetxt,demofile);
       end
     end
   end
@@ -225,6 +188,7 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename )
   // To make so, use the list of .sce files in the demo dir and 
   /// not simply the funarray.
   if ( demosdir <> [] ) then
+    thisgateway = modulename+".dem.gateway.sce";
     gatetxt = []
     gatetxt ($+1) = "// This help file was automatically generated using helpupdate"
     gatetxt ($+1) = "// PLEASE DO NOT EDIT"
@@ -233,8 +197,7 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename )
     flist = ls(demosdir)';
     for f = flist
       issce = regexp(f,"/(.*).sce/");
-      isgateway = regexp(f,"/(.*).gateway.sce/");
-      if ( issce <> [] & isgateway == [] ) then
+      if ( issce <> [] & f <> thisgateway ) then
         flen = length(f)
         funname = part(f,[1:flen-4])
         gatetxt($+1) = """" + funname + """, """ + funname + ".sce""; .."
@@ -246,38 +209,13 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename )
     gatefile = fullfile ( demosdir , modulename+".dem.gateway.sce" )
     // Update the gateway file, if necessary
     isuptodate = fileUpdateIfNeeded ( gatetxt , gatefile )
-    if ( isuptodate ) then
-      changetxt = "(SCE Gateway Up-to-date)"
-    else
+    if ( ~isuptodate & verbose ) then
       changetxt = "SCE Gateway Changed"
+      mprintf("%s %s\n",changetxt,gatefile);
     end
-    mprintf("%s %s\n",changetxt,gatefile);
   end
 endfunction
 
-function str = filenormalize(name)
-  // Normalize a path to a file or directory.
-  //
-  // Calling Sequence
-  //   str = filenormalize(name)
-  //
-  // Parameters
-  //   name : a 1x1 matrix of strings, the path to a file, directory or link
-  //   str : a 1x1 matrix of strings, the normalized path 
-  //
-  // Description
-  //   Replaces \ with /
-  //  For a complete implementation, see :
-  //  http://flibs.cvs.sourceforge.net/viewvc/flibs/src/filedir/m_vfile.f90?revision=1.4&view=markup
-  //
-  // Examples
-  // name = "F:\ForgeScilab\assert\help\en_US";
-  // str = filenormalize(name)
-  // expected = "F:/ForgeScilab/assert/help/en_US"
-  //
-  
-  str = strsubst(name,"\","/")
-endfunction
 //
 cwd = get_absolute_file_path("update_help.sce");
 mprintf("Working dir = %s\n",cwd);
@@ -298,5 +236,5 @@ funmat = [
 macrosdir = cwd +"../../macros";
 demosdir = cwd +"../../demos";
 modulename = "specfun";
-helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename )
+helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 

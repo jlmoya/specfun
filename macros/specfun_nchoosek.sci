@@ -19,9 +19,17 @@ function b = specfun_nchoosek ( n , k )
   //
   // Description
   //   Computes the number of k-element subsets of an n-element set.
-  //   It is mathematically defined by n!/(k! (n-k)! )
+  //   It is mathematically defined by 
+  //
+  //   <latex>
+  //   \begin{eqnarray}
+  //   \frac{n!}{k! (n-k)!}
+  //   \end{eqnarray}
+  //   </latex>
+  //
   //   which is equivalent to ( n*(n-1)*...*(n-k+1) ) / ( k*(k-1)*...*1 ).
-  //   The implementation, though, uses a robust floating point implementation.
+  //   The implementation, though, uses a robust floating point implementation, 
+  //   based on the gammaln and exp functions.
   //
   //   If n < 0, k < 0 or k > n, then an error is generated.
   //
@@ -60,10 +68,14 @@ function b = specfun_nchoosek ( n , k )
   // c = specfun_nchoosek ( 5 , 5 ) // 1
   //
   // // The following test shows that the implementation is not naive
-  // c = nchoosek ( 10000 , 134 ) // 2.050083865024873735e307
+  // c = specfun_nchoosek ( 10000 , 134 ) // 
+  // exact = 2.050083865033972676e307
+  // relerror = abs(c-exact)/exact
+  // // On a Windows system, we got ~ 1.e-11, which shows that the implementation 
+  // // was, in this case, accurate up to 11 digits (instead of 15-17).
   //
   // // The following test shows that the implementation is vectorized.
-  // nchoosek (10,0:10) // [1,10,45,120,210,252,210,120,45,10,1]
+  // specfun_nchoosek (10,0:10) // [1,10,45,120,210,252,210,120,45,10,1]
   //
   // // Generates an error
   // c = specfun_nchoosek ( 17 , 18 ) 

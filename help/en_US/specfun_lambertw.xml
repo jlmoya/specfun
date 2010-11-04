@@ -24,6 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
+   w = specfun_lambertw ( z )
    w = specfun_lambertw ( b , z )
    
    </synopsis>
@@ -33,7 +34,7 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>b :</term>
-      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles (default b = 0)</para></listitem></varlistentry>
    <varlistentry><term>z :</term>
       <listitem><para> a matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>w :</term>

@@ -38,7 +38,7 @@
    <varlistentry><term>a :</term>
       <listitem><para> a matrix of doubles, the shape parameter of the gamma density.</para></listitem></varlistentry>
    <varlistentry><term>tail :</term>
-      <listitem><para> a 1 x 1 matrix of strings, the tail of the CDF function. Set tail="lower" to get the probability from the CDF gamma distribution function, set tail="upper" to get the complementary probability, that is q = 1-p. The default is tail="lower".</para></listitem></varlistentry>
+      <listitem><para> a 1 x 1 matrix of strings, the tail of the CDF function, "upper" or "lower" (default tail="lower"). Set tail="lower" to get the probability from the CDF gamma distribution function, set tail="upper" to get the complementary probability, that is q = 1-p.</para></listitem></varlistentry>
    <varlistentry><term>y :</term>
       <listitem><para> a matrix of doubles, the incomplete gamma function.</para></listitem></varlistentry>
    </variablelist>
@@ -47,12 +47,35 @@
 <refsection>
    <title>Description</title>
    <para>
-Returns the incomplete gamma function.
+Returns the incomplete gamma function.  If tail="lower", the function definition is:
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+f(x,a) = \frac{1}{\Gamma(a)}\int_0^x e^{-t} t^{a-1} dt
+\end{eqnarray}
+</latex>
    </para>
    <para>
 The tail option may be used to overcome the limitation of floating point
-arithmetic. We may use this option when the output of the gamminc
-function is very close to 1. See below for an example.
+arithmetic.
+If tail="upper", the function definition is:
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+f(x,a) = 1 - \frac{1}{\Gamma(a)}\int_0^x  e^{-t} t^{a-1} dt
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+We may use tail="upper" when the output of the gamminc
+function with tail="lower" is very close to 1.
+   </para>
+   <para>
+If any of the input arguments a or x is a 1-by-1 matrix while the other one is a m-by-n matrix,
+then the 1-by-1 matrix is expanded to m-by-n.
+If the sizes of the two arguments do not match, we generate an error.
    </para>
    <para>
 </para>
@@ -75,6 +98,11 @@ specfun_gammainc(40,1) // Expected : 1
 // the tail option.
 specfun_gammainc(40,1,"upper") // Expected : 4.248354255291594e-018
 
+// Show the expansion of a
+x = [1 2 3;4 5 6];
+a = 2;
+specfun_gammainc(x,a)
+
    ]]></programlisting>
 </refsection>
 
@@ -83,11 +111,5 @@ specfun_gammainc(40,1,"upper") // Expected : 4.248354255291594e-018
    <simplelist type="vert">
    <member>Michael Baudin, DIGITEO, 2010</member>
    </simplelist>
-</refsection>
-
-<refsection>
-   <title>Bibliography</title>
-   <para>http://bugzilla.scilab.org/show_bug.cgi?id=7647</para>
-   <para>http://lists.scilab.org/cgi-bin/ezmlm-browse?list=dev&amp;cmd=showmsg&amp;msgnum=1889</para>
 </refsection>
 </refentry>
