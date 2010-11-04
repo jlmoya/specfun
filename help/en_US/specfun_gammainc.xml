@@ -34,9 +34,9 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>x :</term>
-      <listitem><para> a matrix of doubles, the upper limit of integration of the gamma density.</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles, the upper limit of integration of the gamma density. Must be real (not complex) and nonnegative.</para></listitem></varlistentry>
    <varlistentry><term>a :</term>
-      <listitem><para> a matrix of doubles, the shape parameter of the gamma density.</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles, the shape parameter of the gamma density. Must be real (not complex) and nonnegative.</para></listitem></varlistentry>
    <varlistentry><term>tail :</term>
       <listitem><para> a 1 x 1 matrix of strings, the tail of the CDF function, "upper" or "lower" (default tail="lower"). Set tail="lower" to get the probability from the CDF gamma distribution function, set tail="upper" to get the complementary probability, that is q = 1-p.</para></listitem></varlistentry>
    <varlistentry><term>y :</term>
@@ -76,6 +76,10 @@ function with tail="lower" is very close to 1.
 If any of the input arguments a or x is a 1-by-1 matrix while the other one is a m-by-n matrix,
 then the 1-by-1 matrix is expanded to m-by-n.
 If the sizes of the two arguments do not match, we generate an error.
+   </para>
+   <para>
+If a=0 and tail=="lower", we return y=1, whatever the value of x.
+If a=0 and tail=="upper", we return y=0, whatever the value of x.
    </para>
    <para>
 </para>

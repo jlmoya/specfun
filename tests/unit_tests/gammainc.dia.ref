@@ -97,3 +97,40 @@ ierr = execstr(instr,"errcatch");
 errmsg = lasterror();
 assert_equal ( ierr , 10000 );
 assert_equal ( errmsg , "specfun_gammainc: Arguments #1 and #2 do not match. Size of x is [1,6] while size of a is [2,3]." );
+//
+// Process the special case a=0
+x = [0 1 2 3 4 5 6 7 8 9 10];
+a = [0 1 0 2 0 3 0 4 0 5 0];
+computed = specfun_gammainc(x,a,"lower");
+expected = [
+   1.000000000000000
+   0.632120558828558
+   1.000000000000000
+   0.800851726528544
+   1.000000000000000
+   0.875347980516919
+   1.000000000000000
+   0.918234583755278
+   1.000000000000000
+   0.945036358504895
+   1.000000000000000
+]';
+assert_close ( computed , expected , 10 * %eps );
+//
+x = [0 1 2 3 4 5 6 7 8 9 10];
+a = [0 1 0 2 0 3 0 4 0 5 0];
+computed = specfun_gammainc(x,a,"upper");
+expected = [
+                   0
+   0.367879441171442
+                   0
+   0.199148273471456
+                   0
+   0.124652019483081
+                   0
+   0.081765416244722
+                   0
+   0.054963641495105
+                   0
+]';
+assert_close ( computed , expected , 10 * %eps );
