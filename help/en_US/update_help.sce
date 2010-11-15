@@ -216,6 +216,7 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename , v
   end
 endfunction
 
+///////////////////////////////////////////////////////////////////////////
 //
 cwd = get_absolute_file_path("update_help.sce");
 mprintf("Working dir = %s\n",cwd);
@@ -228,10 +229,23 @@ funmat = [
   "specfun_gammainc"
   "specfun_log1p"
   "specfun_expm1"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = cwd +"../../demos";
+modulename = "specfun";
+helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
+
+//
+// Generate the Discrete Maths help
+mprintf("Updating specfun/discrete\n");
+helpdir = fullfile(cwd,"discrete");
+funmat = [
   "specfun_factorial"
   "specfun_factoriallog"
   "specfun_nchoosek"
   "specfun_pascal"
+  "specfun_combine"
+  "specfun_combinerepeat"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = cwd +"../../demos";

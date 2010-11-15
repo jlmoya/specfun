@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from specfun_combine.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="specfun_combine" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>specfun_combine</refname><refpurpose>Returns the all the combinations of the given vectors.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   c = specfun_combine ( a1 , a2 )
+   c = specfun_combine ( a1 , a2 , a3 )
+   c = specfun_combine ( a1 , a2 , a3 , ... )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>a1 :</term>
+      <listitem><para> a m1-by-n1 matrix</para></listitem></varlistentry>
+   <varlistentry><term>a2 :</term>
+      <listitem><para> a m2-by-n2 matrix</para></listitem></varlistentry>
+   <varlistentry><term>a3 :</term>
+      <listitem><para> a m3-by-n3 matrix</para></listitem></varlistentry>
+   <varlistentry><term>c :</term>
+      <listitem><para> a m-by-n matrix, with m=m1+m2+m3+... and n=n1*n2*n3*...</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Uses a fast algorithm to produce combinations.
+   </para>
+   <para>
+For performance reasons, the combinations are stored column-by-column, that
+is, the combination #k is in c(:,k), with k=1,2,...,n1*n2*n3*....
+The rows 1 to m1 contains elements from a1.
+The rows m1+1 to m1+m2 contains elements from a2.
+etc...
+   </para>
+   <para>
+Can process matrices of doubles, strings, booleans and all integers (signed,unsigned,
+8-bits, 16-bits, 32-bits).
+   </para>
+   <para>
+The algorithm makes use of the Kronecker product for good performances.
+   </para>
+   <para>
+It works, for example, if:
+<itemizedlist>
+<listitem>all arguments are row vectors, with same number of entries,</listitem>
+<listitem>all arguments are column vectors, with same number of entries,</listitem>
+<listitem>all arguments are matrices, with same number of rows and columns,</listitem>
+<listitem>a row vector and a scalar,</listitem>
+<listitem>etc...</listitem>
+</itemizedlist>
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// Compute all combinations of x and y: vectors
+x = [1 2 3];
+y = [4 5 6];
+specfun_combine ( x , y )
+expected = [
+1 1 1 2 2 2 3 3 3
+4 5 6 4 5 6 4 5 6
+];
+
+// Compute all combinations of x and y and z: vectors
+x = [1 2 3];
+y = [4 5 6];
+z = [7 8 9];
+specfun_combine ( x , y , z )
+expected = [
+1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3
+4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6
+7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9
+];
+
+// Compute all combinations of x and y: matrices
+x = [1 2;3 4];
+y = [5 6;7 8];
+specfun_combine ( x , y )
+expected = [
+1 1 2 2
+3 3 4 4
+5 6 5 6
+7 8 7 8
+];
+
+// Combine random matrices of random sizes.
+// Shows that matrices of any dimensions can be combined.
+m = grand(1,2,"uin",1,5);
+n = grand(1,2,"uin",1,5);
+x = grand(m(1),n(1),"uin",1,m(1)*n(1));
+y = grand(m(2),n(2),"uin",1,m(2)*n(2));
+c = specfun_combine ( x , y );
+and(size(c) == [m(1)+m(2) n(1)*n(2)])
+
+// Indirectly produce combinations of characters
+k = specfun_combine ( 1:2 , 1:2 )
+m1=["a" "b"];
+m2=["c" "d"];
+c = [m1(k(1,:));m2(k(2,:))]
+
+// Directly combine strings
+x = ["a" "b" "c"];
+y = ["d" "e"];
+z = ["f" "g" "h"];
+computed = specfun_combine ( x , y , z )
+
+// Produces combinations of booleans
+c = specfun_combine ( [%t %f] , [%t %f] , [%t %f] )
+
+// Combine 2 DNA genes
+c = specfun_combine ( ["A" "C" "G" "T"]  , ["A" "C" "G" "T"] )
+
+// Produces combinations of integers
+c = specfun_combine(uint8(1:4),uint8(1:3))
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2009 - Michael Baudin</member>
+   <member>Copyright (C) 2009-2010 - DIGITEO - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

@@ -10,5 +10,7 @@ subdemolist = [
 "specfun_factoriallog", "specfun_factoriallog.sce"; ..
 "specfun_factorial", "specfun_factorial.sce"; ..
 "specfun_expm1", "specfun_expm1.sce"; ..
+"specfun_combinerepeat", "specfun_combinerepeat.sce"; ..
+"specfun_combine", "specfun_combine.sce"; ..
 ];
 subdemolist(:,2) = demopath + subdemolist(:,2)
