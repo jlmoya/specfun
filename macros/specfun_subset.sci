@@ -101,7 +101,7 @@ function c = specfun_subset ( varargin )
     // // Compare combinerepeat, perms and subset
     // specfun_subset((1:3),3)
     // // combinerepeat computed combinations with replacement
-    // specfun_combinerepeat(1:3,3)
+    // specfun_combinerepeat(1:3,3)'
     // // Scilab/perms compute permutations without replacement
     // perms(1:3)
     //

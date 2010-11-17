@@ -45,7 +45,6 @@ function c = specfun_combinerepeat ( x , k )
     // // Same as k=4
     // specfun_combine ( x , x , x , x )
     //
-    //
     // // Repeated combinations of booleans
     // computed = specfun_combinerepeat ( [%t %f] , 2 )
     // // Repeated combinations of strings
@@ -59,7 +58,7 @@ function c = specfun_combinerepeat ( x , k )
     // // specfun_combinerepeat compute combinations with replacement
     // specfun_combinerepeat(1:3,3)'
     // // specfun_subset compute subsets with k elements 
-    // specfun_subset(1:3,3)'
+    // specfun_subset(1:3,3)
     //
     // Authors
     // Copyright (C) 2009 - Michael Baudin
