@@ -62,9 +62,7 @@ function root_tlbx = loadspecfunlib ()
     // ====================================================================
     // A Welcome message.
 
-    if ( %f ) then
-    mprintf("\tType ""help specfun_overview"" for quick start.\n");
-    end
+    mprintf("\tType ""help Specfun Toolbox"" for quick start.\n");
     mprintf("\tType ""demo_gui()"" and search for ""specfun"" for Demonstrations.\n");
 
     // =============================================================================

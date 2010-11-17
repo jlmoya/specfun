@@ -2,6 +2,8 @@
 // PLEASE DO NOT EDIT
 demopath = get_absolute_file_path("specfun.dem.gateway.sce");
 subdemolist = [
+"subset", "subset.sce"; ..
+"specfun_subset", "specfun_subset.sce"; ..
 "specfun_pascal", "specfun_pascal.sce"; ..
 "specfun_nchoosek", "specfun_nchoosek.sce"; ..
 "specfun_log1p", "specfun_log1p.sce"; ..

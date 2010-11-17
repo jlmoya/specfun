@@ -3,6 +3,8 @@ changelog of the specfun Toolbox
 specfun (not released yet)
     * combine created
     * combinerepeat created
+    * subset created
+    * made a consistent use of the apifun module
 
 specfun (0.1)
     * gammainc function created

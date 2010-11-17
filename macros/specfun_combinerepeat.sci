@@ -1,16 +1,15 @@
 // Copyright (C) 2009 - Michael Baudin
 // Copyright (C) 2009-2010 - DIGITEO - Michael Baudin
 
-function c = specfun_combinerepeat ( varargin )
-    //   Returns repeated combinations.
+function c = specfun_combinerepeat ( x , k )
+    //   Returns repeated combinations with replacement.
     //
     // Calling Sequence
-    //   c = specfun_combinerepeat ( x )
     //   c = specfun_combinerepeat ( x , k )
     //
     // Parameters
     //   x : a m-by-n matrix, the matrix to produce combination from.
-    //   k : a 1-by-1 matrix of floating point integers, the number of repeted combinations (default k = 2), must be greater than 1.
+    //   k : a 1-by-1 matrix of floating point integers, the number of repeted combinations, must be greater than 1.
     //   c : a (k*m)-by-(n^k) matrix, same type as x
     //
     // Description
@@ -25,7 +24,7 @@ function c = specfun_combinerepeat ( varargin )
     //   For performance reasons, the combinations are stored column-by-column, that 
     //   is, the combination #k is in c(:,k), with k=1,2,...,n^k.
     //
-    //   Can process matrices of doubles, strings, booleans and all integers (signed,unsigned, 
+    //   Can process x if x is double, strings boolean and integer (signed,unsigned, 
     //   8-bits, 16-bits, 32-bits).
     //
     //   The algorithm makes use of the Kronecker product for good performances. 
@@ -33,25 +32,34 @@ function c = specfun_combinerepeat ( varargin )
     // Examples
     // // Compute repeated combinations of x:
     // x = [1 2 3];
-    // specfun_combinerepeat ( x )
     // specfun_combinerepeat ( x , 1 )
     // specfun_combinerepeat ( x , 2 )
     // specfun_combinerepeat ( x , 3 )
     // specfun_combinerepeat ( x , 4 )
-    // // Uses specfun_combinerepeat
+    //
+    // // Compare to specfun_combine
     // // Same as k=2
-    // specfun_combinerepeat ( x , x ) 
+    // specfun_combine ( x , x ) 
     // // Same as k=3
-    // specfun_combinerepeat ( x , x , x )
+    // specfun_combine ( x , x , x )
     // // Same as k=4
-    // specfun_combinerepeat ( x , x , x , x )
+    // specfun_combine ( x , x , x , x )
+    //
     //
     // // Repeated combinations of booleans
-    // computed = specfun_combinen ( [%t %f] )
+    // computed = specfun_combinerepeat ( [%t %f] , 2 )
     // // Repeated combinations of strings
-    // computed = specfun_combinen ( ["A" "C" "T" "G"] )
+    // computed = specfun_combinerepeat ( ["A" "C" "T" "G"] , 2 )
     // // Repeated combinations of integers
-    // computed = specfun_combinen ( uint8(1:3) )
+    // computed = specfun_combinerepeat ( uint8(1:3) , 2 )
+    //
+    // // Compare combinerepeat, perms and subset
+    // // Scilab/perms compute permutations without replacement
+    // perms ( 1:3 )
+    // // specfun_combinerepeat compute combinations with replacement
+    // specfun_combinerepeat(1:3,3)'
+    // // specfun_subset compute subsets with k elements 
+    // specfun_subset(1:3,3)'
     //
     // Authors
     // Copyright (C) 2009 - Michael Baudin
@@ -59,26 +67,19 @@ function c = specfun_combinerepeat ( varargin )
     //
 
     [lhs,rhs]=argn()
-    apifun_checkrhs ( "specfun_combinerepeat" , rhs , 1:2 )
+    apifun_checkrhs ( "specfun_combinerepeat" , rhs , 2 )
     apifun_checklhs ( "specfun_combinerepeat" , lhs , 0:1 )
-    //
-    // Get arguments
-    x = varargin(1)
-    if ( rhs <= 1 ) then
-      k = 2
-    else
-      k = varargin(2)
-    end
     //
     // Check Type
     apifun_checktype ( "specfun_combinerepeat" , x , "x" , 1 , ["constant" "string" "boolean" "int8" "uint8"  "int16" "uint16" "int32" "uint32"] )
     apifun_checktype ( "specfun_combinerepeat" , k , "k" , 2 , "constant" )
     //
     // Check size
-    apifun_checkscalar ( "myfunction" , k , "k" , 2 )
+    apifun_checkscalar ( "specfun_combinerepeat" , k , "k" , 2 )
     //
     // Check content
-    apifun_checkgreq ( "myfunction" , k , "k" , 2 , 1 )
+    apifun_checkgreq ( "specfun_combinerepeat" , k , "k" , 2 , 1 )
+    specfun_checkflint ( "specfun_combinerepeat" , k , "k" , 2 )
     // TODO : use apifun_checkflint when ready
     //
     // Proceed...

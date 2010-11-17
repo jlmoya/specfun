@@ -25,7 +25,7 @@ if ~with_module("development_tools") then
 end
 // ====================================================================
 TOOLBOX_NAME = "specfun";
-TOOLBOX_TITLE = "Spectfun Toolbox";
+TOOLBOX_TITLE = "Specfun Toolbox";
 // ====================================================================
 toolbox_dir = get_absolute_file_path("builder.sce");
 

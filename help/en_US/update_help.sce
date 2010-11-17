@@ -246,6 +246,7 @@ funmat = [
   "specfun_pascal"
   "specfun_combine"
   "specfun_combinerepeat"
+  "specfun_subset"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = cwd +"../../demos";
