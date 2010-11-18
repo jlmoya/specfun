@@ -49,6 +49,7 @@ TODO : fpclassify
 TODO : nexttoward
 TODO : fma (Floating multiply-add)
 TODO : atan2
+TODO : zeta, totient, deta, euler, eulergamma : http://www.mathworks.com/matlabcentral/fileexchange/978
 
 Forge
 -----
