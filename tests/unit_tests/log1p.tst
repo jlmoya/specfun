@@ -276,7 +276,7 @@ assert_equal ( computed , expected );
 format("e",10);
 path=specfun_getpath();
 dataset = fullfile(path,"tests","unit_tests","log1p.dataset.xcas.csv");
-table = dataset_read ( dataset , "#" , "," , %t );
+table = dataset_read ( dataset , "#" , "," , %f );
 ntests = size(table,"r");
 x = evstr(table(:,1));
 computed = specfun_log1p(x);

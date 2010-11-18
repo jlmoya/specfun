@@ -35,7 +35,6 @@ TODO : erfi : http://bugzilla.scilab.org/show_bug.cgi?id=6092
 TODO : erfcinv : http://bugzilla.scilab.org/show_bug.cgi?id=6365
 TODO : elliptic integral of the second kind : http://bugzilla.scilab.org/show_bug.cgi?id=5798
 TODO : indefinite integrals : http://bugzilla.scilab.org/show_bug.cgi?id=6259
-TODO : package these functions into ATOMS when ready.
 TODO : hypot
 TODO : extend nearfloat and take n, the number of floats to produce
 TODO : pow2

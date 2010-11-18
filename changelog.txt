@@ -1,6 +1,6 @@
 changelog of the specfun Toolbox
 
-specfun (not released yet)
+specfun (0.2)
     * combine created
     * combinerepeat created
     * subset created
