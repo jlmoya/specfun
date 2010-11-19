@@ -66,15 +66,9 @@ function root_tlbx = loadspecfunlib ()
     mprintf("\tType ""demo_gui()"" and search for ""specfun"" for Demonstrations.\n");
 
     // =============================================================================
-    // Create a function which returns the path to the module
-
-    longpath = getlongpathname(root_tlbx)
-    deff("path=specfun_getpath()","path="""+longpath+"""");
-    
-    // =============================================================================
     // Create variables at level #0
     
-    [specfunlib,specfun_getpath] = resume(specfunlib,specfun_getpath)
+    specfunlib = resume(specfunlib)
 
 endfunction
 
