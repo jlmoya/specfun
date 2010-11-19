@@ -3,6 +3,7 @@ changelog of the specfun Toolbox
 
 specfun (not released yet)
     * Created specfun_getpath.
+    * Improved robustness and help page of nchoosek.
 
 specfun (0.2)
     * combine created

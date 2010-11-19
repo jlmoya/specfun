@@ -33,6 +33,19 @@ function b = specfun_nchoosek ( n , k )
   //
   //   If n < 0, k < 0 or k > n, then an error is generated.
   //
+  // Note about Matlab compatibility.
+  //
+  // The specfun_nchoosek function and the Matlab/nchoosek functions 
+  // are different. 
+  // The Matlab nchoosek function can both compute the function 
+  // value and generate the combinations.
+  // In this module, the two features are separated and are 
+  // provided by specfun_nchoosek (the function value) and specfun_subset
+  // (the combination generation).
+  // We think that this is a better design. 
+  // In practice, the specfun_nchoosek can take a matrix n and a 
+  // scalar k, which cannot be done by Matlab/nchoosek.
+  //
   // Note about floating point accuracy.
   //
   //   We have factorial(170) ~ 7.e306. 
@@ -76,11 +89,19 @@ function b = specfun_nchoosek ( n , k )
   //
   // // The following test shows that the implementation is vectorized.
   // specfun_nchoosek (10,0:10) // [1,10,45,120,210,252,210,120,45,10,1]
+  // // The following would be different in Matlab
+  // specfun_nchoosek (1:10,1)
+  // // The following would be impossible in Matlab
+  // specfun_nchoosek (1:10,1:10)
   //
   // // Generates an error
   // c = specfun_nchoosek ( 17 , 18 ) 
   // c = specfun_nchoosek ( 17 , -1 ) 
   // c = specfun_nchoosek ( 1.5 , 0.5 )
+  //
+  // // This generates an error, since n and k do not 
+  // // have the same size.
+  // specfun_nchoosek (ones(4,5),ones(2,3))
   //
   // Authors
   //   Copyright (C) 2009 - 2010 - Michael Baudin
@@ -96,9 +117,16 @@ function b = specfun_nchoosek ( n , k )
   apifun_checkrhs ( "specfun_nchoosek" , rhs , 2 )
   apifun_checklhs ( "specfun_nchoosek" , lhs , 1 )
   //
+  // Check type
   apifun_checktype ( "specfun_nchoosek" , n , "n" , 1 , "constant" )
   apifun_checktype ( "specfun_nchoosek" , k , "k" , 2 , "constant" )
   //
+  // Check size
+  if ( size(n,"*") <> 1 & size(k,"*") <> 1 ) then
+    apifun_checkdims ( "specfun_nchoosek" , k , "k" , 2 , size(n) )
+  end
+  //
+  // Check content
   apifun_checkrange ( "specfun_nchoosek" , n , "n" , 1 , 0 , %inf )
   apifun_checkrange ( "specfun_nchoosek" , k , "k" , 2 , 0 , %inf )
   //
