@@ -80,13 +80,8 @@ function P = specfun_pascal ( varargin )
   apifun_checkrange ( "specfun_pascal" , n , "n" , 1 , 0 , %inf )
   apifun_checkoption ( "specfun_pascal" , k , "k" , 2 , [-1 0 1] )
   //
-  // Check that n and k are flints
-  if ( or(floor(n)<>n) ) then
-    error ( msprintf(gettext("%s: Wrong content of input argument #%d: %s was expected to be a floating point integer, but has a fractionnal part."),"specfun_pascal",1,"n"))
-  end
-  if ( or(floor(k)<>k) ) then
-    error ( msprintf(gettext("%s: Wrong content of input argument #%d: %s was expected to be a floating point integer, but has a fractionnal part."),"specfun_pascal",2,"k"))
-  end
+  specfun_checkflint ( "specfun_pascal" , n , "n" , 1 )
+  specfun_checkflint ( "specfun_pascal" , k , "k" , 2 )
   //
   if ( k == -1 ) then
     P = specfun_pascalupcol ( n )

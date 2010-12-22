@@ -131,12 +131,8 @@ function b = specfun_nchoosek ( n , k )
   apifun_checkrange ( "specfun_nchoosek" , k , "k" , 2 , 0 , %inf )
   //
   // Check that n and k are flints
-  if ( or(floor(n)<>n) ) then
-    error ( msprintf(gettext("%s: Wrong content of input argument #%d: %s was expected to be a floating point integer, but has a fractionnal part."),"specfun_nchoosek",1,"n"))
-  end
-  if ( or(floor(k)<>k) ) then
-    error ( msprintf(gettext("%s: Wrong content of input argument #%d: %s was expected to be a floating point integer, but has a fractionnal part."),"specfun_nchoosek",2,"k"))
-  end
+  specfun_checkflint ( "specfun_nchoosek" , n , "n" , 1 )
+  specfun_checkflint ( "specfun_nchoosek" , k , "k" , 2 )
   //
   // Check consistency between k and n
   if ( or(k > n) ) then 

@@ -33,6 +33,7 @@ The following is a list of the current features:
 TODO
 ----
 
+TODO : remove specfun_checkflint when checkflint is in apifun.
 TODO : check for arguments with imaginary part.
 TODO : erfi : http://bugzilla.scilab.org/show_bug.cgi?id=6092
 TODO : erfcinv : http://bugzilla.scilab.org/show_bug.cgi?id=6365

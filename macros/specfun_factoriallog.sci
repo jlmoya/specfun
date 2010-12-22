@@ -46,10 +46,7 @@ function flog = specfun_factoriallog ( n )
   //
   apifun_checkrange ( "specfun_factoriallog" , n , "n" , 1 , 0 , %inf )
   //
-  // Check that this is a flint
-  if ( or(floor(n)<>n) ) then
-    error ( msprintf(gettext("%s: Wrong content of input argument #%d: %s was expected to be a floating point integer, but has a fractionnal part."),"specfun_factoriallog",1,"n"))
-  end
+  specfun_checkflint ( "specfun_factoriallog" , n , "n" , 1 )
   //
   flog = gammaln(n+1)
 endfunction

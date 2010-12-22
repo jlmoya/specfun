@@ -10,6 +10,7 @@ specfun (not released yet)
     * In lambertw, changed order of b and z for consistency (backward compatibility lost).
     * Removed assert function from all unit tests. Module specfun now depends on assert module.
     * In lambertw, improved management and testing of %inf, %nan and zero.
+    * Made consistent use of specfun_checkflint.
 
 specfun (0.2)
     * combine created

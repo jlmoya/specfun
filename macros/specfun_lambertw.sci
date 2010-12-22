@@ -164,9 +164,8 @@ function w = specfun_lambertw ( varargin )
   // Nothing to do
   //
   // Check content
-  if ( or(floor(b)<>b) ) then
-    error ( msprintf(gettext("%s: Wrong content of input argument #%d: %s was expected to be a floating point integer, but has a fractionnal part."),"specfun_lambertw",2,"b"))
-  end
+  specfun_checkflint ( "specfun_lambertw" , b , "b" , 2 )
+  //
   if ( z == [] ) then
     w = []
     return
