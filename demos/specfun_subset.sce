@@ -12,10 +12,19 @@ specfun_subset ( [17 32 48 53] , 3 )
 specfun_subset ( [17 32 48 53 72] , 3 )
 halt()   // Press return to continue
  
+// Produce column-by-column combinations
+specfun_subset ( [17 32 48 53 72]' , 3 , "c" )
+// Produce row-by-row combinations (default)
+specfun_subset ( [17 32 48 53 72] , 3 , "r" )
+// Generates an error: x must be consistent with d
+specfun_subset ( [17 32 48 53 72]' , 3 , "r" )
+specfun_subset ( [17 32 48 53 72] , 3 , "c" )
+halt()   // Press return to continue
+ 
 // Compare combinerepeat, perms and subset
 specfun_subset((1:3),3)
 // combinerepeat computed combinations with replacement
-specfun_combinerepeat(1:3,3)
+specfun_combinerepeat(1:3,3)'
 // Scilab/perms compute permutations without replacement
 perms(1:3)
 halt()   // Press return to continue

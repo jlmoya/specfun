@@ -24,8 +24,6 @@ specfun_combine ( x , x , x )
 specfun_combine ( x , x , x , x )
 halt()   // Press return to continue
  
-halt()   // Press return to continue
- 
 // Repeated combinations of booleans
 computed = specfun_combinerepeat ( [%t %f] , 2 )
 // Repeated combinations of strings
@@ -40,7 +38,7 @@ perms ( 1:3 )
 // specfun_combinerepeat compute combinations with replacement
 specfun_combinerepeat(1:3,3)'
 // specfun_subset compute subsets with k elements
-specfun_subset(1:3,3)'
+specfun_subset(1:3,3)
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

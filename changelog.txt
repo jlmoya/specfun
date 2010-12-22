@@ -4,6 +4,12 @@ changelog of the specfun Toolbox
 specfun (not released yet)
     * Created specfun_getpath.
     * Improved robustness and help page of nchoosek.
+    * In expm1, added unit tests for robustness.
+    * In log1p, added unit tests for robustness.
+    * In lambertw, added unit tests for robustness.
+    * In lambertw, changed order of b and z for consistency (backward compatibility lost).
+    * Removed assert function from all unit tests. Module specfun now depends on assert module.
+    * In lambertw, improved management and testing of %inf, %nan and zero.
 
 specfun (0.2)
     * combine created

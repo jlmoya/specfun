@@ -9,42 +9,7 @@
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 
-//
-// assert_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_close ( computed, expected, epsilon )
- if expected==0.0 then
-   shift = norm(computed-expected);
- else
-   shift = norm(computed-expected)/norm(expected);
- end
- if shift < epsilon then
-   flag = 1;
- else
-   flag = 0;
- end
- if flag <> 1 then pause,end
-endfunction
-//
-// assert_equal --
-//   Returns 1 if the two real matrices computed and expected are equal.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_equal ( computed , expected )
- if computed==expected then
-   flag = 1;
- else
-   flag = 0;
- end
- if flag <> 1 then pause,end
-endfunction
+
 
 
 
@@ -57,7 +22,7 @@ expected = [
     1 3 4
     2 3 4
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 x = [1 2 3 4];
 k = 3;
@@ -68,7 +33,7 @@ expected = [
     1 3 4
     2 3 4
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 x = [1 2 3 4]';
 k = 3;
@@ -79,7 +44,7 @@ expected = [
     1 3 4
     2 3 4
 ]';
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 x = [17 32 48 53];
 k = 3;
@@ -90,7 +55,7 @@ expected = [
      17 48 53
      32 48 53
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 x = [17 32 48 53 72];
 k = 3;
@@ -107,7 +72,7 @@ expected = [
      32 53 72
      48 53 72
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 x = [17 32 48 53 72];
 k = 4;
@@ -119,7 +84,7 @@ expected = [
     17 48 53 72
     32 48 53 72
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 // Indirectly combine strings
 x = ["a" "b" "c" "d" "e"];
@@ -140,7 +105,7 @@ expected = [
   "b" "d" "e";
   "c" "d" "e"
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 // Directly combine strings
 computed = specfun_subset(["a" "b" "c" "d" "e" "f"],4);
@@ -161,7 +126,7 @@ expected = [
   "b" "d" "e" "f"
   "c" "d" "e" "f"
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 // Directly combine strings - column direction
 computed = specfun_subset(["a" "b" "c" "d" "e" "f"]',4,"c");
@@ -182,7 +147,7 @@ expected = [
   "b" "d" "e" "f"
   "c" "d" "e" "f"
 ]';
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 // Directly combine strings - row direction
 computed = specfun_subset(["a" "b" "c" "d" "e" "f"],4,"r");
@@ -203,12 +168,12 @@ expected = [
   "b" "d" "e" "f"
   "c" "d" "e" "f"
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 // Combinations of booleans
 computed = specfun_subset ( [%t %f %t %f] , 3 );
 expected = [%t,%f,%t;%t,%f,%f;%t,%t,%f;%f,%t,%f];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 // Repeated combinations of integers
 computed = specfun_subset ( uint8(1:3) , 2 );
@@ -217,5 +182,5 @@ expected = uint8([
   1 3;
   2 3
 ]);
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 

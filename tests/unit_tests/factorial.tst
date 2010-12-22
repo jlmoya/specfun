@@ -9,56 +9,7 @@
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 
-//
-// assert_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_close ( computed, expected, epsilon )
-  if expected==0.0 then
-    shift = norm(computed-expected);
-  else
-    shift = norm(computed-expected)/norm(expected);
-  end
-  if shift < epsilon then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
-//
-// assert_equal --
-//   Returns 1 if the two real matrices computed and expected are equal.
-// Arguments
-//   computed, expected : the two matrices to compare
-//
-function flag = assert_equal ( computed , expected )
-  if ( and ( computed==expected ) ) then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
 
-//
-// assert_true --
-//   Returns 1 if the condition is true
-// Arguments
-//   computed : the matrix of booleans
-//
-function flag = assert_true ( computed )
-  if ( and ( computed ) ) then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
 //
 // Values of n for which factorial is exact.
 // Exact values from Wolfram Alpha.
@@ -82,7 +33,7 @@ expected = [
     16.    20922789888000.             
 ];
 computed = specfun_factorial(expected(:,1));
-assert_equal ( computed , expected(:,2) );
+assert_checkequal ( computed , expected(:,2) );
 //
 // Values of n for which factorial is approximate.
 // Exact values from Wolfram Alpha.
@@ -112,10 +63,10 @@ for k = 1 : ntests
     r = ceil(abs(computed-f)/f/%eps);
     mprintf("n=%d, r=%d\n",n,r)
   end
-  assert_close ( computed, f, 2^9*%eps );
+  assert_checkalmostequal ( computed, f, 2^9*%eps );
 end
 //
-assert_equal ( specfun_factorial(171) , %inf );
-assert_equal ( specfun_factorial(1.e307) , %inf );
-assert_equal ( specfun_factorial(%inf) , %inf );
+assert_checkequal ( specfun_factorial(171) , %inf );
+assert_checkequal ( specfun_factorial(1.e307) , %inf );
+assert_checkequal ( specfun_factorial(%inf) , %inf );
 

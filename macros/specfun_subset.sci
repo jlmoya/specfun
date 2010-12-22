@@ -27,6 +27,8 @@ function c = specfun_subset ( varargin )
     // <listitem>If d=="c", then the column vector c(1:k,i) is a particular combination, where i=1,2,...,cnk.</listitem>
     // </itemizedlist>
     //
+    // Any optional argument equal to the empty matrix [] is replaced by its default value.
+    //
     // Notice that the combinations are computed without replacement.
     // Use specfun_combine if all combinations with replacement are to be generated.
     // Use perms if all permutations are to be generated.

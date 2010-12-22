@@ -26,12 +26,21 @@ halt()   // Press return to continue
  
 // The following test shows that the implementation is vectorized.
 specfun_nchoosek (10,0:10) // [1,10,45,120,210,252,210,120,45,10,1]
+// The following would be different in Matlab
+specfun_nchoosek (1:10,1)
+// The following would be impossible in Matlab
+specfun_nchoosek (1:10,1:10)
 halt()   // Press return to continue
  
 // Generates an error
 c = specfun_nchoosek ( 17 , 18 )
 c = specfun_nchoosek ( 17 , -1 )
 c = specfun_nchoosek ( 1.5 , 0.5 )
+halt()   // Press return to continue
+ 
+// This generates an error, since n and k do not
+// have the same size.
+specfun_nchoosek (ones(4,5),ones(2,3))
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

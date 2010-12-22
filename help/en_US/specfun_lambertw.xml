@@ -25,7 +25,7 @@
    <title>Calling Sequence</title>
    <synopsis>
    w = specfun_lambertw ( z )
-   w = specfun_lambertw ( b , z )
+   w = specfun_lambertw ( z , b )
    
    </synopsis>
 </refsynopsisdiv>
@@ -33,10 +33,10 @@
 <refsection>
    <title>Parameters</title>
    <variablelist>
-   <varlistentry><term>b :</term>
-      <listitem><para> a matrix of doubles (default b = 0)</para></listitem></varlistentry>
    <varlistentry><term>z :</term>
       <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>b :</term>
+      <listitem><para> a matrix of floating point integers, the index of the branch of the multi-valued function (default b = 0).</para></listitem></varlistentry>
    <varlistentry><term>w :</term>
       <listitem><para> a matrix of doubles</para></listitem></varlistentry>
    </variablelist>
@@ -45,22 +45,41 @@
 <refsection>
    <title>Description</title>
    <para>
-W = specfun_lambertw(Z) computes the principal value of the Lambert
-W-Function, the solution of Z = W*exp(W).  Z may be a
-complex scalar or array.  For real Z, the result is real on
-the principal branch for Z &gt;= -1/e.
+If b=0, this function computes the principal value of the Lambert
+W-Function, the solution of the equation
    </para>
    <para>
-W = specfun_lambertw(B,Z) specifies which branch of the Lambert
-W-Function to compute.  If Z is an array, B may be either an
-integer array of the same size as Z or an integer scalar.
-If Z is a scalar, B may be an array of any size.
+<latex>
+\begin{eqnarray}
+z = w \exp(w)
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+z may be a complex scalar or array.  For real z, the result is real on
+the principal branch for z &gt;= -1/e.
+   </para>
+   <para>
+The parameter b specifies which branch of the Lambert
+W-Function to compute.
+If z is an array, b may be either an
+integer array of the same size as z or an integer scalar.
+If z is a scalar, b may be an array of any size.
+   </para>
+   <para>
+Any optional argument equal to the empty matrix [] is replaced by its default value.
    </para>
    <para>
 The algorithm uses series approximations as initializations
 and Halley's method as developed in Corless, Gonnet, Hare,
 Jeffrey, Knuth, "On the Lambert W Function", Advances in
 Computational Mathematics, volume 5, 1996, pp. 329-359.
+   </para>
+   <para>
+The calling sequence specfun_lambertw ( z , b ) is different from Matlab/lambertw:
+the two arguments z and b are switched.
+The current choice is kept in Scilab, because this keeps the management of
+the optionnal input argument b consistent.
    </para>
    <para>
 </para>
@@ -75,10 +94,34 @@ e = [
 1.07365819479614921    0.56714329040978384
 ]
 
+// Compute Wk(1), for k=-4,-3,...,4
+w = specfun_lambertw(1,(-4:4)')
+e = [
+-3.162952738804083896D+00-%i*2.342774750375521364D+01;
+-2.853581755409037690D+00-%i*1.711353553941214756D+01;
+-2.401585104868003029D+00-%i*1.077629951611507053D+01;
+-1.533913319793574370D+00-%i*4.375185153061898369D+00;
+5.671432904097838401D-01;
+-1.533913319793574370D+00+%i*4.375185153061898369D+00;
+-2.401585104868003029D+00+%i*1.077629951611507053D+01;
+-2.853581755409037690D+00+%i*1.711353553941214756D+01;
+-3.162952738804083896D+00+%i*2.342774750375521364D+01
+];
+
+// Produce a plot of |W0(z)|.
+x = linspace(-6,6,51);
+y = linspace(-6,6,51);
+[x,y] = meshgrid(x,y);
+w = specfun_lambertw(x + %i*y);
+surf(x,y,abs(w));
+xlabel("Re z");
+ylabel("Im z");
+title("|W_0(z)|");
+
 // The following is an Inversion Error Test.
-// Ideally, lambertw(b,z)*exp(lambertw(b,z)) = z for any complex z
+// Ideally, lambertw(z,b)*exp(lambertw(z,b)) = z for any complex z
 // and any integer branch index b, but this is limited by machine
-// precision.  The inversion error |lambertw(b,z)*exp(lambertw(b,z)) - z|
+// precision.  The inversion error |lambertw(z,b)*exp(lambertw(z,b)) - z|
 // is small but worth minding.
 
 // Experimentation finds that the error is usually on the order of
@@ -100,14 +143,14 @@ j = 1;
 msubp = 3;
 nsubp = 3;
 for b = -4:4
-w = specfun_lambertw(b,z);
+w = specfun_lambertw(z,b);
 InvError = abs(w.*exp(w) - z);
 mprintf("Largest error for b = %2d:  %.2e\n",b,max(InvError));
 p = (i-1)*nsubp + j;
 subplot(msubp,nsubp,p);
 h = gcf();
 cmap = graycolormap (10);
-h. color_map = cmap ;
+h.color_map = cmap ;
 surf(x,y,InvError');
 xtitle("Inversion error for W_"+string(b)+"(z)" , "Re z" , "Im z" , "Error" );
 j = j + 1;
@@ -123,7 +166,7 @@ end
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Pascal Getreuer 2005-2006</member>
+   <member>Pascal Getreuer, 2005-2006</member>
    <member>Modified by Didier Clamond, 2005</member>
    <member>Michael Baudin, DIGITEO, 2010 (Scilab port)</member>
    </simplelist>
@@ -132,5 +175,7 @@ end
 <refsection>
    <title>Bibliography</title>
    <para>http://www.mathworks.com/matlabcentral/fileexchange/6909</para>
+   <para>Lambert W Function, Pascal Getreuer, http://www.math.ucla.edu/~getreuer/lambertw.html</para>
+   <para>Corless, Gonnet, Hare, Jeffrey, Knuth, "On the Lambert W Function", Advances in Computational Mathematics, volume 5, 1996, pp. 329-359.</para>
 </refsection>
 </refentry>

@@ -24,6 +24,8 @@ function P = specfun_pascal ( varargin )
   //   The matrix U=specfun_pascal(n,1) is so that U'*U=S where 
   //   S=specfun_pascal(n,0).
   //
+  // Any optional argument equal to the empty matrix [] is replaced by its default value.
+  //
   //   The performances of this algorithm have been optimized.
   //
   // Examples
@@ -70,11 +72,7 @@ function P = specfun_pascal ( varargin )
   apifun_checklhs ( "specfun_pascal" , lhs , 1 )
   //
   n = varargin(1)
-  if ( rhs < 2 ) then
-    k = 0
-  else
-    k = varargin(2)
-  end
+  k = argindefault ( rhs , varargin , 2 , 0 )
   //
   apifun_checktype ( "specfun_pascal" , n , "n" , 1 , "constant" )
   apifun_checktype ( "specfun_pascal" , k , "k" , 2 , "constant" )
@@ -99,4 +97,18 @@ function P = specfun_pascal ( varargin )
   end
 endfunction
 
+function argin = argindefault ( rhs , vararglist , ivar , default )
+    // Returns the value of the input argument #ivar.
+    // If this argument was not provided, or was equal to the 
+    // empty matrix, returns the default value.
+    if ( rhs < ivar ) then
+        argin = default
+    else
+        if ( vararglist(ivar) <> [] ) then
+            argin = vararglist(ivar)
+        else
+            argin = default
+        end
+    end
+endfunction
 

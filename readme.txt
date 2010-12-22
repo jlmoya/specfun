@@ -8,7 +8,9 @@ The toolbox is based on macros.
 Any distribution function (cumulated or not) should not be placed 
 into this module: the good module for this is distfun.
 
-This module depends on the apifun module.
+This module depends on :
+ * the apifun module,
+ * the assert module.
 
 Features
 --------

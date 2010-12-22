@@ -52,6 +52,9 @@ The matrix U=specfun_pascal(n,1) is so that U'*U=S where
 S=specfun_pascal(n,0).
    </para>
    <para>
+Any optional argument equal to the empty matrix [] is replaced by its default value.
+   </para>
+   <para>
 The performances of this algorithm have been optimized.
    </para>
    <para>

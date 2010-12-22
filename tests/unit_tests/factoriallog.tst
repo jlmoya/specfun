@@ -9,56 +9,7 @@
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 
-//
-// assert_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_close ( computed, expected, epsilon )
-  if expected==0.0 then
-    shift = norm(computed-expected);
-  else
-    shift = norm(computed-expected)/norm(expected);
-  end
-  if shift < epsilon then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
-//
-// assert_equal --
-//   Returns 1 if the two real matrices computed and expected are equal.
-// Arguments
-//   computed, expected : the two matrices to compare
-//
-function flag = assert_equal ( computed , expected )
-  if ( and ( computed==expected ) ) then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
 
-//
-// assert_true --
-//   Returns 1 if the condition is true
-// Arguments
-//   computed : the matrix of booleans
-//
-function flag = assert_true ( computed )
-  if ( and ( computed ) ) then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
 //
 // Values of n for which factorial is exact.
 // Exact values from Wolfram Alpha.
@@ -87,11 +38,11 @@ for k = 1 : ntests
     r = ceil(abs(computed-flog)/flog/%eps);
     mprintf("k=%d, r=%d\n",k,r)
   end
-  assert_close ( computed, flog, 5*%eps );
+  assert_checkalmostequal ( computed, flog, 5*%eps );
 end
 //
-assert_equal ( specfun_factoriallog(0) , 0 );
-assert_equal ( specfun_factoriallog(1) , 0 );
-assert_equal ( specfun_factoriallog(1.e306) , %inf );
-assert_equal ( specfun_factoriallog(%inf) , %inf );
+assert_checkequal ( specfun_factoriallog(0) , 0 );
+assert_checkequal ( specfun_factoriallog(1) , 0 );
+assert_checkequal ( specfun_factoriallog(1.e306) , %inf );
+assert_checkequal ( specfun_factoriallog(%inf) , %inf );
 

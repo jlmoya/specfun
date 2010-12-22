@@ -9,48 +9,13 @@
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 
-//
-// assert_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_close ( computed, expected, epsilon )
- if expected==0.0 then
-   shift = norm(computed-expected);
- else
-   shift = norm(computed-expected)/norm(expected);
- end
- if shift < epsilon then
-   flag = 1;
- else
-   flag = 0;
- end
- if flag <> 1 then pause,end
-endfunction
-//
-// assert_equal --
-//   Returns 1 if the two real matrices computed and expected are equal.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_equal ( computed , expected )
- if computed==expected then
-   flag = 1;
- else
-   flag = 0;
- end
- if flag <> 1 then pause,end
-endfunction
+
 //
 // Test 1 vector
 x = [1 2 3];
 computed = specfun_combine ( x );
 expected = x;
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 // Test 2 row vectors
 x = [1 2 3];
@@ -60,7 +25,7 @@ expected = [
 1 1 1 2 2 2 3 3 3; 
 4 5 6 4 5 6 4 5 6
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 // Test 3 row vectors
 x = [1 2 3];
@@ -72,7 +37,7 @@ expected = [
 4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6;   
 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 x = [1 2;3 4];
 y = [5 6;7 8];
@@ -92,7 +57,7 @@ for k = 1 : 5
   x = grand(m(1),n(1),"uin",1,m(1)*n(1));
   y = grand(m(2),n(2),"uin",1,m(2)*n(2));
   c = specfun_combine ( x , y );
-  assert_equal ( size(c) , [m(1)+m(2) n(1)*n(2)] );
+  assert_checkequal ( size(c) , [m(1)+m(2) n(1)*n(2)] );
 end
 for k = 1 : 5
   m = grand(1,3,"uin",1,5);
@@ -101,7 +66,7 @@ for k = 1 : 5
   y = grand(m(2),n(2),"uin",1,m(2)*n(2));
   z = grand(m(3),n(3),"uin",1,m(3)*n(3));
   c = specfun_combine ( x , y , z );
-  assert_equal ( size(c) , [m(1)+m(2)+m(3) n(1)*n(2)*n(3)] );
+  assert_checkequal ( size(c) , [m(1)+m(2)+m(3) n(1)*n(2)*n(3)] );
 end
 
 //
@@ -128,7 +93,7 @@ expected = [
 3 5;   
 3 6
 ];
-assert_equal ( computed , expected );
+assert_checkequal ( computed , expected );
 //
 // Test 3 column vectors
 x = [
@@ -176,12 +141,12 @@ expected = [
 3 6 8;   
 3 6 9
 ];
-assert_equal ( computed  , expected );
+assert_checkequal ( computed  , expected );
 //
 // Produces combinations of booleans
 computed = (specfun_combine(0:1,0:1,0:1)==ones(3,2^3));
 expected = [%f,%f,%f,%f,%t,%t,%t,%t;%f,%f,%t,%t,%f,%f,%t,%t;%f,%t,%f,%t,%f,%t,%f,%t];
-assert_equal ( computed  , expected );
+assert_checkequal ( computed  , expected );
 //
 // Combine matrices of letters
 k = specfun_combine ( 1:2 , 1:2 );
@@ -192,7 +157,7 @@ expected = [
 "a","a","b","b"
 "c","d","c","d"
 ];
-assert_equal ( computed  , expected );
+assert_checkequal ( computed  , expected );
 //
 // Combine matrices of strings
 computed = specfun_combine ( ["a" "b"] , ["c" "d"] );
@@ -200,17 +165,17 @@ expected = [
 "a","a","b","b"
 "c","d","c","d"
 ];
-assert_equal ( computed  , expected );
+assert_checkequal ( computed  , expected );
 //
 // Combine matrices of strings
 computed = specfun_combine ( ["a" "b"]' , ["c" "d"]' );
 expected = ["a";"b";"c";"d"];
-assert_equal ( computed  , expected );
+assert_checkequal ( computed  , expected );
 //
 // Combine matrices of strings
 computed = specfun_combine ( ["a" "b" "c";"d" "e" "f"] , "x" );
 expected = ["a","b","c";"d","e","f";"x","x","x"];
-assert_equal ( computed  , expected );
+assert_checkequal ( computed  , expected );
 //
 // Combine 3 strings
 x = ["a" "b" "c"];
@@ -222,12 +187,12 @@ expected = [
 "d","d","d","e","e","e","d","d","d","e","e","e","d","d","d","e","e","e"   
 "f","g","h","f","g","h","f","g","h","f","g","h","f","g","h","f","g","h"
 ];
-assert_equal ( computed  , expected );
+assert_checkequal ( computed  , expected );
 //
 // Combine booleans
 computed = specfun_combine ( [%t %f] , [%t %f] , [%t %f] );
 expected = [%t,%t,%t,%t,%f,%f,%f,%f;%t,%t,%f,%f,%t,%t,%f,%f;%t,%f,%t,%f,%t,%f,%t,%f];
-assert_equal ( computed  , expected );
+assert_checkequal ( computed  , expected );
 //
 // Combine integers
 computed = specfun_combine(uint8(1:4),uint8(1:3));
@@ -235,7 +200,7 @@ expected = uint8([
 1,1,1,2,2,2,3,3,3,4,4,4;
 1,2,3,1,2,3,1,2,3,1,2,3
 ]);
-assert_equal ( computed  , expected );
+assert_checkequal ( computed  , expected );
 
 
 

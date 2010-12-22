@@ -14,10 +14,36 @@ e = [
 ]
 halt()   // Press return to continue
  
+// Compute Wk(1), for k=-4,-3,...,4
+w = specfun_lambertw(1,(-4:4)')
+e = [
+-3.162952738804083896D+00-%i*2.342774750375521364D+01;
+-2.853581755409037690D+00-%i*1.711353553941214756D+01;
+-2.401585104868003029D+00-%i*1.077629951611507053D+01;
+-1.533913319793574370D+00-%i*4.375185153061898369D+00;
+5.671432904097838401D-01;
+-1.533913319793574370D+00+%i*4.375185153061898369D+00;
+-2.401585104868003029D+00+%i*1.077629951611507053D+01;
+-2.853581755409037690D+00+%i*1.711353553941214756D+01;
+-3.162952738804083896D+00+%i*2.342774750375521364D+01
+];
+halt()   // Press return to continue
+ 
+// Produce a plot of |W0(z)|.
+x = linspace(-6,6,51);
+y = linspace(-6,6,51);
+[x,y] = meshgrid(x,y);
+w = specfun_lambertw(x + %i*y);
+surf(x,y,abs(w));
+xlabel("Re z");
+ylabel("Im z");
+title("|W_0(z)|");
+halt()   // Press return to continue
+ 
 // The following is an Inversion Error Test.
-// Ideally, lambertw(b,z)*exp(lambertw(b,z)) = z for any complex z
+// Ideally, lambertw(z,b)*exp(lambertw(z,b)) = z for any complex z
 // and any integer branch index b, but this is limited by machine
-// precision.  The inversion error |lambertw(b,z)*exp(lambertw(b,z)) - z|
+// precision.  The inversion error |lambertw(z,b)*exp(lambertw(z,b)) - z|
 // is small but worth minding.
 halt()   // Press return to continue
  
@@ -41,14 +67,14 @@ j = 1;
 msubp = 3;
 nsubp = 3;
 for b = -4:4
-w = specfun_lambertw(b,z);
+w = specfun_lambertw(z,b);
 InvError = abs(w.*exp(w) - z);
 mprintf("Largest error for b = %2d:  %.2e\n",b,max(InvError));
 p = (i-1)*nsubp + j;
 subplot(msubp,nsubp,p);
 h = gcf();
 cmap = graycolormap (10);
-h. color_map = cmap ;
+h.color_map = cmap ;
 surf(x,y,InvError');
 xtitle("Inversion error for W_"+string(b)+"(z)" , "Re z" , "Im z" , "Error" );
 j = j + 1;
