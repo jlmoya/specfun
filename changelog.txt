@@ -1,7 +1,7 @@
 changelog of the specfun Toolbox
 
 
-specfun (not released yet)
+specfun (0.3)
     * Created specfun_getpath.
     * Improved robustness and help page of nchoosek.
     * In expm1, added unit tests for robustness.
