@@ -33,25 +33,28 @@ The following is a list of the current features:
 TODO
 ----
 
+Ready implementations :
+
+TODO : erfcinv : http://bugzilla.scilab.org/show_bug.cgi?id=6365 The implementation is available in the bug report.
+TODO : hypot The implementation is available at : http://forge.scilab.org/index.php/p/compdiv/source/tree/HEAD/macros/compdiv_hypot.sci
+TODO : pow2 See the implementation on http://forge.scilab.org/index.php/p/compdiv/source/tree/HEAD/macros/compdiv_pow2.sci
+TODO : isfinite : http://forge.scilab.org/index.php/p/compdiv/source/tree/HEAD/macros/compdiv_isfinite.sci
+TODO : copysign : http://forge.scilab.org/index.php/p/compdiv/source/tree/HEAD/macros/compdiv_copysign.sci
+TODO : signbit, which returns %t if sign bit is positive, %f if signbit is negative : http://forge.scilab.org/index.php/p/floatingpoint/source/tree/HEAD/macros/flps_signbit.sci
+
+Unidentified implementations :
+
 TODO : remove specfun_checkflint when checkflint is in apifun.
 TODO : check for arguments with imaginary part.
 TODO : erfi : http://bugzilla.scilab.org/show_bug.cgi?id=6092
-TODO : erfcinv : http://bugzilla.scilab.org/show_bug.cgi?id=6365
 TODO : elliptic integral of the second kind : http://bugzilla.scilab.org/show_bug.cgi?id=5798
 TODO : indefinite integrals : http://bugzilla.scilab.org/show_bug.cgi?id=6259
-TODO : hypot
 TODO : extend nearfloat and take n, the number of floats to produce
-TODO : pow2
-TODO : copysign
-TODO : scalbn
-TODO : signbit, which returns %t if sign bit is positive, %f if signbit is negative
-TODO : isfinite
 TODO : isinf
 TODO : isnormal
 TODO : fpclassify
 TODO : nexttoward
 TODO : fma (Floating multiply-add)
-TODO : atan2
 TODO : zeta, totient, deta, euler, eulergamma : http://www.mathworks.com/matlabcentral/fileexchange/978
 
 Forge
@@ -73,8 +76,8 @@ Authors
 Acknowledgements
 ----------------
 
-Samuel Gougeon
-Calixte Denizet
+ * Samuel Gougeon
+ * Calixte Denizet
 
 Licence
 -------
