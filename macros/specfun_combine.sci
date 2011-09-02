@@ -111,12 +111,31 @@ function c = specfun_combine ( varargin )
     // Copyright (C) 2009-2010 - DIGITEO - Michael Baudin
     //
 
-    function c = combine2argsDouble ( X , Y )
+    function c = combine2argsDouble_old ( X , Y )
         // Returns all combinations of the two row vectors X and Y
         cx=size(X,"c")
         cy=size(Y,"c")
         c=[X .*. ones(1,cy); ones(1,cx) .*. Y]
     endfunction
+function c = combine2argsDouble ( x , y )
+   // Returns all combinations of the two row vectors x and y
+   cx=size(x,"c")
+   cy=size(y,"c")
+   //
+   //
+   i1 = 1:cx
+   j1 = i1(ones(cy,1),:)
+   j1 = matrix(j1,1,cx*cy)
+   //
+   i2 = 1:cy
+   j2 = i2(ones(cx,1),:)
+   j2 = matrix(j2',1,cx*cy)
+   //
+   c = [
+      x(:,j1)
+      y(:,j2)
+   ]
+endfunction
     
     function c = combine2argsOther ( X , Y )
       //
