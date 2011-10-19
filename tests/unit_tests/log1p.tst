@@ -25,7 +25,7 @@ assert_checkequal ( computed , [] );
 //
 // IEEE values
 computed = specfun_log1p([+0 -0 %inf -%inf %nan] );
-assert_checkequal ( computed , [0 0 %inf %inf+%pi*%i %nan] );
+assert_checkequal ( computed , [0 0 %inf %inf+%pi*%i complex(%nan,%nan)] );
 //
 // A row vector
 computed = specfun_log1p(1:4);
