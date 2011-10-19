@@ -155,7 +155,7 @@ function w = specfun_lambertw ( varargin )
   apifun_checklhs ( "specfun_lambertw" , lhs , 1 )
   //
   z = varargin(1)
-  b = argindefault ( rhs , varargin , 2 , 0 )
+  b = apifun_argindefault ( varargin , 2 , 0 )
   //
   // Check type
   apifun_checktype ( "specfun_lambertw" , z , "z" , 1 , "constant" )
@@ -165,7 +165,7 @@ function w = specfun_lambertw ( varargin )
   // Nothing to do
   //
   // Check content
-  specfun_checkflint ( "specfun_lambertw" , b , "b" , 2 )
+  apifun_checkflint ( "specfun_lambertw" , b , "b" , 2 )
   //
   if ( z == [] ) then
     w = []
@@ -222,18 +222,3 @@ function w = specfun_lambertw ( varargin )
   w(z==%inf & b<>0) = complex(%nan,0)
   w(z==-%inf) = complex(%nan,0)
 endfunction
-function argin = argindefault ( rhs , vararglist , ivar , default )
-    // Returns the value of the input argument #ivar.
-    // If this argument was not provided, or was equal to the 
-    // empty matrix, returns the default value.
-    if ( rhs < ivar ) then
-        argin = default
-    else
-        if ( vararglist(ivar) <> [] ) then
-            argin = vararglist(ivar)
-        else
-            argin = default
-        end
-    end
-endfunction
-

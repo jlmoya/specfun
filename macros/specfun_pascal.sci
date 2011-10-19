@@ -72,7 +72,7 @@ function P = specfun_pascal ( varargin )
   apifun_checklhs ( "specfun_pascal" , lhs , 1 )
   //
   n = varargin(1)
-  k = argindefault ( rhs , varargin , 2 , 0 )
+  k = apifun_argindefault ( varargin , 2 , 0 )
   //
   apifun_checktype ( "specfun_pascal" , n , "n" , 1 , "constant" )
   apifun_checktype ( "specfun_pascal" , k , "k" , 2 , "constant" )
@@ -80,8 +80,8 @@ function P = specfun_pascal ( varargin )
   apifun_checkrange ( "specfun_pascal" , n , "n" , 1 , 0 , %inf )
   apifun_checkoption ( "specfun_pascal" , k , "k" , 2 , [-1 0 1] )
   //
-  specfun_checkflint ( "specfun_pascal" , n , "n" , 1 )
-  specfun_checkflint ( "specfun_pascal" , k , "k" , 2 )
+  apifun_checkflint ( "specfun_pascal" , n , "n" , 1 )
+  apifun_checkflint ( "specfun_pascal" , k , "k" , 2 )
   //
   if ( k == -1 ) then
     P = specfun_pascalupcol ( n )
@@ -91,19 +91,3 @@ function P = specfun_pascal ( varargin )
     P = specfun_pascalupcol (n)'
   end
 endfunction
-
-function argin = argindefault ( rhs , vararglist , ivar , default )
-    // Returns the value of the input argument #ivar.
-    // If this argument was not provided, or was equal to the 
-    // empty matrix, returns the default value.
-    if ( rhs < ivar ) then
-        argin = default
-    else
-        if ( vararglist(ivar) <> [] ) then
-            argin = vararglist(ivar)
-        else
-            argin = default
-        end
-    end
-endfunction
-

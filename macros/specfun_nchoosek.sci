@@ -131,8 +131,8 @@ function b = specfun_nchoosek ( n , k )
   apifun_checkrange ( "specfun_nchoosek" , k , "k" , 2 , 0 , %inf )
   //
   // Check that n and k are flints
-  specfun_checkflint ( "specfun_nchoosek" , n , "n" , 1 )
-  specfun_checkflint ( "specfun_nchoosek" , k , "k" , 2 )
+  apifun_checkflint ( "specfun_nchoosek" , n , "n" , 1 )
+  apifun_checkflint ( "specfun_nchoosek" , k , "k" , 2 )
   //
   // Check consistency between k and n
   if ( or(k > n) ) then 

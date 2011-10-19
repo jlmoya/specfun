@@ -84,7 +84,7 @@ function c = specfun_combinerepeat ( x , k )
     //
     // Check content
     apifun_checkgreq ( "specfun_combinerepeat" , k , "k" , 2 , 1 )
-    specfun_checkflint ( "specfun_combinerepeat" , k , "k" , 2 )
+    apifun_checkflint ( "specfun_combinerepeat" , k , "k" , 2 )
     // TODO : use apifun_checkflint when ready
     //
     // Proceed...

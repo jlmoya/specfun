@@ -46,7 +46,7 @@ function flog = specfun_factoriallog ( n )
   //
   apifun_checkrange ( "specfun_factoriallog" , n , "n" , 1 , 0 , %inf )
   //
-  specfun_checkflint ( "specfun_factoriallog" , n , "n" , 1 )
+  apifun_checkflint ( "specfun_factoriallog" , n , "n" , 1 )
   //
   flog = gammaln(n+1)
 endfunction

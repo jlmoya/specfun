@@ -30,7 +30,7 @@ The following is a list of the current features:
 Dependencies
 ------------
 
- * This module depends on the apifun module
+ * This module depends on the apifun module (>= v0.2)
  * This module depends on the assert module
  * This module depends on the helptbx module
 

@@ -135,7 +135,7 @@ function c = specfun_subset ( varargin )
     // Get arguments
     x = varargin(1)
     k = varargin(2)
-    d = argindefault ( rhs , varargin , 3 , "r" )
+    d = apifun_argindefault ( varargin , 3 , "r" )
     //
     // Check Type
     apifun_checktype ( "specfun_subset" , x , "x" , 1 , ["constant" "string" "boolean" "int8" "uint8"  "int16" "uint16" "int32" "uint32"])
@@ -155,7 +155,7 @@ function c = specfun_subset ( varargin )
     apifun_checkrange ( "specfun_subset" , k , "k" , 2 , 1 , %inf )
     n = size(x,"*")
     apifun_checkloweq ( "specfun_subset" , k , "k" , 2 , n )
-    specfun_checkflint ( "specfun_subset" , k , "k" , 2 )
+    apifun_checkflint ( "specfun_subset" , k , "k" , 2 )
     apifun_checkoption ( "specfun_subset" , d , "d" , 3 , ["r" "c"] )
     // TODO : use apifun_checkflint when ready
     //
@@ -201,19 +201,3 @@ function c = specfun_subset ( varargin )
         end
     end
 endfunction
-
-function argin = argindefault ( rhs , vararglist , ivar , default )
-    // Returns the value of the input argument #ivar.
-    // If this argument was not provided, or was equal to the 
-    // empty matrix, returns the default value.
-    if ( rhs < ivar ) then
-        argin = default
-    else
-        if ( vararglist(ivar) <> [] ) then
-            argin = vararglist(ivar)
-        else
-            argin = default
-        end
-    end
-endfunction
-

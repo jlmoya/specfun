@@ -59,7 +59,7 @@ function f = specfun_factorial ( n )
   apifun_checktype ( "specfun_factorial" , n , "n" , 1 , "constant" )
   //
   apifun_checkrange ( "specfun_factorial" , n , "n" , 1 , 0 , %inf )
-  specfun_checkflint ( "specfun_factorial" , n , "n" , 1 )
+  apifun_checkflint ( "specfun_factorial" , n , "n" , 1 )
   //
   f = gamma ( n + 1 )
   f = round ( f )
