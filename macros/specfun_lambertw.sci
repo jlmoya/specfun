@@ -45,7 +45,8 @@ function w = specfun_lambertw ( varargin )
   // \end{eqnarray}
   // </latex>
   //
-  //   z may be a complex scalar or array.  For real z, the result is real on
+  //   z may be a complex scalar or array.  
+  //   For real z, the result is real on
   //   the principal branch for z >= -1/e.
   //
   //   The parameter b specifies which branch of the Lambert 
@@ -171,6 +172,22 @@ function w = specfun_lambertw ( varargin )
     return
   end
   //
+  // Expand z if necessary.
+  if ( size(b,"*")<>1 & size(z,"*")==1 ) then
+      z = ones(b)*z
+  end
+  //
+  // Expand b if necessary.
+  if ( size(z,"*")<>1 & size(b,"*")==1 ) then
+      b = ones(z)*b
+  end
+  //
+  // Now check the size
+  if ( or(size(z)<>size(b)) ) then
+    lclmsg = "%s: Incompatible input arguments #%d and #%d: Same sizes expected.\n"
+    error(msprintf(gettext(lclmsg),"specfun_lambertw",1,2))
+  end
+  //
   // Use asymptotic expansion w = log(z) - log(log(z)) for most z
   tmp = log(z + (z == 0)) + %i*b*6.28318530717958648
   w = tmp - log(tmp + (tmp == 0))
@@ -195,15 +212,15 @@ function w = specfun_lambertw ( varargin )
   end
   
   // Specially handle z = 0
-  w(z == 0 & b == 0) = 0
-  w(z == 0 & b == -1) = -%inf
-  w(z == 0 & b <> 0 & b <> -1) = %inf
+  w(z == 0 & b == 0) = complex(0,0)
+  w(z == 0 & b == -1) = complex(-%inf,0)
+  w(z == 0 & b <> 0 & b <> -1) = complex(%inf,0)
   // Specially manage Nans
-  w(isnan(z)) = %nan
+  w(isnan(z)) = complex(%nan,0)
   // Specially manage Inf
-  w(z==%inf & b==0) = %inf
-  w(z==%inf & b<>0) = %nan
-  w(z==-%inf) = %nan
+  w(z==%inf & b==0) = complex(%inf,0)
+  w(z==%inf & b<>0) = complex(%nan,0)
+  w(z==-%inf) = complex(%nan,0)
 endfunction
 function argin = argindefault ( rhs , vararglist , ivar , default )
     // Returns the value of the input argument #ivar.

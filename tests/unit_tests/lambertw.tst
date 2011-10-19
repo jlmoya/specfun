@@ -27,22 +27,28 @@ assert_checkequal ( computed , [] );
 //
 // IEEE values
 computed = specfun_lambertw([+0 -0 %inf -%inf %nan] );
-assert_checkequal ( computed , [0 0 %inf %nan %nan] );
+expected = complex([0 0 %inf %nan %nan],0);
+assert_checkequal ( computed , expected );
 //
 computed = specfun_lambertw(%inf,(-4:4));
-assert_checkequal ( computed , [%nan %nan %nan %nan %inf %nan %nan %nan %nan] );
+expected = complex([%nan %nan %nan %nan %inf %nan %nan %nan %nan],0);
+assert_checkequal ( computed , expected );
 //
 computed = specfun_lambertw(-%inf,(-4:4));
-assert_checkequal ( computed , [%nan %nan %nan %nan %nan %nan %nan %nan %nan] );
+expected = complex(%nan*ones(1,9),0);
+assert_checkequal ( computed , expected );
 //
 computed = specfun_lambertw(%nan,(-4:4));
-assert_checkequal ( computed , [%nan %nan %nan %nan %nan %nan %nan %nan %nan] );
+expected = complex([%nan %nan %nan %nan %nan %nan %nan %nan %nan],0);
+assert_checkequal ( computed , expected );
 //
 computed = specfun_lambertw(+0,(-4:4));
-assert_checkequal ( computed , [%inf %inf %inf -%inf 0 %inf %inf %inf %inf] );
+expected = complex([%inf %inf %inf -%inf 0 %inf %inf %inf %inf],0);
+assert_checkequal ( computed , expected );
 //
 computed = specfun_lambertw(-0,(-4:4));
-assert_checkequal ( computed , [%inf %inf %inf -%inf 0 %inf %inf %inf %inf] );
+expected = complex([%inf %inf %inf -%inf 0 %inf %inf %inf %inf],0);
+assert_checkequal ( computed , expected );
 //
 // Basic test
 c = specfun_lambertw([0 -exp(-1); %pi 1]);
