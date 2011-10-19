@@ -8,10 +8,6 @@ The toolbox is based on macros.
 Any distribution function (cumulated or not) should not be placed 
 into this module: the good module for this is distfun.
 
-This module depends on :
- * the apifun module,
- * the assert module.
-
 Features
 --------
 
@@ -26,9 +22,18 @@ The following is a list of the current features:
    * specfun_combinerepeat : Returns repeated combinations with replacement.
    * specfun_factorial : The factorial function
    * specfun_factoriallog : The log-factorial function
+   * specfun_ismember : Array elements that are members of set.
    * specfun_nchoosek : Returns the binomial number (n,k).
    * specfun_pascal : Returns the Pascal matrix.
    * specfun_subset : Generate all combinations of k values from x without replacement.
+
+Dependencies
+------------
+
+ * This module depends on the apifun module
+ * This module depends on the assert module
+ * This module depends on the helptbx module
+
 
 TODO
 ----

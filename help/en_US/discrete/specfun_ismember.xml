@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from specfun_ismember.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="specfun_ismember" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>specfun_ismember</refname><refpurpose>Array elements that are members of set.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   tf = specfun_ismember ( a , s )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>a :</term>
+      <listitem><para> a ma-by-na matrix</para></listitem></varlistentry>
+   <varlistentry><term>s :</term>
+      <listitem><para> a 1-by-ns matrix</para></listitem></varlistentry>
+   <varlistentry><term>tf :</term>
+      <listitem><para> a ma-by-na matrix of booleans, tf(i,j) is %t if there is an entry in s matching a(i,j).</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Search in a the entries which are in s.
+   </para>
+   <para>
+Uses vectorized statements, based on the Kronecker product.
+The intermediate memory required is ma*na*ns.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+a = (1:5)'
+s = [0 2 4 6 8 10 12 14 16 18 20]
+tf = specfun_ismember ( a , s )
+expected = [%f %t %f %t %f]'
+
+// An example with a matrix
+a = [
+7 35 14 86 76
+15 51 24 96 49
+35 40 46 35 93
+85 34 74 82 22
+];
+s = [51 74 22 15 86]
+tf = specfun_ismember(a, s)
+
+// With strings
+a = ["1" "2" "3" "4" "5"];
+s = ["0" "2" "4" "6" "8" "10" "12" "14" "16" "18" "20"];
+tf = specfun_ismember(a, s)
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>
