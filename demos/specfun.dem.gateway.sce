@@ -8,6 +8,6 @@
 
 demopath = get_absolute_file_path("specfun.dem.gateway.sce");
 subdemolist = [
-"subset", "subset.sce"; ..
+"Benchmark: nchoosek", "subset.sce"; ..
 ];
 subdemolist(:,2) = demopath + subdemolist(:,2)
