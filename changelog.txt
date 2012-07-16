@@ -1,5 +1,9 @@
 changelog of the specfun Toolbox
 
+specfun (not released yet)
+    * Improved builder, loader and clarified demos.
+      Removed automatically generated demos.
+
 specfun (0.4)
     * Improved specfun_combine, to remove Kronecker product.
     * Added specfun_ismember.

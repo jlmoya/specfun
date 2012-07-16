@@ -1,6 +1,4 @@
-// Copyright (C) 2008 - INRIA - Michael Baudin
-// Copyright (C) 2008 - INRIA - Allan CORNET
-// Copyright (C) 2010 - DIGITEO - Michael Baudin
+// Copyright (C) 2012 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -8,13 +6,14 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function root_tlbx = loadspecfunlib ()
+function specfunlib = loadspecfunlib ()
 
-    mprintf("Start specfun\n");
+    TOOLBOX_NAME = "specfun"
+    TOOLBOX_TITLE = "Specfun"
 
+    mprintf("Start %s\n",TOOLBOX_TITLE);
 
-
-    etc_tlbx  = get_absolute_file_path("specfun.start");
+    etc_tlbx  = get_absolute_file_path(TOOLBOX_NAME+".start");
     etc_tlbx  = getshortpathname(etc_tlbx);
     root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
 
@@ -39,11 +38,13 @@ function root_tlbx = loadspecfunlib ()
     // Load and add help chapter
     // =============================================================================
 
-    if or(getscilabmode() == ["NW";"STD"]) then
-        mprintf("\tLoad help\n");
-        path_addchapter = pathconvert(root_tlbx+"/jar");
-        if ( isdir(path_addchapter) <> [] ) then
-            add_help_chapter("specfun", path_addchapter, %F);
+    if ( %t ) then
+        if or(getscilabmode() == ["NW";"STD"]) then
+            mprintf("\tLoad help\n");
+            path_addchapter = pathconvert(root_tlbx+"/jar");
+            if ( isdir(path_addchapter) <> [] ) then
+                add_help_chapter(TOOLBOX_TITLE, path_addchapter, %F);
+            end
         end
     end
 
@@ -53,21 +54,17 @@ function root_tlbx = loadspecfunlib ()
     if ( %t ) then
         if or(getscilabmode() == ["NW";"STD"]) then
             mprintf("\tLoad demos\n");
-            pathdemos = pathconvert(root_tlbx+"/demos/specfun.dem.gateway.sce",%f,%t);
-            add_demo("specfun",pathdemos);
+            demoscript = TOOLBOX_NAME + ".dem.gateway.sce"
+            pathdemos = pathconvert(fullfile(root_tlbx,"demos",demoscript),%f,%t);
+            add_demo(TOOLBOX_TITLE,pathdemos);
         end
     end
 
     // ====================================================================
     // A Welcome message.
 
-    mprintf("\tType ""help Specfun Toolbox"" for quick start.\n");
+    mprintf("\tType ""help Specfun"" for quick start.\n");
     mprintf("\tType ""demo_gui()"" and search for ""specfun"" for Demonstrations.\n");
-
-    // =============================================================================
-    // Create variables at level #0
-    
-    specfunlib = resume(specfunlib)
 
 endfunction
 
@@ -76,6 +73,6 @@ if ( isdef("specfunlib") ) then
     return;
 end
 
-loadspecfunlib();
+specfunlib = loadspecfunlib();
 clear loadspecfunlib;
 

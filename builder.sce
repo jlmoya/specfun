@@ -1,5 +1,4 @@
-// Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
-// Copyright (C) 2008 - INRIA - Michael Baudin
+// Copyright (C) 2012 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -7,32 +6,35 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-//
-// builder.sce --
-//   Builder for the Randomnumber Scilab Toolbox
-//
-mode(-1);
-lines(0);
-//setenv("DEBUG_SCILAB_DYNAMIC_LINK","YES")
-try
- getversion("scilab");
-catch
- error(gettext("Scilab 5.0 or more is required."));  
-end;
-// ====================================================================
-if ~with_module("development_tools") then
-  error(msprintf(gettext("%s module not installed."),"development_tools"));
-end
-// ====================================================================
-TOOLBOX_NAME = "specfun";
-TOOLBOX_TITLE = "Specfun Toolbox";
-// ====================================================================
-toolbox_dir = get_absolute_file_path("builder.sce");
+function specfun_buildToolbox()
 
-tbx_builder_macros(toolbox_dir);
-tbx_builder_help(toolbox_dir);
-tbx_build_loader(TOOLBOX_NAME, toolbox_dir);
-tbx_build_cleaner(TOOLBOX_NAME, toolbox_dir);
+    mode(-1);
+    lines(0);
+    try
+        getversion("scilab");
+    catch
+        error(gettext("Scilab 5.0 or more is required."));  
+    end;
+    // ====================================================================
+    if ~with_module("development_tools") then
+        error(msprintf(gettext("%s module not installed."),"development_tools"));
+    end
+    // Uncomment this line to make a debug version of the Toolbox
+    //setenv("DEBUG_SCILAB_DYNAMIC_LINK","YES")
+    // ====================================================================
+    TOOLBOX_NAME = "specfun";
+    TOOLBOX_TITLE = "Specfun";
+    // ====================================================================
+    toolbox_dir = get_absolute_file_path("builder.sce");
 
-clear toolbox_dir TOOLBOX_NAME TOOLBOX_TITLE;
-// ====================================================================
+    // tbx_builder_src(toolbox_dir);
+    // tbx_builder_gateway(toolbox_dir);
+    tbx_builder_macros(toolbox_dir);
+    tbx_builder_help(toolbox_dir);
+    tbx_build_loader(TOOLBOX_NAME, toolbox_dir);
+    tbx_build_cleaner(TOOLBOX_NAME, toolbox_dir);
+
+endfunction 
+
+specfun_buildToolbox();
+clear specfun_buildToolbox;
