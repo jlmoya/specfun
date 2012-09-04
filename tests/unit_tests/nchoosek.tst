@@ -27,6 +27,7 @@ assert_checkerror ( "specfun_nchoosek ( 17 , -1 )" , "specfun_nchoosek: Expected
 assert_checkerror ( "specfun_nchoosek ( 1.5 , 0.5 )" , "specfun_nchoosek: Expected floating point integer for input argument n at input #1, but entry #1 is equal to 1.5." );
 
 //
+// See http://forge.scilab.org/index.php/p/specfun/issues/899
 computed = specfun_nchoosek ( 1.e20 , 1 );
 expected = 1.e20;
 assert_checkalmostequal ( computed , expected, 1.e-13 );
