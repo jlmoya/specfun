@@ -1,3 +1,4 @@
+// Copyright (C) 2012 - Michael Baudin
 // Copyright (C) 2009 - 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -56,36 +57,23 @@ function b = specfun_nchoosek ( n , k )
   //   But binomial(171,1) = 1, so there is no reason
   //   to prevent the computation of 1 because an intermediate
   //   result is greater than 1.e308.
-  //   This is why the gammaln function, combined with exp, is used instead.
-  //
-  // Note about rounding for integer inputs.
-  //
-  //   If n = 4 and k = 1, the gammaln and exp functions 
-  //   are accurate only to 1ulp. This leads to the 
-  //   result that b = 3.99...99998.
-  //   It is the result of the fact that we use the elementary 
-  //   functions exp and gammaln.
-  //   This is very close to 4, but is not equal to 4.
-  //   Assume that you compute c = b (mod 4) and you 
-  //   get c = b = 3.99...99998, intead of getting c  = 0.
-  //   This is why, when input arguments are integers,
-  //   the result is rounded to the nearest integer with the round function.
   //
   // Examples
   // c = specfun_nchoosek ( 4 , 1 ) // 4
   // c = specfun_nchoosek ( 5 , 0 ) // 1
-  // c = specfun_nchoosek ( 5 , 1 ) // 5
-  // c = specfun_nchoosek ( 5 , 2 ) // 10
-  // c = specfun_nchoosek ( 5 , 3 ) // 10
-  // c = specfun_nchoosek ( 5 , 4 ) // 5
-  // c = specfun_nchoosek ( 5 , 5 ) // 1
+  // c = specfun_nchoosek ( 5 , 0:5 )
   //
-  // // The following test shows that the implementation is not naive
-  // c = specfun_nchoosek ( 10000 , 134 ) // 
+  // // The following test shows that the 
+  // // implementation is not naive
+  // c = specfun_nchoosek ( 10000 , 134 )
   // exact = 2.050083865033972676e307
   // relerror = abs(c-exact)/exact
   // // On a Windows system, we got ~ 1.e-11, which shows that the implementation 
   // // was, in this case, accurate up to 11 digits (instead of 15-17).
+  //
+  // // Another difficult case
+  // c = specfun_nchoosek ( 1.e20 , 2 )
+  // expected = 5.000D+39
   //
   // // The following test shows that the implementation is vectorized.
   // specfun_nchoosek (10,0:10) // [1,10,45,120,210,252,210,120,45,10,1]
@@ -104,6 +92,7 @@ function b = specfun_nchoosek ( n , k )
   // specfun_nchoosek (ones(4,5),ones(2,3))
   //
   // Authors
+  //   Copyright (C) 2012 - Michael Baudin
   //   Copyright (C) 2009 - 2010 - Michael Baudin
   //   Copyright (C) 2009 - John Burkardt
   //
@@ -140,8 +129,12 @@ function b = specfun_nchoosek ( n , k )
     "specfun_nchoosek" )
     error ( errmsg )
   end
-  r = gammaln ( n + 1 ) - gammaln (k + 1) - gammaln (n - k + 1)
-  b = exp( r )
+  [k,n] = apifun_expandvar(k,n)
+  b = ones(n)
+  i = find(n>k)
+  if (i<>[]) then
+      b(i) = 1 ./ ((n(i)-k(i)) .* beta(k(i)+1, n(i)-k(i)))
+  end
   b = round ( b )
 endfunction
 

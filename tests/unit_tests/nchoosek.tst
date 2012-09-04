@@ -26,3 +26,11 @@ assert_checkerror ( "specfun_nchoosek ( 17 , 18 )" , "specfun_nchoosek: For at l
 assert_checkerror ( "specfun_nchoosek ( 17 , -1 )" , "specfun_nchoosek: Expected that all entries of input argument k at input #2 are in the range [0,Inf], but entry #1 is equal to -1." );
 assert_checkerror ( "specfun_nchoosek ( 1.5 , 0.5 )" , "specfun_nchoosek: Expected floating point integer for input argument n at input #1, but entry #1 is equal to 1.5." );
 
+//
+computed = specfun_nchoosek ( 1.e20 , 1 );
+expected = 1.e20;
+assert_checkalmostequal ( computed , expected, 1.e-13 );
+//
+computed = specfun_nchoosek ( 1.e20 , 2 );
+expected = 5.e39;
+assert_checkalmostequal ( computed , expected, 1.e-13 );

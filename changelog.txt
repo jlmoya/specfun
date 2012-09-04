@@ -3,6 +3,9 @@ changelog of the specfun Toolbox
 specfun (not released yet)
     * Improved builder, loader and clarified demos.
       Removed automatically generated demos.
+    * Fixed bug #899
+	  specfun_nchoosek was wrong for large N
+	  http://forge.scilab.org/index.php/p/specfun/issues/899
 
 specfun (0.4)
     * Improved specfun_combine, to remove Kronecker product.

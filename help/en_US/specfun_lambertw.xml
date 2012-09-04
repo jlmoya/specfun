@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from specfun_lambertw.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="specfun_lambertw" xml:lang="en"
@@ -56,7 +56,8 @@ z = w \exp(w)
 </latex>
    </para>
    <para>
-z may be a complex scalar or array.  For real z, the result is real on
+z may be a complex scalar or array.
+For real z, the result is real on
 the principal branch for z &gt;= -1/e.
    </para>
    <para>
