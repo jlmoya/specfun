@@ -101,6 +101,7 @@ function b = specfun_nchoosek ( n , k )
   //   http://bugzilla.scilab.org/show_bug.cgi?id=7589, a bug report for the lack of specfun_nchoosek function in Scilab.
   //   http://en.wikipedia.org/wiki/Binomial_coefficients
   //   http://wiki.tcl.tk/1755
+  //   Boost C++ librairies, Binomial Coefficients, 2006 , 2007, 2008, 2009, 2010 John Maddock, Paul A. Bristow, Hubert Holin, Xiaogang Zhang, Bruno Lalande, Johan Råde, Gautam Sewani and Thijs van den Berg
   
   [lhs, rhs] = argn()
   apifun_checkrhs ( "specfun_nchoosek" , rhs , 2 )
