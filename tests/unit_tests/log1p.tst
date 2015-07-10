@@ -15,7 +15,7 @@
 // Check Argument Checking
 //
 assert_checkerror ( "specfun_log1p()" , "specfun_log1p: Unexpected number of input arguments : 0 provided while the number of expected input arguments should be in the set [1]." );
-assert_checkerror ( "specfun_log1p(1,2)" , "Wrong number of input arguments:" );
+assert_checkerror ( "specfun_log1p(1,2)" , "Wrong number of input arguments." );
 assert_checkerror ( "specfun_log1p(""a"")" , "specfun_log1p: Expected type [""constant""] for input argument x at input #1, but got ""string"" instead." );
 ////////////////////////////////////////////////////////////////////////
 // 
@@ -47,7 +47,8 @@ assert_checkequal ( computed , expected );
 format("e",10);
 path=specfun_getpath();
 dataset = fullfile(path,"tests","unit_tests","log1p.dataset.xcas.csv");
-table = assert_csvread ( dataset , "," , [] , "/#(.*)/" );
+//table = assert_csvread ( dataset , "," , [] , "/#(.*)/" );
+table = csvRead( dataset, ",", [],"double", [], "/#(.*)/" );
 ntests = size(table,"r");
 x = evstr(table(:,1));
 computed = specfun_log1p(x);

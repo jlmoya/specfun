@@ -15,7 +15,7 @@
 // Check Argument Checking
 //
 assert_checkerror ( "specfun_expm1()" , "specfun_expm1: Unexpected number of input arguments : 0 provided while the number of expected input arguments should be in the set [1]." );
-assert_checkerror ( "specfun_expm1(1,2)" , "Wrong number of input arguments:" );
+assert_checkerror ( "specfun_expm1(1,2)" , "Wrong number of input arguments." );
 assert_checkerror ( "specfun_expm1(""a"")" , "specfun_expm1: Expected type [""constant""] for input argument x at input #1, but got ""string"" instead." );
 ////////////////////////////////////////////////////////////////////////
 // 
