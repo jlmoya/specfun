@@ -22,18 +22,18 @@ function c = specfun_combine ( varargin )
     //   c : a m-by-n matrix, with m=m1+m2+m3+... and n=n1*n2*n3*...
     //
     // Description
-    //   Uses a fast algorithm to produce combinations. 
+    //   Uses a fast algorithm to produce combinations.
     //
-    //   For performance reasons, the combinations are stored column-by-column, that 
+    //   For performance reasons, the combinations are stored column-by-column, that
     //   is, the combination #k is in c(:,k), with k=1,2,...,n1*n2*n3*....
     //   The rows 1 to m1 contains elements from a1.
     //   The rows m1+1 to m1+m2 contains elements from a2.
     //   etc...
     //
-    //   Can process matrices of doubles, strings, booleans and all integers (signed,unsigned, 
+    //   Can process matrices of doubles, strings, booleans and all integers (signed,unsigned,
     //   8-bits, 16-bits, 32-bits).
     //
-    //   The algorithm makes use of the Kronecker product for good performances. 
+    //   The algorithm makes use of the Kronecker product for good performances.
     //
     //   It works, for example, if:
     //   <itemizedlist>
@@ -43,15 +43,15 @@ function c = specfun_combine ( varargin )
     //   <listitem>a row vector and a scalar,</listitem>
     //   <listitem>etc...</listitem>
     //   </itemizedlist>
-    // 
+    //
     // Examples
     // // Compute all combinations of x and y: vectors
     // x = [1 2 3];
     // y = [4 5 6];
     // specfun_combine ( x , y )
     // expected = [
-    //   1 1 1 2 2 2 3 3 3 
-    //   4 5 6 4 5 6 4 5 6 
+    //   1 1 1 2 2 2 3 3 3
+    //   4 5 6 4 5 6 4 5 6
     // ];
     //
     // // Compute all combinations of x and y and z: vectors
@@ -60,20 +60,20 @@ function c = specfun_combine ( varargin )
     // z = [7 8 9];
     // specfun_combine ( x , y , z )
     // expected = [
-    //   1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3  
-    //   4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6   
+    //   1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3
+    //   4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6
     //   7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9
     // ];
-    //    
+    //
     // // Compute all combinations of x and y: matrices
     // x = [1 2;3 4];
     // y = [5 6;7 8];
     // specfun_combine ( x , y )
     // expected = [
     //   1 1 2 2
-    //   3 3 4 4 
-    //   5 6 5 6 
-    //   7 8 7 8 
+    //   3 3 4 4
+    //   5 6 5 6
+    //   7 8 7 8
     // ];
     //
     // // Combine random matrices of random sizes.
@@ -136,7 +136,7 @@ function c = combine2argsDouble ( x , y )
       y(:,j2)
    ]
 endfunction
-    
+
     function c = combine2argsOther ( X , Y )
       //
       // Compute the size of the args

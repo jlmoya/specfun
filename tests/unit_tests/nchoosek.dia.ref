@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 //
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 assert_checkequal ( specfun_nchoosek ( 4 , 1 ) , 4 );
 assert_checkequal ( specfun_nchoosek ( 5 , 0 ) , 1 );

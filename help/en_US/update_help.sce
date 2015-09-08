@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-// Updates the .xml files by deleting existing files and 
+// Updates the .xml files by deleting existing files and
 // creating them again from the .sci with help_from_sci.
 
 

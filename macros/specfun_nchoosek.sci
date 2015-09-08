@@ -20,7 +20,7 @@ function b = specfun_nchoosek ( n , k )
   //
   // Description
   //   Computes the number of k-element subsets of an n-element set.
-  //   It is mathematically defined by 
+  //   It is mathematically defined by
   //
   //   <latex>
   //   \begin{eqnarray}
@@ -29,30 +29,30 @@ function b = specfun_nchoosek ( n , k )
   //   </latex>
   //
   //   which is equivalent to ( n*(n-1)*...*(n-k+1) ) / ( k*(k-1)*...*1 ).
-  //   The implementation, though, uses a robust floating point implementation, 
+  //   The implementation, though, uses a robust floating point implementation,
   //   based on the gammaln and exp functions.
   //
   //   If n < 0, k < 0 or k > n, then an error is generated.
   //
   // Note about Matlab compatibility.
   //
-  // The specfun_nchoosek function and the Matlab/nchoosek functions 
-  // are different. 
-  // The Matlab nchoosek function can both compute the function 
+  // The specfun_nchoosek function and the Matlab/nchoosek functions
+  // are different.
+  // The Matlab nchoosek function can both compute the function
   // value and generate the combinations.
-  // In this module, the two features are separated and are 
+  // In this module, the two features are separated and are
   // provided by specfun_nchoosek (the function value) and specfun_subset
   // (the combination generation).
-  // We think that this is a better design. 
-  // In practice, the specfun_nchoosek can take a matrix n and a 
+  // We think that this is a better design.
+  // In practice, the specfun_nchoosek can take a matrix n and a
   // scalar k, which cannot be done by Matlab/nchoosek.
   //
   // Note about floating point accuracy.
   //
-  //   We have factorial(170) ~ 7.e306. 
+  //   We have factorial(170) ~ 7.e306.
   //   So n=170 is the greatest integer for which n! can be computed.
   //   If the naive formula b = n!/(k! (n-k)! )
-  //   was used directly, the maximum value n for which 
+  //   was used directly, the maximum value n for which
   //   the binomial can be computed is n = 170.
   //   But binomial(171,1) = 1, so there is no reason
   //   to prevent the computation of 1 because an intermediate
@@ -63,12 +63,12 @@ function b = specfun_nchoosek ( n , k )
   // c = specfun_nchoosek ( 5 , 0 ) // 1
   // c = specfun_nchoosek ( 5 , 0:5 )
   //
-  // // The following test shows that the 
+  // // The following test shows that the
   // // implementation is not naive
   // c = specfun_nchoosek ( 10000 , 134 )
   // exact = 2.050083865033972676e307
   // relerror = abs(c-exact)/exact
-  // // On a Windows system, we got ~ 1.e-11, which shows that the implementation 
+  // // On a Windows system, we got ~ 1.e-11, which shows that the implementation
   // // was, in this case, accurate up to 11 digits (instead of 15-17).
   //
   // // Another difficult case
@@ -83,11 +83,11 @@ function b = specfun_nchoosek ( n , k )
   // specfun_nchoosek (1:10,1:10)
   //
   // // Generates an error
-  // c = specfun_nchoosek ( 17 , 18 ) 
-  // c = specfun_nchoosek ( 17 , -1 ) 
+  // c = specfun_nchoosek ( 17 , 18 )
+  // c = specfun_nchoosek ( 17 , -1 )
   // c = specfun_nchoosek ( 1.5 , 0.5 )
   //
-  // // This generates an error, since n and k do not 
+  // // This generates an error, since n and k do not
   // // have the same size.
   // specfun_nchoosek (ones(4,5),ones(2,3))
   //
@@ -102,7 +102,7 @@ function b = specfun_nchoosek ( n , k )
   //   http://en.wikipedia.org/wiki/Binomial_coefficients
   //   http://wiki.tcl.tk/1755
   //   Boost C++ librairies, Binomial Coefficients, 2006 , 2007, 2008, 2009, 2010 John Maddock, Paul A. Bristow, Hubert Holin, Xiaogang Zhang, Bruno Lalande, Johan Råde, Gautam Sewani and Thijs van den Berg
-  
+
   [lhs, rhs] = argn()
   apifun_checkrhs ( "specfun_nchoosek" , rhs , 2 )
   apifun_checklhs ( "specfun_nchoosek" , lhs , 1 )
@@ -125,7 +125,7 @@ function b = specfun_nchoosek ( n , k )
   apifun_checkflint ( "specfun_nchoosek" , k , "k" , 2 )
   //
   // Check consistency between k and n
-  if ( or(k > n) ) then 
+  if ( or(k > n) ) then
     errmsg = msprintf ( gettext ( "%s: For at least one entry, we do not have k<=n." ) , ...
     "specfun_nchoosek" )
     error ( errmsg )

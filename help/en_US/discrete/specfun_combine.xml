@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from specfun_combine.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="specfun_combine" xml:lang="en"
@@ -27,7 +27,7 @@
    c = specfun_combine ( a1 , a2 )
    c = specfun_combine ( a1 , a2 , a3 )
    c = specfun_combine ( a1 , a2 , a3 , ... )
-   
+
    </synopsis>
 </refsynopsisdiv>
 

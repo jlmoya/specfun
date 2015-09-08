@@ -25,7 +25,7 @@
    <title>Calling Sequence</title>
    <synopsis>
    tf = specfun_ismember ( a , s )
-   
+
    </synopsis>
 </refsynopsisdiv>
 

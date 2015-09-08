@@ -19,10 +19,10 @@ function tf = specfun_ismember ( a , s )
     //
     // Description
     // Search in a the entries which are in s.
-    // 
-    // Uses vectorized statements, based on the Kronecker product. 
+    //
+    // Uses vectorized statements, based on the Kronecker product.
     // The intermediate memory required is ma*na*ns.
-    // 
+    //
     // Examples
     // a = (1:5)'
     // s = [0 2 4 6 8 10 12 14 16 18 20]
@@ -31,12 +31,12 @@ function tf = specfun_ismember ( a , s )
     //
     // // An example with a matrix
     // a = [
-    // 7 35 14 86 76   
-    // 15 51 24 96 49   
-    // 35 40 46 35 93   
+    // 7 35 14 86 76
+    // 15 51 24 96 49
+    // 35 40 46 35 93
     // 85 34 74 82 22
     // ];
-    // s = [51 74 22 15 86] 
+    // s = [51 74 22 15 86]
     // tf = specfun_ismember(a, s)
     //
     // // With strings

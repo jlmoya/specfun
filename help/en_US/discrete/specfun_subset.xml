@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from specfun_subset.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="specfun_subset" xml:lang="en"
@@ -26,7 +26,7 @@
    <synopsis>
    c = specfun_subset ( x , k )
    c = specfun_subset ( x , k , d )
-   
+
    </synopsis>
 </refsynopsisdiv>
 

@@ -6,17 +6,17 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 //
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 ////////////////////////////////////////////////////////////////////////
-// 
+//
 // Check Argument Checking
 //
 assert_checkerror ( "specfun_log1p()" , "specfun_log1p: Unexpected number of input arguments : 0 provided while the number of expected input arguments should be in the set [1]." );
 assert_checkerror ( "specfun_log1p(1,2)" , "Wrong number of input arguments." );
 assert_checkerror ( "specfun_log1p(""a"")" , "specfun_log1p: Expected type [""constant""] for input argument x at input #1, but got ""string"" instead." );
 ////////////////////////////////////////////////////////////////////////
-// 
+//
 // Check robustness
 computed = specfun_log1p([]);
 assert_checkequal ( computed , [] );
@@ -40,7 +40,7 @@ computed = specfun_log1p(ones(2,3));
 expected = 0.69314718055994529 * ones(2,3);
 assert_checkequal ( computed , expected );
 ////////////////////////////////////////////////////////////////////////
-// 
+//
 // Check accuracy
 format("e",10);
 path=specfun_getpath();

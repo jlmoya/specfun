@@ -7,11 +7,11 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 //
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 
 ////////////////////////////////////////////////////////////////////////
-// 
+//
 // Check Argument Checking
 //
 assert_checkerror ( "specfun_gammainc()" , "specfun_gammainc: Unexpected number of input arguments : 0 provided while the number of expected input arguments should be in the set [2 3]." );
@@ -55,8 +55,8 @@ x = [1 2 3;4 5 6];
 a = 2;
 computed = specfun_gammainc(x,a);
 expected = [
-    2.642411176571152764D-01    5.939941502901617820D-01    8.008517265285441944D-01  
-    9.084218055563291205D-01    9.595723180054872570D-01    9.826487347633354741D-01  
+    2.642411176571152764D-01    5.939941502901617820D-01    8.008517265285441944D-01
+    9.084218055563291205D-01    9.595723180054872570D-01    9.826487347633354741D-01
 ];
 assert_checkalmostequal ( computed , expected , 10 * %eps );
 //
@@ -65,8 +65,8 @@ x = 2;
 a = [1 2 3;4 5 6];
 computed = specfun_gammainc(x,a);
 expected = [
-    8.646647167633872977D-01    5.939941502901617820D-01    3.233235838169365439D-01  
-    1.428765395014529316D-01    5.265301734371115316D-02    1.656360848061444804D-02  
+    8.646647167633872977D-01    5.939941502901617820D-01    3.233235838169365439D-01
+    1.428765395014529316D-01    5.265301734371115316D-02    1.656360848061444804D-02
 ];
 assert_checkalmostequal ( computed , expected , 10 * %eps );
 //

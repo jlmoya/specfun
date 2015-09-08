@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from specfun_pascal.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="specfun_pascal" xml:lang="en"
@@ -26,7 +26,7 @@
    <synopsis>
    P = specfun_pascal ( n )
    P = specfun_pascal ( n , k )
-   
+
    </synopsis>
 </refsynopsisdiv>
 

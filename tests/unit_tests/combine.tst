@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 //
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 
 
@@ -22,7 +22,7 @@ x = [1 2 3];
 y = [4 5 6];
 computed = specfun_combine ( x , y );
 expected = [
-1 1 1 2 2 2 3 3 3; 
+1 1 1 2 2 2 3 3 3;
 4 5 6 4 5 6 4 5 6
 ];
 assert_checkequal ( computed , expected );
@@ -33,8 +33,8 @@ y = [4 5 6];
 z = [7 8 9];
 computed = specfun_combine ( x , y , z );
 expected = [
-1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3;  
-4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6;   
+1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3;
+4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6 4 4 4 5 5 5 6 6 6;
 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9 7 8 9
 ];
 assert_checkequal ( computed , expected );
@@ -83,14 +83,14 @@ y = [
 ];
 computed = specfun_combine ( x' , y' )';
 expected = [
-1 4;   
-1 5;   
-1 6;   
-2 4;   
-2 5;   
-2 6;   
-3 4;   
-3 5;   
+1 4;
+1 5;
+1 6;
+2 4;
+2 5;
+2 6;
+3 4;
+3 5;
 3 6
 ];
 assert_checkequal ( computed , expected );
@@ -113,32 +113,32 @@ z = [
 ];
 computed = specfun_combine ( x' , y' , z' )';
 expected = [
-1 4 7;  
-1 4 8;   
-1 4 9;   
-1 5 7;   
-1 5 8;   
-1 5 9;   
-1 6 7;   
-1 6 8;   
-1 6 9;   
-2 4 7;   
-2 4 8;   
-2 4 9;   
-2 5 7;   
-2 5 8;   
-2 5 9;   
-2 6 7;   
-2 6 8;   
-2 6 9;   
-3 4 7;   
-3 4 8;   
-3 4 9;   
-3 5 7;   
-3 5 8;   
-3 5 9;   
-3 6 7;   
-3 6 8;   
+1 4 7;
+1 4 8;
+1 4 9;
+1 5 7;
+1 5 8;
+1 5 9;
+1 6 7;
+1 6 8;
+1 6 9;
+2 4 7;
+2 4 8;
+2 4 9;
+2 5 7;
+2 5 8;
+2 5 9;
+2 6 7;
+2 6 8;
+2 6 9;
+3 4 7;
+3 4 8;
+3 4 9;
+3 5 7;
+3 5 8;
+3 5 9;
+3 6 7;
+3 6 8;
 3 6 9
 ];
 assert_checkequal ( computed  , expected );
@@ -184,7 +184,7 @@ z = ["f" "g" "h"];
 computed = specfun_combine ( x , y , z );
 expected = [
 "a","a","a","a","a","a","b","b","b","b","b","b","c","c","c","c","c","c"
-"d","d","d","e","e","e","d","d","d","e","e","e","d","d","d","e","e","e"   
+"d","d","d","e","e","e","d","d","d","e","e","e","d","d","d","e","e","e"
 "f","g","h","f","g","h","f","g","h","f","g","h","f","g","h","f","g","h"
 ];
 assert_checkequal ( computed  , expected );

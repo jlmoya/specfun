@@ -33,11 +33,11 @@ function flog = specfun_factoriallog ( n )
   // plot(0:170,specfun_factoriallog)
   //
   // Authors
-  // Michael Baudin - 2010 
+  // Michael Baudin - 2010
   //
   // Bibliography
   //   "Introduction to discrete probabilities", Michael Baudin, 2010
-  
+
   [lhs, rhs] = argn()
   apifun_checkrhs ( "specfun_factoriallog" , rhs , 1 )
   apifun_checklhs ( "specfun_factoriallog" , lhs , 1 )

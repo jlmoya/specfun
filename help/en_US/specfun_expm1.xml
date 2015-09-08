@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from specfun_expm1.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="specfun_expm1" xml:lang="en"
@@ -25,7 +25,7 @@
    <title>Calling Sequence</title>
    <synopsis>
    y = specfun_expm1 ( x )
-   
+
    </synopsis>
 </refsynopsisdiv>
 

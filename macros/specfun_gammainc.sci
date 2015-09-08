@@ -28,8 +28,8 @@ function y = specfun_gammainc ( varargin )
   // \end{eqnarray}
   // </latex>
   //
-  // The tail option may be used to overcome the limitation of floating point 
-  // arithmetic. 
+  // The tail option may be used to overcome the limitation of floating point
+  // arithmetic.
   // If tail="upper", the function definition is:
   //
   // <latex>
@@ -38,8 +38,8 @@ function y = specfun_gammainc ( varargin )
   // \end{eqnarray}
   // </latex>
   //
-  // We may use tail="upper" when the output of the gamminc 
-  // function with tail="lower" is very close to 1. 
+  // We may use tail="upper" when the output of the gamminc
+  // function with tail="lower" is very close to 1.
   //
   // If any of the input arguments a or x is a 1-by-1 matrix while the other one is a m-by-n matrix,
   // then the 1-by-1 matrix is expanded to m-by-n.
@@ -56,7 +56,7 @@ function y = specfun_gammainc ( varargin )
   // specfun_gammainc(2,3,"upper") // Expected : 0.676676416183064
   //
   // // The following example shows how to use the tail argument.
-  // // For a=1 and x>40, the result is so close to 1 that the 
+  // // For a=1 and x>40, the result is so close to 1 that the
   // // result is represented by the floating point number y=1.
   // specfun_gammainc(40,1) // Expected : 1
   // // This is why we may compute the complementary probability with

@@ -7,34 +7,22 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function specfun_buildToolbox()
-
     mode(-1);
     lines(0);
-    try
-        getversion("scilab");
-    catch
-        error(gettext("Scilab 5.0 or more is required."));  
-    end;
-    // ====================================================================
-    if ~with_module("development_tools") then
-        error(msprintf(gettext("%s module not installed."),"development_tools"));
-    end
+
     // Uncomment this line to make a debug version of the Toolbox
     //setenv("DEBUG_SCILAB_DYNAMIC_LINK","YES")
-    // ====================================================================
+
     TOOLBOX_NAME = "specfun";
     TOOLBOX_TITLE = "Specfun";
-    // ====================================================================
+
     toolbox_dir = get_absolute_file_path("builder.sce");
 
-    // tbx_builder_src(toolbox_dir);
-    // tbx_builder_gateway(toolbox_dir);
     tbx_builder_macros(toolbox_dir);
     tbx_builder_help(toolbox_dir);
     tbx_build_loader(TOOLBOX_NAME, toolbox_dir);
     tbx_build_cleaner(TOOLBOX_NAME, toolbox_dir);
-
-endfunction 
+endfunction
 
 specfun_buildToolbox();
 clear specfun_buildToolbox;

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from specfun_combinerepeat.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="specfun_combinerepeat" xml:lang="en"
@@ -25,7 +25,7 @@
    <title>Calling Sequence</title>
    <synopsis>
    c = specfun_combinerepeat ( x , k )
-   
+
    </synopsis>
 </refsynopsisdiv>
 

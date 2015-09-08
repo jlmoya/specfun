@@ -19,7 +19,7 @@ function c = specfun_combinerepeat ( x , k )
     //   c : a (k*m)-by-(n^k) matrix, same type as x
     //
     // Description
-    //   Uses a fast algorithm to produce repeated combinations of x with itself. 
+    //   Uses a fast algorithm to produce repeated combinations of x with itself.
     //   <itemizedlist>
     //   <listitem>If k=1, then returns x.</listitem>
     //   <listitem>If k=2, then returns combinations of x and x.</listitem>
@@ -27,14 +27,14 @@ function c = specfun_combinerepeat ( x , k )
     //   <listitem>etc...</listitem>
     //   </itemizedlist>
     //
-    //   For performance reasons, the combinations are stored column-by-column, that 
+    //   For performance reasons, the combinations are stored column-by-column, that
     //   is, the combination #k is in c(:,k), with k=1,2,...,n^k.
     //
-    //   Can process x if x is double, strings boolean and integer (signed,unsigned, 
+    //   Can process x if x is double, strings boolean and integer (signed,unsigned,
     //   8-bits, 16-bits, 32-bits).
     //
-    //   The algorithm makes use of the Kronecker product for good performances. 
-    // 
+    //   The algorithm makes use of the Kronecker product for good performances.
+    //
     // Examples
     // // Compute repeated combinations of x:
     // x = [1 2 3];
@@ -45,7 +45,7 @@ function c = specfun_combinerepeat ( x , k )
     //
     // // Compare to specfun_combine
     // // Same as k=2
-    // specfun_combine ( x , x ) 
+    // specfun_combine ( x , x )
     // // Same as k=3
     // specfun_combine ( x , x , x )
     // // Same as k=4
@@ -63,7 +63,7 @@ function c = specfun_combinerepeat ( x , k )
     // perms ( 1:3 )
     // // specfun_combinerepeat compute combinations with replacement
     // specfun_combinerepeat(1:3,3)'
-    // // specfun_subset compute subsets with k elements 
+    // // specfun_subset compute subsets with k elements
     // specfun_subset(1:3,3)
     //
     // Authors

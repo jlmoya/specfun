@@ -8,8 +8,8 @@ mprintf("Benchmark slower implementations of specfun_subset\n")
 function specfun_benchall()
 
     // Returns all nchoosek of k values from x as a row-by-row array
-    // with (n,k) rows where (n,k) is the binomial coefficient and n is the 
-    // number of values in x. 
+    // with (n,k) rows where (n,k) is the binomial coefficient and n is the
+    // number of values in x.
     // http://home.att.net/~srschmitt/script_nchoosek.html
     // Kenneth H. Rosen, Discrete Mathematics and Its Applications, 2nd edition (NY: McGraw-Hill, 1991), pp. 284-286.
     function cmap = specfun_subsetnaive ( x , k )
@@ -109,11 +109,11 @@ function specfun_benchall()
         //   msg : a 1 x 1 matrix of strings, a message summarizing the benchmark
         //
         // Description
-        //   This function is designed to be used when measuring the 
+        //   This function is designed to be used when measuring the
         //   performance of a function.
-        //   It uses the tic/toc functions to measure the user time, i.e. the 
+        //   It uses the tic/toc functions to measure the user time, i.e. the
         //   wall clock time.
-        //   The function is executed kmax times and the performance is 
+        //   The function is executed kmax times and the performance is
         //   gathered into the matrix t.
         //   The message summarizes the test and contains the mean,
         //   min and max of the times.
@@ -141,37 +141,37 @@ function specfun_benchall()
         end
         //
         // Check type
-        if ( typeof(name) <> "string" ) then 
+        if ( typeof(name) <> "string" ) then
             error(sprintf(gettext("%s: Wrong type for input argument #%d: variable %s has type %s while %s is expected.\n"), ..
             "benchfun", 1, "name" , typeof(name) , "string"))
         end
-        if ( and ( typeof(__benchfun_fun__) <> ["function" "list" "fptr"] ) ) then 
+        if ( and ( typeof(__benchfun_fun__) <> ["function" "list" "fptr"] ) ) then
             error(sprintf(gettext("%s: Wrong type for input argument #%d: variable %s has type %s while %s is expected.\n"), ..
             "benchfun", 2, "fun" , typeof(__benchfun_fun__) , "function"))
         end
-        if ( typeof(iargs) <> "list" ) then 
+        if ( typeof(iargs) <> "list" ) then
             error(sprintf(gettext("%s: Wrong type for input argument #%d: variable %s has type %s while %s is expected.\n"), ..
             "benchfun", 3, "nlhs" , typeof(iargs) , "list"))
         end
-        if ( typeof(nlhs) <> "constant" ) then 
+        if ( typeof(nlhs) <> "constant" ) then
             error(sprintf(gettext("%s: Wrong type for input argument #%d: variable %s has type %s while %s is expected.\n"), ..
             "benchfun", 4, "nlhs" , typeof(nlhs) , "constant"))
         end
-        if ( typeof(kmax) <> "constant" ) then 
+        if ( typeof(kmax) <> "constant" ) then
             error(sprintf(gettext("%s: Wrong type for input argument #%d: variable %s has type %s while %s is expected.\n"), ..
             "benchfun", 5, "kmax" , typeof(kmaxs) , "constant"))
         end
         //
         // Check size
-        if ( size(name,"*") <> 1 ) then 
+        if ( size(name,"*") <> 1 ) then
             error(sprintf(gettext("%s: Wrong size for input argument #%d: variable %s has size %d while %d is expected.\n"), ..
             "benchfun", 1, "name" , size(name,"*") , 1))
         end
-        if ( size(nlhs,"*") <> 1 ) then 
+        if ( size(nlhs,"*") <> 1 ) then
             error(sprintf(gettext("%s: Wrong size for input argument #%d: variable %s has size %d while %d is expected.\n"), ..
             "benchfun", 4, "nlhs" , size(nlhs,"*") , 1))
         end
-        if ( size(kmax,"*") <> 1 ) then 
+        if ( size(kmax,"*") <> 1 ) then
             error(sprintf(gettext("%s: Wrong size for input argument #%d: variable %s has size %d while %d is expected.\n"), ..
             "benchfun", 5, "kmax" , size(kmax,"*") , 1))
         end
@@ -298,7 +298,7 @@ function specfun_benchall()
     specfun_subsetRecCol ((1:n)',k); // fails
     specfun_subset (1:n,k); // Not enough memory
 
-endfunction 
+endfunction
 specfun_benchall();
 clear specfun_benchall
 

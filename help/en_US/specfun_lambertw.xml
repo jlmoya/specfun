@@ -26,7 +26,7 @@
    <synopsis>
    w = specfun_lambertw ( z )
    w = specfun_lambertw ( z , b )
-   
+
    </synopsis>
 </refsynopsisdiv>
 

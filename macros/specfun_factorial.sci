@@ -17,12 +17,12 @@ function f = specfun_factorial ( n )
   //   f : a matrix of floating point integers
   //
   // Description
-  //   Returns the factorial of n, that is, the product of all 
+  //   Returns the factorial of n, that is, the product of all
   //   integers 1 * 2 * ... * n.
   //
   //   This function overflows as soon as n>170.
   //
-  //   Our tests indicate that this function is exact for n 
+  //   Our tests indicate that this function is exact for n
   //   lower or equal to 16.
   //   For n>16, the relative error can be as large as 200*%eps.
   //
@@ -47,11 +47,11 @@ function f = specfun_factorial ( n )
   // h.children.log_flags="nln";
   //
   // Authors
-  // Michael Baudin - 2010 
+  // Michael Baudin - 2010
   //
   // Bibliography
   //   "Introduction to discrete probabilities", Michael Baudin, 2010
-  
+
   [lhs, rhs] = argn()
   apifun_checkrhs ( "specfun_factorial" , rhs , 1 )
   apifun_checklhs ( "specfun_factorial" , lhs , 1 )

@@ -37,7 +37,7 @@
    <title>Calling Sequence</title>
    <synopsis>
    b = specfun_nchoosek ( n , k )
-   
+
    </synopsis>
 </refsynopsisdiv>
 

@@ -7,18 +7,18 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 //
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 
 ////////////////////////////////////////////////////////////////////////
-// 
+//
 // Check Argument Checking
 //
 assert_checkerror ( "specfun_expm1()" , "specfun_expm1: Unexpected number of input arguments : 0 provided while the number of expected input arguments should be in the set [1]." );
 assert_checkerror ( "specfun_expm1(1,2)" , "Wrong number of input arguments." );
 assert_checkerror ( "specfun_expm1(""a"")" , "specfun_expm1: Expected type [""constant""] for input argument x at input #1, but got ""string"" instead." );
 ////////////////////////////////////////////////////////////////////////
-// 
+//
 // Check robustness
 computed = specfun_expm1([]);
 assert_checkequal ( computed , [] );
@@ -45,7 +45,7 @@ assert_checkalmostequal ( computed , expected , %eps );
 // A column vector
 computed = specfun_expm1((1:4)');
 expected = [
-  1.718281828459045235 
+  1.718281828459045235
   6.389056098930650227
   19.08553692318766774
   53.59815003314423907

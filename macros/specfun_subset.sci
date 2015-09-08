@@ -8,7 +8,7 @@
 
 function c = specfun_subset ( varargin )
     // Generate all combinations of k values from x without replacement.
-    // 
+    //
     // Calling Sequence
     //   c = specfun_subset ( x , k )
     //   c = specfun_subset ( x , k , d )
@@ -17,11 +17,11 @@ function c = specfun_subset ( varargin )
     //   x : a 1-by-n or n-by-1 matrix, the values to be combined. If d=="r" (default), then x must be 1-by-n. If d=="c" (default), then x must be n-by-1.
     //   k : a 1-by-1 matrix of floating point integers, the number of elements in each combination
     //   d : a 1-by-1 matrix of strings, the direction of the combinations. If d=="r" (default), then each combination is in a row of c. If d=="c", each combination is in a column of c. Default d="r".
-    //   c : a cnk-by-k or k-by-cnk matrix, the combinations. Here, cnk is equal to the number of combinations of n elements from k. If d=="r" (default), then c is a cnk-by-k matrix.  If d=="c", then c is a k-by-cnk matrix. 
+    //   c : a cnk-by-k or k-by-cnk matrix, the combinations. Here, cnk is equal to the number of combinations of n elements from k. If d=="r" (default), then c is a cnk-by-k matrix.  If d=="c", then c is a k-by-cnk matrix.
     //
     // Description
-    // Generate all subsets of k elements from x. 
-    // Here, cnk=(n,k) is the binomial coefficient and n is the number of entries in x. 
+    // Generate all subsets of k elements from x.
+    // Here, cnk=(n,k) is the binomial coefficient and n is the number of entries in x.
     // <itemizedlist>
     // <listitem>If d=="r", then the row vector c(i,1:k) is a particular combination, where i=1,2,...,cnk.</listitem>
     // <listitem>If d=="c", then the column vector c(1:k,i) is a particular combination, where i=1,2,...,cnk.</listitem>
@@ -33,7 +33,7 @@ function c = specfun_subset ( varargin )
     // Use specfun_combine if all combinations with replacement are to be generated.
     // Use perms if all permutations are to be generated.
     //
-    // Can process x if x is double, strings boolean and integer (signed,unsigned, 
+    // Can process x if x is double, strings boolean and integer (signed,unsigned,
     // 8-bits, 16-bits, 32-bits).
     //
     // Implementation Notes
@@ -44,18 +44,18 @@ function c = specfun_subset ( varargin )
     // For example, with n=5, k=3, we get c=10.
     // The first possible combination is a = 1:k.
     //
-    // For example, with n=5 and k = 3, the first combination is 
+    // For example, with n=5 and k = 3, the first combination is
     //
     // <programlisting>
     // a = [1 2 3]'
     // </programlisting>
     //
-    // We store in c the value of x(a), that is, the first column of 
+    // We store in c the value of x(a), that is, the first column of
     // c is [x(1) x(2) x(3)]'.
     // Then a loop is performed for all remaining nchoosek, from 2 to c.
     // The remaining combinations are enumerated in order.
     //
-    // For example, with n=5, k=3, we compute the remaining combinations in the 
+    // For example, with n=5, k=3, we compute the remaining combinations in the
     // following order :
     //
     // <programlisting>
@@ -70,21 +70,21 @@ function c = specfun_subset ( varargin )
     // a=[3 4 5]'
     // </programlisting>
     //
-    // Once the combination vector a is computed, we store 
+    // Once the combination vector a is computed, we store
     // x(a) in the corresponding column of the matrix c.
-    // Let us detail how the nchoosek are computed, that 
+    // Let us detail how the nchoosek are computed, that
     // is, how the vector a is updated.
     // First, we search for i, the first digit to be updated.
-    // We use a backward search, starting from i = k and look for the 
+    // We use a backward search, starting from i = k and look for the
     // condition a(i) == n - k + i. If that condition is satisfied,
     // we continue the search and decrease i. If not, we stop.
     // For example, if a=[1 3 4], we find i = 3 (because a(3)=4
     // is different from n=5) and if a=[1 4 5], we find i=1
     // (because a(3)=5=n and a(2)=4=n-1).
-    // Then we increase a(i) and update all the integers  
+    // Then we increase a(i) and update all the integers
     // a(i+1), a(i+2), ..., a(k).
     //
-    // This procedure is as vectorized as possible : I guess 
+    // This procedure is as vectorized as possible : I guess
     // that more speed will require to write compiled source code.
     //
     // Examples

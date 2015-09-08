@@ -5,13 +5,13 @@ Purpose
 
 The goal of this toolbox is to provide special functions.
 The toolbox is based on macros.
-Any distribution function (cumulated or not) should not be placed 
+Any distribution function (cumulated or not) should not be placed
 into this module: the good module for this is distfun.
 
 Features
 --------
 
-The following is a list of the current features: 
+The following is a list of the current features:
 
  * specfun_expm1 : Compute exp(x)-1 accurately for small values of x.
  * specfun_gammainc : The incomplete gamma function.

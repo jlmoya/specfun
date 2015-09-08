@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 //
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 
 
@@ -15,7 +15,7 @@
 x = [1 2 3];
 computed = specfun_combinerepeat ( x , 2 );
 expected = [
-1,1,1,2,2,2,3,3,3;  
+1,1,1,2,2,2,3,3,3;
 1,2,3,1,2,3,1,2,3
 ];
 assert_checkequal ( computed , expected );
@@ -30,8 +30,8 @@ assert_checkequal ( computed , expected );
 x = [1 2 3];
 computed = specfun_combinerepeat ( x , 3 );
 expected = [
-1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3;  
-1,1,1,2,2,2,3,3,3,1,1,1,2,2,2,3,3,3,1,1,1,2,2,2,3,3,3;   
+1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3;
+1,1,1,2,2,2,3,3,3,1,1,1,2,2,2,3,3,3,1,1,1,2,2,2,3,3,3;
 1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3
 ];
 assert_checkequal ( computed , expected );
@@ -44,7 +44,7 @@ assert_checkequal ( computed , expected );
 // Repeated combinations of strings
 computed = specfun_combinerepeat ( ["A" "C" "T" "G"] , 2 );
 expected = [
-"A","A","A","A","C","C","C","C","T","T","T","T","G","G","G","G";  
+"A","A","A","A","C","C","C","C","T","T","T","T","G","G","G","G";
 "A","C","T","G","A","C","T","G","A","C","T","G","A","C","T","G"
 ];
 assert_checkequal ( computed , expected );
@@ -52,7 +52,7 @@ assert_checkequal ( computed , expected );
 // Repeated combinations of integers
 computed = specfun_combinerepeat ( uint8(1:3) , 2 );
 expected = uint8([
-1,1,1,2,2,2,3,3,3;  
+1,1,1,2,2,2,3,3,3;
 1,2,3,1,2,3,1,2,3
 ]);
 assert_checkequal ( computed , expected );

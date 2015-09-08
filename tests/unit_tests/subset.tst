@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 //
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 
 
@@ -78,7 +78,7 @@ x = [17 32 48 53 72];
 k = 4;
 computed = specfun_subset ( x , k );
 expected = [
-    17 32 48 53  
+    17 32 48 53
     17 32 48 72
     17 32 53 72
     17 48 53 72
@@ -94,7 +94,7 @@ map = specfun_subset((1:n),k);
 cnk = specfun_nchoosek(n,k);
 computed = matrix(x(map),cnk,k);
 expected = [
-  "a" "b" "c";  
+  "a" "b" "c";
   "a" "b" "d";
   "a" "b" "e";
   "a" "c" "d";
@@ -110,7 +110,7 @@ assert_checkequal ( computed , expected );
 // Directly combine strings
 computed = specfun_subset(["a" "b" "c" "d" "e" "f"],4);
 expected = [
-  "a" "b" "c" "d"  
+  "a" "b" "c" "d"
   "a" "b" "c" "e"
   "a" "b" "c" "f"
   "a" "b" "d" "e"
@@ -131,7 +131,7 @@ assert_checkequal ( computed , expected );
 // Directly combine strings - column direction
 computed = specfun_subset(["a" "b" "c" "d" "e" "f"]',4,"c");
 expected = [
-  "a" "b" "c" "d"  
+  "a" "b" "c" "d"
   "a" "b" "c" "e"
   "a" "b" "c" "f"
   "a" "b" "d" "e"
@@ -152,7 +152,7 @@ assert_checkequal ( computed , expected );
 // Directly combine strings - row direction
 computed = specfun_subset(["a" "b" "c" "d" "e" "f"],4,"r");
 expected = [
-  "a" "b" "c" "d"  
+  "a" "b" "c" "d"
   "a" "b" "c" "e"
   "a" "b" "c" "f"
   "a" "b" "d" "e"

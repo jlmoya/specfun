@@ -21,7 +21,7 @@ function P = specfun_pascal ( varargin )
   // Description
   //   Returns the Pascal matrix.
   //
-  //   The matrix U=specfun_pascal(n,1) is so that U'*U=S where 
+  //   The matrix U=specfun_pascal(n,1) is so that U'*U=S where
   //   S=specfun_pascal(n,0).
   //
   // Any optional argument equal to the empty matrix [] is replaced by its default value.
@@ -47,7 +47,7 @@ function P = specfun_pascal ( varargin )
   // Bibliography
   // http://bugzilla.scilab.org/show_bug.cgi?id=7670
   // http://en.wikipedia.org/wiki/Pascal_matrix
-  
+
   function c = specfun_pascalupcol (n)
     // Pascal up matrix.
     // Column by column version
@@ -57,7 +57,7 @@ function P = specfun_pascal ( varargin )
       c(2:i,i+1) = c(1:(i-1),i)+c(2:i,i)
     end
   endfunction
-  
+
   function c = specfun_pascalsym (n)
     //   Returns Pascal's matrix of order n
     //   Less naive implementation : uses one loop.
@@ -66,7 +66,7 @@ function P = specfun_pascal ( varargin )
       c(i,1:n) = specfun_nchoosek (i+(1:n)-2,i-1)
     end
   endfunction
-  
+
   [lhs, rhs] = argn()
   apifun_checkrhs ( "specfun_pascal" , rhs , 1:2 )
   apifun_checklhs ( "specfun_pascal" , lhs , 1 )
