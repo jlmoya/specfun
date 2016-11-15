@@ -19,6 +19,8 @@ assert_checkerror ( "specfun_log1p(""a"")" , "specfun_log1p: Expected type [""co
 //
 // Check robustness
 computed = specfun_log1p([]);
+operation +: Warning adding a matrix with the empty matrix will give an empty matrix result.
+operation -: Warning adding a matrix with the empty matrix will give an empty matrix result.
 assert_checkequal ( computed , [] );
 //
 // IEEE values
@@ -45,7 +47,8 @@ assert_checkequal ( computed , expected );
 format("e",10);
 path=specfun_getpath();
 dataset = fullfile(path,"tests","unit_tests","log1p.dataset.xcas.csv");
-table = assert_csvread ( dataset , "," , [] , "/#(.*)/" );
+//table = assert_csvread ( dataset , "," , [] , "/#(.*)/" );
+table = csvRead( dataset, ",", [],"double", [], "/#(.*)/" );
 ntests = size(table,"r");
 x = evstr(table(:,1));
 computed = specfun_log1p(x);

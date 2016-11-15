@@ -19,6 +19,8 @@ assert_checkerror ( "specfun_expm1(""a"")" , "specfun_expm1: Expected type [""co
 //
 // Check robustness
 computed = specfun_expm1([]);
+operation -: Warning adding a matrix with the empty matrix will give an empty matrix result.
+operation -: Warning adding a matrix with the empty matrix will give an empty matrix result.
 assert_checkequal ( computed , [] );
 //
 // IEEE values
