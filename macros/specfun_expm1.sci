@@ -53,7 +53,9 @@ function y = specfun_expm1 ( x )
   //
   u = exp(x)
   m = find(u-1 <> -1 & u <> 1)
-  y(m) = (u(m)-1).*x(m)./log(u(m))
+  if m <> [] then
+    y(m) = (u(m)-1).*x(m)./log(u(m))
+  end
   //
   if ( u <> [] ) then
     y(find(u-1==-1)) = -1
