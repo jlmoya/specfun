@@ -93,7 +93,7 @@ expected = [
    0.945036358504895
    1.000000000000000
 ]';
-assert_checkalmostequal ( computed , expected , 10 * %eps );
+assert_checkalmostequal ( computed , expected );
 //
 x = [0 1 2 3 4 5 6 7 8 9 10];
 a = [0 1 0 2 0 3 0 4 0 5 0];
@@ -111,5 +111,5 @@ expected = [
    0.054963641495105
                    0
 ]';
-assert_checkalmostequal ( computed , expected , 10 * %eps );
+assert_checkalmostequal ( computed , expected );
 
