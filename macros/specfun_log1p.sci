@@ -48,11 +48,10 @@ function y = specfun_log1p ( x )
   //   Robert Sedgewick and Kevin Wayne, "Floating Point", http://www.cs.princeton.edu/introcs/91float/
   //   W. Kahan, "A Logarithm Too Clever by Half", 2004, http://www.cs.berkeley.edu/~wkahan/LOG10HAF.TXT
 
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "specfun_log1p" , rhs , 1 )
-  apifun_checklhs ( "specfun_log1p" , lhs , 1 )
-  //
-  apifun_checktype ( "specfun_log1p" , x , "x" , 1 , "constant" )
+  arguments
+    x {mustBeA(x, "double")}
+  end
+
   //
   y = x
   //

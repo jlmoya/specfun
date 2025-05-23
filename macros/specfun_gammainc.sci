@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function y = specfun_gammainc ( varargin )
+function y = specfun_gammainc (x, a, tail_)
   // The incomplete gamma function.
   //
   // Calling Sequence
@@ -72,25 +72,12 @@ function y = specfun_gammainc ( varargin )
   // Michael Baudin, DIGITEO, 2010
   //
 
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "specfun_gammainc" , rhs , 2:3 )
-  apifun_checklhs ( "specfun_gammainc" , lhs , 1 )
-  //
-  x = varargin(1)
-  a = varargin(2)
-  if ( rhs < 3 ) then
-    tail = "lower"
-  else
-    tail = varargin(3)
+  arguments
+    x {mustBeA(x, "double"), mustBeInRange(x, 0, %inf)}
+    a {mustBeA(a, "double"), mustBeInRange(a, 0, %inf)}
+    tail_ {mustBeA(tail_, "string"), mustBeMember(tail_, ["lower", "upper"])} = "lower"
   end
-  //
-  apifun_checktype ( "specfun_gammainc" , x , "x" , 1 , "constant" )
-  apifun_checktype ( "specfun_gammainc" , a , "a" , 2 , "constant" )
-  apifun_checktype ( "specfun_gammainc" , tail , "tail" , 3 , "string" )
-  //
-  apifun_checkrange ( "specfun_gammainc" , x , "x" , 1 , 0 , %inf )
-  apifun_checkrange ( "specfun_gammainc" , a , "a" , 2 , 0 , %inf )
-  apifun_checkoption ( "specfun_gammainc" , tail , "tail" , 3 , ["lower" "upper"] )
+
   //
   // Expand arguments
   [ma,na] = size(a)
@@ -113,14 +100,14 @@ function y = specfun_gammainc ( varargin )
   a(kzeroa) = 1
   //
   [p,q] = cdfgam("PQ",x,a,Rate)
-  if ( tail=="lower" ) then
+  if ( tail_=="lower" ) then
     y = p
   else
     y = q
   end
   //
   // If a == 0, then y = 1 or 1 depending on tail
-  if ( tail=="lower" ) then
+  if ( tail_=="lower" ) then
     y(kzeroa)=1
   else
     y(kzeroa)=0

@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function P = specfun_pascal ( varargin )
+function P = specfun_pascal ( n, k )
   //   Returns the Pascal matrix.
   //
   // Calling Sequence
@@ -67,21 +67,10 @@ function P = specfun_pascal ( varargin )
     end
   endfunction
 
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "specfun_pascal" , rhs , 1:2 )
-  apifun_checklhs ( "specfun_pascal" , lhs , 1 )
-  //
-  n = varargin(1)
-  k = apifun_argindefault ( varargin , 2 , 0 )
-  //
-  apifun_checktype ( "specfun_pascal" , n , "n" , 1 , "constant" )
-  apifun_checktype ( "specfun_pascal" , k , "k" , 2 , "constant" )
-  //
-  apifun_checkrange ( "specfun_pascal" , n , "n" , 1 , 0 , %inf )
-  apifun_checkoption ( "specfun_pascal" , k , "k" , 2 , [-1 0 1] )
-  //
-  apifun_checkflint ( "specfun_pascal" , n , "n" , 1 )
-  apifun_checkflint ( "specfun_pascal" , k , "k" , 2 )
+  arguments
+    n {mustBeA(n, "double"), mustBeInRange(n, 0, %inf), mustBeInteger}
+    k {mustBeA(k, "double"), mustBeMember(k, [-1 0 1]), mustBeInteger} = 0
+  end
   //
   if ( k == -1 ) then
     P = specfun_pascalupcol ( n )

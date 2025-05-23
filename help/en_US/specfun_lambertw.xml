@@ -132,6 +132,7 @@ title("|W_0(z)|");
 // z = 0 and -1/e.
 
 // Use NxN points to sample the complex plane
+scf(1);
 N = 81;
 // Sample in the square [-R,R]x[-R,R]
 R = 10;
@@ -150,8 +151,7 @@ mprintf("Largest error for b = %2d:  %.2e\n",b,max(InvError));
 p = (i-1)*nsubp + j;
 subplot(msubp,nsubp,p);
 h = gcf();
-cmap = graycolormap (10);
-h.color_map = cmap ;
+h.color_map = gray(10) ;
 surf(x,y,InvError');
 xtitle("Inversion error for W_"+string(b)+"(z)" , "Re z" , "Im z" , "Error" );
 j = j + 1;

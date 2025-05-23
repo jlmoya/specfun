@@ -21,10 +21,6 @@ function path = specfun_getpath (  )
     // Authors
     //   2010 - DIGITEO - Michael Baudin
 
-    [lhs, rhs] = argn()
-    apifun_checkrhs ( "specfun_getpath" , rhs , 0 )
-    apifun_checklhs ( "specfun_getpath" , lhs , 1 )
-
     path = get_function_path("specfun_getpath")
     path = fullpath(fullfile(fileparts(path),".."))
 endfunction

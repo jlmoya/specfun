@@ -101,28 +101,13 @@ function b = specfun_nchoosek ( n , k )
   //   http://bugzilla.scilab.org/show_bug.cgi?id=7589, a bug report for the lack of specfun_nchoosek function in Scilab.
   //   http://en.wikipedia.org/wiki/Binomial_coefficients
   //   http://wiki.tcl.tk/1755
-  //   Boost C++ librairies, Binomial Coefficients, 2006 , 2007, 2008, 2009, 2010 John Maddock, Paul A. Bristow, Hubert Holin, Xiaogang Zhang, Bruno Lalande, Johan Råde, Gautam Sewani and Thijs van den Berg
+  //   Boost C++ librairies, Binomial Coefficients, 2006 , 2007, 2008, 2009, 2010 John Maddock, Paul A. Bristow, Hubert Holin, Xiaogang Zhang, Bruno Lalande, Johan Rï¿½de, Gautam Sewani and Thijs van den Berg
 
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "specfun_nchoosek" , rhs , 2 )
-  apifun_checklhs ( "specfun_nchoosek" , lhs , 1 )
-  //
-  // Check type
-  apifun_checktype ( "specfun_nchoosek" , n , "n" , 1 , "constant" )
-  apifun_checktype ( "specfun_nchoosek" , k , "k" , 2 , "constant" )
-  //
-  // Check size
-  if ( size(n,"*") <> 1 & size(k,"*") <> 1 ) then
-    apifun_checkdims ( "specfun_nchoosek" , k , "k" , 2 , size(n) )
+  arguments
+    n {mustBeA(n, "double"), mustBeInRange(n, 0, %inf), mustBeInteger}
+    k {mustBeA(k, "double"), mustBeEqualDimsOrScalar(k, n), mustBeInRange(k, 0, %inf), mustBeInteger}
   end
-  //
-  // Check content
-  apifun_checkrange ( "specfun_nchoosek" , n , "n" , 1 , 0 , %inf )
-  apifun_checkrange ( "specfun_nchoosek" , k , "k" , 2 , 0 , %inf )
-  //
-  // Check that n and k are flints
-  apifun_checkflint ( "specfun_nchoosek" , n , "n" , 1 )
-  apifun_checkflint ( "specfun_nchoosek" , k , "k" , 2 )
+
   //
   // Check consistency between k and n
   if ( or(k > n) ) then
@@ -130,7 +115,17 @@ function b = specfun_nchoosek ( n , k )
     "specfun_nchoosek" )
     error ( errmsg )
   end
-  [k,n] = apifun_expandvar(k,n)
+
+  // Expand n if necessary.
+  if ( size(k,"*")<>1 & size(n,"*")==1 ) then
+    n = ones(k)*n
+  end
+  //
+  // Expand k if necessary.
+  if ( size(n,"*")<>1 & size(k,"*")==1 ) then
+      k = ones(n)*k
+  end
+
   b = ones(n)
   i = find(n>k)
   if (i<>[]) then

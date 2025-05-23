@@ -38,15 +38,9 @@ function flog = specfun_factoriallog ( n )
   // Bibliography
   //   "Introduction to discrete probabilities", Michael Baudin, 2010
 
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "specfun_factoriallog" , rhs , 1 )
-  apifun_checklhs ( "specfun_factoriallog" , lhs , 1 )
-  //
-  apifun_checktype ( "specfun_factoriallog" , n , "n" , 1 , "constant" )
-  //
-  apifun_checkrange ( "specfun_factoriallog" , n , "n" , 1 , 0 , %inf )
-  //
-  apifun_checkflint ( "specfun_factoriallog" , n , "n" , 1 )
+  arguments
+    n {mustBeA(n, "double"), mustBeInteger, mustBeInRange(n, 0, %inf)}
+  end
   //
   flog = gammaln(n+1)
 endfunction

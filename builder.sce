@@ -20,8 +20,8 @@ function specfun_buildToolbox()
 
     tbx_builder_macros(toolbox_dir);
     tbx_builder_help(toolbox_dir);
-    tbx_build_loader(TOOLBOX_NAME, toolbox_dir);
-    tbx_build_cleaner(TOOLBOX_NAME, toolbox_dir);
+    tbx_build_loader(toolbox_dir);
+    tbx_build_cleaner(toolbox_dir);
 endfunction
 
 specfun_buildToolbox();

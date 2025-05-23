@@ -1,0 +1,33 @@
+Toolbox: specfun
+
+Title: Specfun
+
+Summary: A collection of special mathematical functions
+
+Version: 0.7
+
+Author: Michael Baudin
+
+Maintainer: Administrator Atoms <atoms.admin@scilab.org>
+ Michael Baudin <michael.baudin@contrib.scilab.org>
+ Adeline CARNIS <adeline.carnis@3ds.com>
+
+Category: Scilab development
+ Numerical Maths
+
+Entity: Dassault Systèmes S.E.
+
+WebSite: https://gitlab.com/scilab/forge/specfun/
+
+URL: http://atoms.scilab.org/toolboxes/specfun/0.7
+
+License: CeCILL
+
+ScilabVersion: >= 2025.1.0
+
+Depends: 
+
+Date: 2025-05-23
+
+Description: The goal of this toolbox is to provide special functions.
+ The toolbox is based on macros.

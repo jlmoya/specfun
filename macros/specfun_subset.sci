@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function c = specfun_subset ( varargin )
+function c = specfun_subset ( x, k, d )
     // Generate all combinations of k values from x without replacement.
     //
     // Calling Sequence
@@ -128,37 +128,30 @@ function c = specfun_subset ( varargin )
     // http://home.att.net/~srschmitt/script_nchoosek.html
     // Kenneth H. Rosen, Discrete Mathematics and Its Applications, 2nd edition (NY: McGraw-Hill, 1991), pp. 284-286.
 
-    [lhs, rhs] = argn()
-    apifun_checkrhs ( "specfun_subset" , rhs , 2:3 )
-    apifun_checklhs ( "specfun_subset" , lhs , 1 )
-    //
-    // Get arguments
-    x = varargin(1)
-    k = varargin(2)
-    d = apifun_argindefault ( varargin , 3 , "r" )
-    //
-    // Check Type
-    apifun_checktype ( "specfun_subset" , x , "x" , 1 , ["constant" "string" "boolean" "int8" "uint8"  "int16" "uint16" "int32" "uint32"])
-    apifun_checktype ( "specfun_subset" , k , "k" , 2 , "constant" )
-    apifun_checktype ( "specfun_subset" , d , "d" , 3 , "string" )
-    //
-    // Check Size
-    if ( d == "c" ) then
-      apifun_checkveccol ( "specfun_subset" , x , "x" , 1 , size(x,"*") )
-    else
-      apifun_checkvecrow ( "specfun_subset" , x , "x" , 1 , size(x,"*") )
+    arguments
+      x {mustBeA(x, ["double" "string" "boolean" "int8" "uint8"  "int16" "uint16" "int32" "uint32"]), mustBeVector}
+      k {mustBeA(k, "double"), mustBeScalar, mustBeInRange(k, 1, %inf), mustBeInteger}
+      d {mustBeA(d, "string"), mustBeScalar, mustBeMember(d, ["r", "c"])} = "r"
     end
-    apifun_checkscalar ( "specfun_subset" , k , "k" , 2 )
-    apifun_checkscalar ( "specfun_subset" , d , "d" , 3 )
-    //
+
+    // Check Size
+    select d
+    case "c"
+      if (~iscolumn(x)) then
+        error(msprintf(_("%s: Wrong size for input argument #%d: A column vector expected.\n"), "specfun_subset", 1))
+      end
+    case "r"
+      if (~isrow(x)) then
+        error(msprintf(_("%s: Wrong size for input argument #%d: A row vector expected.\n"), "specfun_subset", 1))
+      end
+    end
+
     // Check Content
-    apifun_checkrange ( "specfun_subset" , k , "k" , 2 , 1 , %inf )
     n = size(x,"*")
-    apifun_checkloweq ( "specfun_subset" , k , "k" , 2 , n )
-    apifun_checkflint ( "specfun_subset" , k , "k" , 2 )
-    apifun_checkoption ( "specfun_subset" , d , "d" , 3 , ["r" "c"] )
-    // TODO : use apifun_checkflint when ready
-    //
+    if k > n then
+      error(msprintf(_("%s: Wrong value for input argument #%d: Must be <= %d.\n"), "specfun_subset", 1, n))
+    end
+
     // Proceed...
     cnk = specfun_nchoosek ( n , k )
     if ( typeof(x)=="constant" ) then

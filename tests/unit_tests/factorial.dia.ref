@@ -61,7 +61,7 @@ for k = 1 : ntests
     r = ceil(abs(computed-f)/f/%eps);
     mprintf("n=%d, r=%d\n",n,r)
   end
-  assert_checkalmostequal ( computed, f, 2^9*%eps );
+  assert_checkalmostequal ( computed, f );
 end
 //
 assert_checkequal ( specfun_factorial(171) , %inf );

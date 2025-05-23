@@ -71,23 +71,11 @@ function c = specfun_combinerepeat ( x , k )
     // Copyright (C) 2009-2010 - DIGITEO - Michael Baudin
     //
 
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "specfun_combinerepeat" , rhs , 2 )
-    apifun_checklhs ( "specfun_combinerepeat" , lhs , 0:1 )
-    //
-    // Check Type
-    apifun_checktype ( "specfun_combinerepeat" , x , "x" , 1 , ["constant" "string" "boolean" "int8" "uint8"  "int16" "uint16" "int32" "uint32"] )
-    apifun_checktype ( "specfun_combinerepeat" , k , "k" , 2 , "constant" )
-    //
-    // Check size
-    apifun_checkscalar ( "specfun_combinerepeat" , k , "k" , 2 )
-    //
-    // Check content
-    apifun_checkgreq ( "specfun_combinerepeat" , k , "k" , 2 , 1 )
-    apifun_checkflint ( "specfun_combinerepeat" , k , "k" , 2 )
-    // TODO : use apifun_checkflint when ready
-    //
-    // Proceed...
+    arguments
+      x {mustBeA(x, ["double" "string" "boolean" "int8" "uint8"  "int16" "uint16" "int32" "uint32"])}
+      k {mustBeA(k, "double"), mustBeScalar, mustBeInteger, mustBeGreaterThanOrEqual(k, 1)}
+    end
+
     c = x
     if ( k == 1 ) then
       return

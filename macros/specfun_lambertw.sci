@@ -23,7 +23,7 @@
 // ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 // POSSIBILITY OF SUCH DAMAGE.
 
-function w = specfun_lambertw ( varargin )
+function w = specfun_lambertw ( z, b )
   // The Lambert W-Function.
   //
   // Calling Sequence
@@ -111,6 +111,7 @@ function w = specfun_lambertw ( varargin )
   // // z = 0 and -1/e.
   //
   // // Use NxN points to sample the complex plane
+  // scf(1);
   // N = 81;
   // // Sample in the square [-R,R]x[-R,R]
   // R = 10;
@@ -129,8 +130,7 @@ function w = specfun_lambertw ( varargin )
   //   p = (i-1)*nsubp + j;
   //   subplot(msubp,nsubp,p);
   //   h = gcf();
-  //   cmap = graycolormap (10);
-  //   h.color_map = cmap ;
+  //   h.color_map = gray(10) ;
   //   surf(x,y,InvError');
   //   xtitle("Inversion error for W_"+string(b)+"(z)" , "Re z" , "Im z" , "Error" );
   //   j = j + 1;
@@ -150,22 +150,11 @@ function w = specfun_lambertw ( varargin )
   //   Lambert W Function, Pascal Getreuer, http://www.math.ucla.edu/~getreuer/lambertw.html
   //   Corless, Gonnet, Hare, Jeffrey, Knuth, "On the Lambert W Function", Advances in Computational Mathematics, volume 5, 1996, pp. 329-359.
 
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "specfun_lambertw" , rhs , 1:2 )
-  apifun_checklhs ( "specfun_lambertw" , lhs , 1 )
-  //
-  z = varargin(1)
-  b = apifun_argindefault ( varargin , 2 , 0 )
-  //
-  // Check type
-  apifun_checktype ( "specfun_lambertw" , z , "z" , 1 , "constant" )
-  apifun_checktype ( "specfun_lambertw" , b , "b" , 2 , "constant" )
-  //
-  // Check size
-  // Nothing to do
-  //
-  // Check content
-  apifun_checkflint ( "specfun_lambertw" , b , "b" , 2 )
+  arguments
+    z {mustBeA(z, "double")}
+    b {mustBeA(b, "double"), mustBeInteger} = 0
+  end
+  
   //
   if ( z == [] ) then
     w = []

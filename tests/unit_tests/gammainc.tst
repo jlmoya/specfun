@@ -14,10 +14,10 @@
 //
 // Check Argument Checking
 //
-assert_checkerror ( "specfun_gammainc()" , "specfun_gammainc: Unexpected number of input arguments : 0 provided while the number of expected input arguments should be in the set [2 3]." );
-assert_checkerror ( "specfun_gammainc(1)" , "specfun_gammainc: Unexpected number of input arguments : 1 provided while the number of expected input arguments should be in the set [2 3]." );
-assert_checkerror ( "specfun_gammainc(""a"",2)" , "specfun_gammainc: Expected type [""constant""] for input argument x at input #1, but got ""string"" instead." );
-assert_checkerror ( "specfun_gammainc(1,""a"")" , "specfun_gammainc: Expected type [""constant""] for input argument a at input #2, but got ""string"" instead." );
+assert_checkerror ( "specfun_gammainc()" , "specfun_gammainc: Wrong number of input arguments: 2 to 3 expected." );
+assert_checkerror ( "specfun_gammainc(1)" , "specfun_gammainc: Wrong number of input arguments: 2 to 3 expected." );
+assert_checkerror ( "specfun_gammainc(""a"",2)" , "specfun_gammainc: Wrong type for input argument #1: Must be in ""double""." );
+assert_checkerror ( "specfun_gammainc(1,""a"")" , "specfun_gammainc: Wrong type for input argument #2: Must be in ""double""." );
 
 ////////////////////////////////////////////////////////////////////////
 //

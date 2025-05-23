@@ -47,13 +47,11 @@ function tf = specfun_ismember ( a , s )
     // Authors
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
 
-    [lhs, rhs] = argn()
-    apifun_checkrhs ( "specfun_ismember" , rhs , 2:2 )
-    apifun_checklhs ( "specfun_ismember" , lhs , 0:1 )
-    //
-    // Check type
-    apifun_checktype ( "specfun_ismember" , a , "a" , 1 , ["constant" "string"])
-    apifun_checktype ( "specfun_ismember" , s , "s" , 2 , ["constant" "string"] )
+    arguments
+      a {mustBeA(a, ["double", "string"])}
+      s {mustBeA(s, ["double", "string"])}
+    end
+
     if ( typeof(a)<>typeof(s) ) then
         lcmsg = "%s: Incompatible input arguments #%d and #%d: Same types expected.\n"
         error(msprintf(gettext(lclmsg),"specfun_ismember",1,2))
@@ -65,7 +63,9 @@ function tf = specfun_ismember ( a , s )
       tf=(ones(a)==zeros(a))
       return
     else
-      apifun_checkvecrow ( "specfun_ismember" , s , "s" , 2 , size(s,"*") )
+      if ~isvector(s) then
+        error(msprintf(_("%s: Wrong size for input argument #%d: a vector expected.\n"), "specfun_ismember", 2))
+      end
     end
     //
     // Check content

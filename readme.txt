@@ -27,13 +27,6 @@ The following is a list of the current features:
    * specfun_pascal : Returns the Pascal matrix.
    * specfun_subset : Generate all combinations of k values from x without replacement.
 
-Dependencies
-------------
-
- * This module depends on the apifun module (>= v0.2)
- * This module depends on the assert module
- * This module depends on the helptbx module
-
 
 TODO
 ----
@@ -49,7 +42,6 @@ TODO : signbit, which returns %t if sign bit is positive, %f if signbit is negat
 
 Unidentified implementations :
 
-TODO : remove specfun_checkflint when checkflint is in apifun.
 TODO : check for arguments with imaginary part.
 TODO : erfi : http://bugzilla.scilab.org/show_bug.cgi?id=6092
 TODO : elliptic integral of the second kind : http://bugzilla.scilab.org/show_bug.cgi?id=5798

@@ -52,14 +52,10 @@ function f = specfun_factorial ( n )
   // Bibliography
   //   "Introduction to discrete probabilities", Michael Baudin, 2010
 
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "specfun_factorial" , rhs , 1 )
-  apifun_checklhs ( "specfun_factorial" , lhs , 1 )
-  //
-  apifun_checktype ( "specfun_factorial" , n , "n" , 1 , "constant" )
-  //
-  apifun_checkrange ( "specfun_factorial" , n , "n" , 1 , 0 , %inf )
-  apifun_checkflint ( "specfun_factorial" , n , "n" , 1 )
+  arguments
+    n {mustBeA(n, "double"), mustBeInteger, mustBeInRange(n, 0, %inf)}
+  end
+
   //
   f = gamma ( n + 1 )
   f = round ( f )

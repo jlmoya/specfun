@@ -13,10 +13,10 @@
 //
 // Check Argument Checking
 //
-assert_checkerror ( "specfun_lambertw()" , "specfun_lambertw: Unexpected number of input arguments : 0 provided while the number of expected input arguments should be in the set [1 2]." );
-assert_checkerror ( "specfun_lambertw(1,2,3)" , "specfun_lambertw: Unexpected number of input arguments : 3 provided while the number of expected input arguments should be in the set [1 2]." );
-assert_checkerror ( "specfun_lambertw(""a"")" , "specfun_lambertw: Expected type [""constant""] for input argument z at input #1, but got ""string"" instead." );
-assert_checkerror ( "specfun_lambertw(1,""a"")" , "specfun_lambertw: Expected type [""constant""] for input argument b at input #2, but got ""string"" instead." );
+assert_checkerror ( "specfun_lambertw()" , "specfun_lambertw: Wrong number of input arguments: 1 to 2 expected." );
+assert_checkerror ( "specfun_lambertw(1,2,3)" , "Wrong number of input arguments." );
+assert_checkerror ( "specfun_lambertw(""a"")" , "specfun_lambertw: Wrong type for input argument #1: Must be in ""double""." );
+assert_checkerror ( "specfun_lambertw(1,""a"")" , "specfun_lambertw: Wrong type for input argument #2: Must be in ""double""." );
 ////////////////////////////////////////////////////////////////////////
 //
 // Check robustness

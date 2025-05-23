@@ -164,19 +164,25 @@ endfunction
       end
     endfunction
 
+
     [lhs,rhs]=argn()
-    apifun_checkrhs ( "specfun_combine" , rhs , 1:32 )
-    apifun_checklhs ( "specfun_combine" , lhs , 0:1 )
+    if rhs < 1 | rhs > 32 then
+      error(msprintf(_("%s: Wrong number of input arguments: %d to %d expected.\n"), "specfun_combine", 1, 32));
+    end
     //
     // Check that all arguments are constants or strings
     for k = 1 : rhs
-      apifun_checktype ( "specfun_combine" , varargin(k) , msprintf("a%d",k) , k , ["constant" "string" "boolean" "int8" "uint8"  "int16" "uint16" "int32" "uint32"] )
+      if and(typeof(varargin(k)) <> ["constant" "string" "boolean" "int8" "uint8"  "int16" "uint16" "int32" "uint32"]) then
+        error(msprintf(_("%s: Wrong type for input argument #%d: %s expected.\n"), "specfun_combine", k, sci2exp(["constant" "string" "boolean" "int8" "uint8"  "int16" "uint16" "int32" "uint32"])));
+      end
     end
     //
     // Check that all arguments have the same type
     type1 = typeof(varargin(1))
     for k = 2 : rhs
-      apifun_checktype ( "specfun_combine" , varargin(k) , msprintf("a%d",k) , k , type1 )
+      if typeof(varargin(k)) <> type1 then
+        error(msprintf(_("%s: Wrong type for input argument #%d: %s expected.\n"), "specfun_combine", k, type1));
+      end
     end
     //
     if ( rhs == 1 ) then

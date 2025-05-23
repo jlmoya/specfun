@@ -43,11 +43,10 @@ function y = specfun_expm1 ( x )
   //   Don Hatch, http://www.plunk.org/~hatch/rightway.php
   //   http://www.opengroup.org/onlinepubs/000095399/functions/expm1.html
 
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "specfun_expm1" , rhs , 1 )
-  apifun_checklhs ( "specfun_expm1" , lhs , 1 )
-  //
-  apifun_checktype ( "specfun_expm1" , x , "x" , 1 , "constant" )
+  arguments
+    x {mustBeA(x, "double")}
+  end
+
   //
   y = x
   //

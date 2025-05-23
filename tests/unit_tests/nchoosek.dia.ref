@@ -21,8 +21,8 @@ assert_checkequal ( specfun_nchoosek (1:6,0:5) , 1:6 );
 //
 // Check error cases
 assert_checkerror ( "specfun_nchoosek ( 17 , 18 )" , "specfun_nchoosek: For at least one entry, we do not have k<=n." );
-assert_checkerror ( "specfun_nchoosek ( 17 , -1 )" , "specfun_nchoosek: Expected that all entries of input argument k at input #2 are in the range [0,Inf], but entry #1 is equal to -1." );
-assert_checkerror ( "specfun_nchoosek ( 1.5 , 0.5 )" , "specfun_nchoosek: Expected floating point integer for input argument n at input #1, but entry #1 is equal to 1.5." );
+assert_checkerror ( "specfun_nchoosek ( 17 , -1 )" , "specfun_nchoosek: Wrong value for input argument #2: Must be in range [0, %inf]." );
+assert_checkerror ( "specfun_nchoosek ( 1.5 , 0.5 )" , "specfun_nchoosek: Wrong value for input argument #1: Integer numbers expected." );
 //
 // See http://forge.scilab.org/index.php/p/specfun/issues/899
 computed = specfun_nchoosek ( 1.e20 , 1 );
