@@ -291,7 +291,7 @@ function specfun_benchall()
 
     // Make all versions fail
     mprintf("Now, make all versions fail !\n")
-    stacksize("max");
+    // stacksize("max");  // stacksize() was removed in Scilab 6 (memory is dynamic now)
     n = 10000
     k = n-1
     specfun_nchoosek(n,k) // 9128, which is not large
